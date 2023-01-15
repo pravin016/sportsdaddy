@@ -311,6 +311,142 @@ const Live = () => {
                     <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>wd</Text>
                     <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Wide ball. One run.</Text>
                 </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'green' }]}>6</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Six run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>N</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Ball. One Run.Free hit</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>1</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: One run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>2</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Two run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>wd</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Wide ball. One run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'green' }]}>6</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Six run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>N</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Ball. One Run.Free hit</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>1</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: One run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>2</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Two run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>wd</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Wide ball. One run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                
             </ScrollView>
         </SafeAreaView >
     )
