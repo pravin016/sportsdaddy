@@ -370,13 +370,21 @@ const BrowseSeries = props => {
 
             </View>
             <TabView
-                indicatorStyle={{ backgroundColor: 'red' }}
-                style={{ backgroundColor: 'red' }}
+                style={{}}
                 navigationState={{ index, routes }}
                 renderScene={renderScene}
                 onIndexChange={setIndex}
                 initialLayout={{ width: layout.width }}
-                renderTabBar={props => <TabBar {...props} style={{ backgroundColor: Colors.PRIMARY_1, fontSize: 10 }} />}
+                renderTabBar={props => <TabBar {...props}
+                    style={{ backgroundColor: Colors.PRIMARY_2, opacity: 0.9 }}
+                    labelStyle={{ fontSize: 12, fontWeight: '500' }}
+                    tabStyle={{ width: 'auto' }}
+                    scrollEnabled={true}
+                    bounces={true}
+                    activeColor={'#fff'}
+                    indicatorStyle={{ backgroundColor: '#fff' }}
+                // inactiveColor={'#fff'}
+                />}
             />
         </SafeAreaView>
     );
@@ -402,7 +410,7 @@ const styles = StyleSheet.create({
     sub_title: { fontSize: 14, color: 'black' },
     from_date: { fontSize: 13, color: 'gray' },
     date: {
-        fontSize: 14, color: 'black',
+        fontSize: 13, color: 'black',
         paddingHorizontal: width * 0.04,
         padding: height * 0.011, fontWeight: '500'
     }

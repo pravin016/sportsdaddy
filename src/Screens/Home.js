@@ -23,8 +23,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
-import Toptab from '../navigations/Toptab';
 import BottomTab from '../navigations/BottomTab';
+import Toptab from '../navigations/Toptab';
 
 import Lottie from 'lottie-react-native';
 const { height, width } = Dimensions.get('window');
@@ -76,6 +76,7 @@ const Home = props => {
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
       {/* top nav tab  */}
       <Toptab {...props} />
+     
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -88,7 +89,7 @@ const Home = props => {
           {/* live match score  */}
           <ScrollView
             horizontal={true}>
-            <View>
+            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -118,7 +119,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Watch LIVE
+                      Matches
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -210,9 +211,9 @@ const Home = props => {
                   </View>
                 </View>
               </LinearGradient>
-            </View>
+            </TouchableOpacity>
 
-            <View>
+            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -242,7 +243,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Watch LIVE
+                      Matches
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -334,9 +335,9 @@ const Home = props => {
                   </View>
                 </View>
               </LinearGradient>
-            </View>
+            </TouchableOpacity>
 
-            <View>
+            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -366,7 +367,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Watch LIVE
+                      Matches
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -458,7 +459,7 @@ const Home = props => {
                   </View>
                 </View>
               </LinearGradient>
-            </View>
+            </TouchableOpacity>
           </ScrollView>
 
           {/* video section  */}

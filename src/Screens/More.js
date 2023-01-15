@@ -2,14 +2,13 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
-  Image,
   SafeAreaView,
   StyleSheet,
-  Linking,
   StatusBar,
   TouchableOpacity,
   Dimensions,
   Share,
+  Linking,
 } from 'react-native';
 import { ScrollView, State } from 'react-native-gesture-handler';
 import { Colors } from '../theme/color';
@@ -49,6 +48,22 @@ const More = props => {
       alert(error.message);
     }
   };
+
+  // Youtube 
+  const YoutubeClick = useCallback(async () => {
+    await Linking.openURL("https://www.youtube.com/");
+  }, []);
+
+  // Instagram 
+  const InstagramClick = useCallback(async () => {
+    await Linking.openURL("https://www.instagram.com/");
+  }, []);
+
+  // Facebook 
+  const FacebookClick = useCallback(async () => {
+    await Linking.openURL("https://www.facebook.com/");
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -136,7 +151,9 @@ const More = props => {
           </View>
 
           <View style={styles.group}>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+              onPress={() => navigation.navigate('Photos')}>
+
               <FontAwesome
                 name='photo'
                 size={22}
@@ -184,7 +201,8 @@ const More = props => {
               />
               <Text style={styles.more_text}>ICC Rankings - Men</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+            onPress={()=> navigation.navigate('ICCWomens')}>
               <MaterialIcons
                 name='score'
                 size={22}
@@ -229,7 +247,8 @@ const More = props => {
           </View>
 
           <View style={styles.group}>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+              onPress={YoutubeClick}>
               <Feather
                 name='youtube'
                 size={22}
@@ -238,7 +257,8 @@ const More = props => {
               />
               <Text style={styles.more_text}>Youtube</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+              onPress={InstagramClick}>
               <AntDesign
                 name='instagram'
                 size={22}
@@ -247,7 +267,8 @@ const More = props => {
               />
               <Text style={styles.more_text}>Instagram</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+              onPress={FacebookClick}>
               <Feather
                 name='facebook'
                 size={22}

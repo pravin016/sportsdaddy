@@ -4,16 +4,16 @@ import {
   getFocusedRouteNameFromRoute,
 } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-
 import Series from '../Screens/Series';
 import Schedule from '../Screens/Schedule';
 import Video from '../Screens/Video';
 import More from '../Screens/More';
-import AboutApp from '../Screens/AboutApp';
+import AboutApp from '../Screens/About/AboutApp';
+import PrivacyPolicy from '../Screens/About/PrivacyPolicy';
+import Terms from '../Screens/About/Terms';
 import BrowsePlayer from '../Screens/BrowsePlayer';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
-
 import Splash from '../Screens/Spalsh';
 import Home from '../Screens/Home';
 import Photos from '../Screens/Photos';
@@ -22,7 +22,6 @@ import Registration from '../Screens/Users/Registration';
 import Login from '../Screens/Users/Login';
 import Otp from '../Screens/Users/Otp';
 import OtpOk from '../Screens/Users/OtpOk';
-
 // import SidebarMenu from '../Screens/SidebarMenu';
 import Onboarding from '../Screens/onboarding/Onboarding';
 import Onboarding2 from '../Screens/onboarding/Onboarding2';
@@ -34,7 +33,9 @@ import BrowseSeries from '../Screens/ToptabScreens/BrowseSeries';
 import BrowseTeams from '../Screens/ToptabScreens/BrowseTeams';
 import Archives from '../Screens/ToptabScreens/Archives';
 import ICCMens from '../Screens/ToptabScreens/ICCMens';
-// import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
+import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
+import Matches from '../Screens/ToptabScreens/Matches';
+import Dashboard from '../Screens/ToptabScreens/Dashboard';
 
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
@@ -45,12 +46,22 @@ function Navigator({ navigation }) {
         component={Home}
         options={{ headerShown: false }}
       />
+        <Stack.Screen
+        name="ICCWomens"
+        component={ICCWomens}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen
         name="Archives"
         component={Archives}
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name="Dashboard"
+        component={Dashboard}
+        options={{ headerShown: false }}
+      />
+        <Stack.Screen
         name="Quotes"
         component={Quotes}
         options={{ headerShown: false }}
@@ -58,6 +69,21 @@ function Navigator({ navigation }) {
       <Stack.Screen
         name="Photos"
         component={Photos}
+        options={{ headerShown: false }}
+      />
+        <Stack.Screen
+        name="Matches"
+        component={Matches}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Terms"
+        component={Terms}
         options={{ headerShown: false }}
       />
       <Stack.Screen

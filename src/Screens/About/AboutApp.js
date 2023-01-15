@@ -12,13 +12,13 @@ import {
     Animated,
 } from 'react-native';
 import { ScrollView, State } from 'react-native-gesture-handler';
-import { Colors } from '../theme/color';
+import { Colors } from '../../theme/color';
 import LinearGradient from 'react-native-linear-gradient';
 import RBSheet from "react-native-raw-bottom-sheet";
-
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Feather from 'react-native-vector-icons/Feather';
 const { height, width } = Dimensions.get('window');
 
 const AboutApp = props => {
@@ -72,7 +72,7 @@ const AboutApp = props => {
                 }}>
 
                 <Image
-                    source={require('../assets/images/logo.png')}
+                    source={require('../../assets/images/logo.png')}
                     style={{
                         height: height * 0.12,
                         width: height * 0.12,
@@ -94,7 +94,8 @@ const AboutApp = props => {
                         />
                         <Text style={styles.more_text}>About Us</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.more_sections}>
+                    <TouchableOpacity style={styles.more_sections}
+                        onPress={() => navigation.navigate('PrivacyPolicy')}>
                         <MaterialCommunityIcons
                             name='lock'
                             size={22}
@@ -112,7 +113,8 @@ const AboutApp = props => {
                         />
                         <Text style={styles.more_text}>Copyright</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.more_sections}>
+                    <TouchableOpacity style={styles.more_sections}
+                        onPress={() => navigation.navigate('Terms')}>
                         <MaterialCommunityIcons
                             name='file-document-edit-outline'
                             size={22}
@@ -127,9 +129,9 @@ const AboutApp = props => {
 
             <RBSheet
                 ref={DirectorsRefRBSheet}
-                closeOnDragDown={true}
+                closeOnDragDown={false}
                 closeOnPressMask={false}
-                height={680}
+                height={700}
                 openDuration={950}
                 customStyles={{
                     wrapper: {
@@ -148,7 +150,21 @@ const AboutApp = props => {
                 }}
             >
                 <View style={{ padding: 20 }}>
-                    <Text style={{ color: 'black', fontSize: 18, fontWeight: '500' }}>About Us</Text>
+                    <View style={{
+                        flexDirection: 'row', justifyContent: 'space-between', marginBottom: height * 0.01
+                    }}>
+                        <Text style={{ color: 'black', fontSize: 18, fontWeight: '500' }}>About Us</Text>
+                        <TouchableOpacity onPress={() => DirectorsRefRBSheet.current.close()}>
+                            <Feather
+                                name='chevrons-down'
+                                size={28}
+                                color={Colors.PRIMARY_2}
+                                style={{
+                                    alignSelf: 'flex-end',
+                                }}
+                            />
+                        </TouchableOpacity>
+                    </View>
                     <ScrollView style={{ marginTop: height * 0.01 }}>
                         <Text style={{ color: 'gray', fontSize: 15, textAlign: 'justify' }}>
                             Lorem Ipsum is simply dummy text of the printing and typesetting industry.

@@ -12,82 +12,166 @@ import {
     useWindowDimensions
 } from 'react-native';
 import { Colors } from '../../theme/color';
+import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 
 const Batsmen = () => {
     return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+        <View style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+            <View
+                style={{
+                    flexDirection: 'row',
+                    justifyContent: 'center',
+                    padding: height * 0.02
+                }}>
+                <View
+                    style={styles.match_section}>
+                    <Text style={styles.match_text}>
+                        ODI
+                    </Text>
+                </View>
+                <View
+                    style={[styles.match_section, { backgroundColor: '#FB6B90' }]}>
+                    <Text style={styles.match_text}>
+                        Test
+                    </Text>
+                </View>
 
-            <View>
-                <Text style={styles.date}>2022</Text>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>West Indies tour of Australia, 2022</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>Englang tour of Australia, 2022</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
-                </View>
-                <View style={styles.section}>
-                    <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
-                    <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                <View
+                    style={[styles.match_section, { backgroundColor: '#77dd77' }]}>
+                    <Text style={styles.match_text}>
+                        T20
+                    </Text>
                 </View>
             </View>
-        </ScrollView>
+
+            <ScrollView>
+                <View>
+                    <Text style={styles.date}>2022</Text>
+                    <View style={{ marginTop: height * 0.018 }}>
+                        <TouchableOpacity style={{
+                            flexDirection: 'row', justifyContent: 'space-between', backgroundColor: Colors.PRIMARY_2, opacity: 0.7, padding: height * 0.017
+                        }}>
+                            <Text style={{ color: 'black', fontSize: 12 }}>ICC MENS T20 WORLD CUP 2022</Text>
+                            <Feather
+                                name='chevron-right'
+                                size={20}
+                                color={'black'}
+                            />
+                        </TouchableOpacity>
+
+                        <View style={styles.section}>
+                            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                                <Text style={styles.title}>Final . Melbourne</Text>
+                                <View style={{ flexDirection: 'row' }}>
+                                    <Text style={{ fontSize: 13, color: 'black' }}>01:30 pm</Text>
+                                    <Feather
+                                        name='bell'
+                                        size={20}
+                                        color={'gray'}
+                                        style={{ padding: 2, paddingLeft: width * 0.03 }}
+                                    />
+                                </View>
+                            </View>
+                            <View style={{ padding: height * 0.015, flexDirection: 'row', justifyContent: 'space-around' }}>
+                                <View style={{}}>
+                                    <Image
+                                        source={require('../../assets/icons/flag2.png')}
+                                        style={{
+                                            height: height * 0.039,
+                                            width: height * 0.039,
+                                            resizeMode: 'contain',
+                                            alignSelf: 'center'
+                                        }}
+                                    />
+                                    <Text style={{ alignSelf: 'center', fontSize: 14, color: 'black', textAlign: 'center', paddingTop: height * 0.004 }}>Pakistan</Text>
+                                </View>
+                                <Text style={{ color: 'gray', paddingTop: height * 0.018, fontSize: 15 }}>V/S</Text>
+                                <View style={{}}>
+                                    <Image
+                                        source={require('../../assets/icons/flag1.png')}
+                                        style={{
+                                            height: height * 0.037,
+                                            width: height * 0.037,
+                                            resizeMode: 'contain',
+                                            alignSelf: 'center'
+                                        }}
+                                    />
+                                    <Text style={{ alignSelf: 'center', fontSize: 14, color: 'black', textAlign: 'center', paddingTop: height * 0.004 }}>Indian</Text>
+                                </View>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>West Indies tour of Australia, 2022</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>Englang tour of Australia, 2022</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                    <View style={styles.section}>
+                        <Text style={styles.sub_title}>ICC Cricket World Cup League Two 2019-23</Text>
+                        <Text style={styles.from_date}>Aug 14 - Dec 08</Text>
+                    </View>
+                </View>
+            </ScrollView>
+        </View>
+
     )
 };
 
@@ -367,15 +451,25 @@ const ICCMens = props => {
                 </View>
 
             </View>
+
             <TabView
-                indicatorStyle={{ backgroundColor: 'red' }}
-                style={{ backgroundColor: 'red' }}
+                style={{}}
                 navigationState={{ index, routes }}
                 renderScene={renderScene}
                 onIndexChange={setIndex}
                 initialLayout={{ width: layout.width }}
-                renderTabBar={props => <TabBar {...props} style={{ backgroundColor: Colors.PRIMARY_1, fontSize: 10 }} />}
+                renderTabBar={props => <TabBar {...props}
+                    style={{ backgroundColor: Colors.PRIMARY_2, opacity: 0.9 }}
+                    labelStyle={{ fontSize: 12, fontWeight: '500' }}
+                    tabStyle={{ width: 'auto' }}
+                    scrollEnabled={true}
+                    bounces={true}
+                    activeColor={'#fff'}
+                    indicatorStyle={{ backgroundColor: '#fff' }}
+                // inactiveColor={'#fff'}
+                />}
             />
+
         </SafeAreaView>
     );
 };
@@ -403,6 +497,23 @@ const styles = StyleSheet.create({
         fontSize: 14, color: 'black',
         paddingHorizontal: width * 0.04,
         padding: height * 0.011, fontWeight: '500'
+    },
+    match_section: {
+        borderRadius: 8,
+        backgroundColor: '#055C9D',
+        elevation: 10,
+        width: height * 0.1,
+        height: height * 0.065,
+        margin: height * 0.013,
+        justifyContent: 'center',
+
+    },
+    match_text: {
+        color: '#fff',
+        fontWeight: '500',
+        fontSize: 14,
+        textAlign: 'center',
+        alignSelf: 'center',
     }
 
 });

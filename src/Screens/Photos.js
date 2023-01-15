@@ -14,10 +14,25 @@ import LinearGradient from 'react-native-linear-gradient';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FastImage from 'react-native-fast-image';
 const { height, width } = Dimensions.get('window');
-
+import { Modal, Portal, Button, Provider } from 'react-native-paper';
 const Photos = props => {
-    const navigation = props.navigation;
 
+    const images = [
+        {
+            url:
+                'https://raw.githubusercontent.com/AboutReact/sampleresource/master/sample_img.png',
+        },
+        {
+            url:
+                'https://raw.githubusercontent.com/AboutReact/sampleresource/master/old_logo.png',
+        },
+    ];
+    const navigation = props.navigation;
+    const [visible, setVisible] = React.useState(false);
+
+    const showModal = () => setVisible(true);
+    const hideModal = () => setVisible(false);
+    const containerStyle = { backgroundColor: 'white', padding: 20 };
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -53,38 +68,41 @@ const Photos = props => {
                 </View>
 
             </View>
-            {/* <ScrollView>
-                <LinearGradient
-                    start={{ x: 0, y: 1 }}
-                    end={{ x: 1, y: 0 }}
-                    colors={[Colors.LIGHT_SKY, Colors.PRIMARY_2]}
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                        alignSelf: 'center',
-                        paddingBottom: height * 0.03,
-                    }}>
-                    <FastImage
-                        style={{ width: 200, height: 400 }}
-                        source={{
-                            uri: 'https://facebook.github.io/react/img/logo_og.png',
-                            // headers: { Authorization: 'someAuthToken' },
-                            // priority: FastImage.priority.normal,
-                        }}
-                        // resizeMode={FastImage.resizeMode.contain}
-                    />
-                </LinearGradient>
-            </ScrollView> */}
-            <FastImage
-                style={{ width: 200, height: 200 }}
-                source={{
-                    uri: 'https://unsplash.it/400/400?image=1',
-                    headers: { Authorization: 'someAuthToken' },
-                    // priority: FastImage.priority.normal,
-                }}
-                // resizeMode={FastImage.resizeMode.contain}
-            />
 
+            <View style={{ flexDirection: 'row' }}>
+                <TouchableOpacity onPress={showModal}>
+                    <FastImage
+                        style={{ width: 150, height: 150 }}
+                        source={{
+                            uri: 'https://cdn.britannica.com/63/211663-050-A674D74C/Jonny-Bairstow-batting-semifinal-match-England-Australia-2019.jpg',
+                            headers: { Authorization: 'someAuthToken' },
+                            priority: FastImage.priority.normal,
+                        }}
+                        resizeMode={FastImage.resizeMode.contain}
+                    />
+                </TouchableOpacity>
+            </View>
+
+            <Modal visible={visible} onDismiss={hideModal} contentContainerStyle={containerStyle}>
+                <TouchableOpacity onPress={hideModal}>
+                    <MaterialIcons
+                        name='keyboard-backspace'
+                        size={30}
+                        color={Colors.PRIMARY_2}
+                    />
+                </TouchableOpacity>
+                <FastImage
+                    style={{ width: '100%', height: '100%' }}
+                    source={{
+                        uri: 'https://cdn.britannica.com/63/211663-050-A674D74C/Jonny-Bairstow-batting-semifinal-match-England-Australia-2019.jpg',
+                        headers: { Authorization: 'someAuthToken' },
+                        priority: FastImage.priority.normal,
+                    }}
+                    resizeMode={FastImage.resizeMode.contain}
+                />
+
+
+            </Modal>
         </SafeAreaView>
     );
 };

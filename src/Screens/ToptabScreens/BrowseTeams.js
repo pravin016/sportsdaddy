@@ -9,996 +9,277 @@ import {
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    useWindowDimensions
+    useWindowDimensions,
+    FlatList
 } from 'react-native';
 import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+const data = [
+    {
+        id: 1,
+        country: "Netherlands"
+    },
+    {
+        id: 2,
+        country: "India"
+    },
+    {
+        id: 3,
+        country: "South Africa"
+    },
+    {
+        id: 4,
+        country: "Pakistan"
+    },
+    {
+        id: 5,
+        country: "Pakistan"
+    },
+    {
+        id: 6,
+        country: "South Africa"
+    },
+    {
+        id: 7,
+        country: "Pakistan"
+    },
+    {
+        id: 8,
+        country: "India"
+    },
+    {
+        id: 9,
+        country: "New Zeland"
+    },
+    {
+        id: 10,
+        country: "New Zeland"
+    },
+    {
+        id: 11,
+        country: "India"
+    },
+    {
+        id: 12,
+        country: "South Africa"
+    },
+    {
+        id: 13,
+        country: "Australia"
+    },
+    {
+        id: 14,
+        country: "Australia"
+    },
+    {
+        id: 15,
+        country: "Australia"
+    },
+    {
+        id: 16,
+        name: "Chris gayle",
+        country: "Jamaican"
+    },
+    {
+        id: 17,
+        country: "Jamaican"
+    },
+    {
+        id: 18,
+        country: "Jamaican"
+    },
+    {
+        id: 19,
+        country: "England"
+    },
+    {
+        id: 20,
+        country: "England"
+    },
 
+]
 const International = () => {
-    return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
-
-            <View>
-                <Text style={styles.date}>Test Teams</Text>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
+    const renderItem = ({ item }) => (
+        <TouchableOpacity style={styles.section}>
+            <View style={{ flexDirection: 'row' }}>
+                <Image
+                    source={require('../../assets/icons/flag1.png')}
+                    style={{
+                        height: height * 0.05,
+                        width: height * 0.05,
+                        resizeMode: 'contain',
+                        alignSelf: 'center',
+                    }}
+                />
+                <Text style={styles.sub_title}>{item.country}</Text>
             </View>
-        </ScrollView>
+            <Fontisto
+                name='bell'
+                size={20}
+                color={'gray'}
+                style={{ alignSelf: 'center' }}
+            />
+        </TouchableOpacity>
+    );
+    return (
+        <View style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+            <Text style={styles.date}>Test Teams</Text>
+            <FlatList
+                style={{ marginBottom: height * 0.005 }}
+                data={data}
+                key={'-'}
+                // numColumns={1}
+                renderItem={renderItem}
+                keyExtractor={item => item.id}
+                // refreshControl={
+                //     <RefreshControl
+                //         refreshing={refreshing}
+                //         onRefresh={onRefresh}
+                //     />}
+                ListEmptyComponent={() => listEmptyComponent()}
+            />
+
+        </View>
     )
 };
 
 const T20Leagues = () => {
-    return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+    const renderItem = ({ item }) => (
+        <TouchableOpacity style={styles.section}>
 
-            <View>
-                <Text style={styles.date}>League Teams</Text>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-
+            <View style={{ flexDirection: 'row' }}>
+                <Image
+                    source={require('../../assets/icons/flag1.png')}
+                    style={{
+                        height: height * 0.05,
+                        width: height * 0.05,
+                        resizeMode: 'contain',
+                        alignSelf: 'center',
+                    }}
+                />
+                <Text style={styles.sub_title}>{item.country}</Text>
             </View>
-        </ScrollView>
+            <Fontisto
+                name='bell'
+                size={20}
+                color={'gray'}
+                style={{ alignSelf: 'center' }}
+            />
+        </TouchableOpacity>
+    );
+    return (
+        <View style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+            <Text style={styles.date}>League Teams</Text>
+            <FlatList
+                style={{ marginBottom: height * 0.005 }}
+                data={data}
+                key={'-'}
+                // numColumns={1}
+                renderItem={renderItem}
+                keyExtractor={item => item.id}
+                // refreshControl={
+                //     <RefreshControl
+                //         refreshing={refreshing}
+                //         onRefresh={onRefresh}
+                //     />}
+                ListEmptyComponent={() => listEmptyComponent()}
+            />
+
+        </View>
     )
 };
 
 const Domestic = () => {
-    return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
-
-            <View>
-                <Text style={styles.date}>Domestic Teams</Text>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.section}>
-                    <View style={{ flexDirection: 'row' }}>
-                        <Image
-                            source={require('../../assets/icons/flag1.png')}
-                            style={{
-                                height: height * 0.05,
-                                width: height * 0.05,
-                                resizeMode: 'contain',
-                                alignSelf: 'center',
-                            }}
-                        />
-                        <Text style={styles.sub_title}>India</Text>
-                    </View>
-                    <Fontisto
-                        name='bell'
-                        size={22}
-                        color={'gray'}
-                        style={{ alignSelf: 'center' }}
-                    />
-                </TouchableOpacity>
+    const renderItem = ({ item }) => (
+        <TouchableOpacity style={styles.section}>
+            <View style={{ flexDirection: 'row' }}>
+                <Image
+                    source={require('../../assets/icons/flag1.png')}
+                    style={{
+                        height: height * 0.05,
+                        width: height * 0.05,
+                        resizeMode: 'contain',
+                        alignSelf: 'center',
+                    }}
+                />
+                <Text style={styles.sub_title}>{item.country}</Text>
             </View>
-        </ScrollView>
+            <Fontisto
+                name='bell'
+                size={20}
+                color={'gray'}
+                style={{ alignSelf: 'center' }}
+            />
+        </TouchableOpacity>
+    );
+    return (
+        <View style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+            <Text style={styles.date}>Domestic Teams</Text>
+            <FlatList
+                style={{ marginBottom: height * 0.005 }}
+                data={data}
+                key={'-'}
+                // numColumns={1}
+                renderItem={renderItem}
+                keyExtractor={item => item.id}
+                // refreshControl={
+                //     <RefreshControl
+                //         refreshing={refreshing}
+                //         onRefresh={onRefresh}
+                //     />}
+                ListEmptyComponent={() => listEmptyComponent()}
+            />
+
+        </View>
     )
 };
 
 const Women = () => {
-    return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+    const renderItem = ({ item }) => (
+        <TouchableOpacity style={styles.section}>
 
-        <View>
+            <View style={{ flexDirection: 'row' }}>
+                <Image
+                    source={require('../../assets/icons/flag1.png')}
+                    style={{
+                        height: height * 0.05,
+                        width: height * 0.05,
+                        resizeMode: 'contain',
+                        alignSelf: 'center',
+                    }}
+                />
+                <Text style={styles.sub_title}>{item.country}</Text>
+            </View>
+            <Fontisto
+                name='bell'
+                size={20}
+                color={'gray'}
+                style={{ alignSelf: 'center' }}
+            />
+        </TouchableOpacity>
+    );
+    return (
+        <View style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
             <Text style={styles.date}>Women Teams</Text>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.section}>
-                <View style={{ flexDirection: 'row' }}>
-                    <Image
-                        source={require('../../assets/icons/flag1.png')}
-                        style={{
-                            height: height * 0.05,
-                            width: height * 0.05,
-                            resizeMode: 'contain',
-                            alignSelf: 'center',
-                        }}
-                    />
-                    <Text style={styles.sub_title}>India</Text>
-                </View>
-                <Fontisto
-                    name='bell'
-                    size={22}
-                    color={'gray'}
-                    style={{ alignSelf: 'center' }}
-                />
-            </TouchableOpacity>
+            <FlatList
+                style={{ marginBottom: height * 0.005 }}
+                data={data}
+                key={'-'}
+                // numColumns={1}
+                renderItem={renderItem}
+                keyExtractor={item => item.id}
+                // refreshControl={
+                //     <RefreshControl
+                //         refreshing={refreshing}
+                //         onRefresh={onRefresh}
+                //     />}
+                ListEmptyComponent={() => listEmptyComponent()}
+            />
+
         </View>
-    </ScrollView>
     )
 };
 
@@ -1056,13 +337,21 @@ const BrowseTeams = props => {
 
             </View>
             <TabView
-                indicatorStyle={{ backgroundColor: 'red' }}
-                style={{ backgroundColor: 'red' }}
+                style={{}}
                 navigationState={{ index, routes }}
                 renderScene={renderScene}
                 onIndexChange={setIndex}
                 initialLayout={{ width: layout.width }}
-                renderTabBar={props => <TabBar {...props} style={{ backgroundColor: Colors.PRIMARY_1, fontSize: 10 }} />}
+                renderTabBar={props => <TabBar {...props}
+                    style={{ backgroundColor: Colors.PRIMARY_2, opacity: 0.9 }}
+                    labelStyle={{ fontSize: 12, fontWeight: '500' }}
+                    tabStyle={{ width: 'auto' }}
+                    scrollEnabled={true}
+                    bounces={true}
+                    activeColor={'#fff'}
+                    indicatorStyle={{ backgroundColor: '#fff' }}
+                // inactiveColor={'#fff'}
+                />}
             />
         </SafeAreaView>
     );
@@ -1098,7 +387,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         width: '100%',
         padding: height * 0.015,
-        paddingHorizontal: width * 0.04,
+        paddingHorizontal: width * 0.05,
         flexDirection: 'row',
         justifyContent: 'space-between',
         marginVertical: width * 0.003

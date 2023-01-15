@@ -1790,14 +1790,22 @@ const Schedule = props => {
 
       </View>
       <TabView
-        indicatorStyle={{ backgroundColor: 'red' }}
-        style={{ backgroundColor: 'red' }}
-        navigationState={{ index, routes }}
-        renderScene={renderScene}
-        onIndexChange={setIndex}
-        initialLayout={{ width: layout.width }}
-        renderTabBar={props => <TabBar {...props} style={{ backgroundColor: Colors.PRIMARY_1, fontSize: 10 }} />}
-      />
+                style={{}}
+                navigationState={{ index, routes }}
+                renderScene={renderScene}
+                onIndexChange={setIndex}
+                initialLayout={{ width: layout.width }}
+                renderTabBar={props => <TabBar {...props}
+                    style={{ backgroundColor: Colors.PRIMARY_2, opacity: 0.9 }}
+                    labelStyle={{ fontSize: 12, fontWeight: '500' }}
+                    tabStyle={{ width: 'auto' }}
+                    scrollEnabled={true}
+                    bounces={true}
+                    activeColor={'#fff'}
+                    indicatorStyle={{ backgroundColor: '#fff' }}
+                // inactiveColor={'#fff'}
+                />}
+            />
     </SafeAreaView>
   );
 };
