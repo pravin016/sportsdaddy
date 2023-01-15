@@ -9,12 +9,17 @@ import {
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    useWindowDimensions
+    useWindowDimensions,
+    Button
 } from 'react-native';
 import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Octicons from 'react-native-vector-icons/Octicons';
+
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
+import Lottie from 'lottie-react-native';
+import Tts from 'react-native-tts';
 
 const Info = () => {
     return (
@@ -92,23 +97,138 @@ const Info = () => {
 };
 
 const Live = () => {
+    const [mute, setmute] = useState(false);
+    const [fourScore, setfourScore] = useState(true);
+    // Tts.speak('Batting');
+
+    // Tts.speak('1 wicket', {
+    //     androidParams: {
+    //         KEY_PARAM_PAN: -1,
+    //         KEY_PARAM_VOLUME: 0.5,
+    //         KEY_PARAM_STREAM: 'STREAM_MUSIC',
+    //     },
+    // });
+    useEffect(() => {
+        setTimeout(() =>
+            setfourScore(false), 3500,
+        );
+    });
+    Tts.setDefaultLanguage('hi')
+    Tts.setDefaultVoice('com.apple.ttsbundle.Daniel-compact')
+    const VoiceStart = () => {
+        setmute(!mute)
+        Tts.getInitStatus().then(() => {
+            Tts.speak('Batting by Rohit sharma......, Rohit sharma to mohammad rizwan: No Run');
+            Tts.speak('Rohit sharma...... Six...');
+            Tts.speak('Rohit sharma...... 0 run...');
+            Tts.speak('shaheen shah afridi bowling...... No run no wicket...');
+            Tts.speak('Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run');
+            Tts.speak('Rohit sharma...... Four run...');
+            Tts.setDucking(true);
+            Tts.quality(500)
+        }
+        );
+    }
     return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
-            <View style={{ padding: height * 0.015 }}>
-                <Text style={{ color: '#000', fontSize: 22, padding: 2 }}>IND 138-5 (19)</Text>
-                <Text style={{ color: 'gray', fontSize: 22, padding: 2 }}>PAK 137-8 (20)</Text>
-                <Text style={{ color: 'teal', fontSize: 14, padding: 3 }}>India opt to bowl</Text>
+        <SafeAreaView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+
+            <View style={{ backgroundColor: '#000', height: '28%', width: '100%' }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: height * 0.026 }}>
+                    <TouchableOpacity onPress={VoiceStart}>
+                        {!mute ?
+                            <Octicons
+                                name='mute'
+                                size={27}
+                                color={Colors.LIGHT_SKY}
+                            />
+                            :
+                            <Octicons
+                                name='unmute'
+                                size={27}
+                                color={Colors.LIGHT_SKY}
+                            />
+                        }
+                    </TouchableOpacity>
+                    <Text style={{ color: '#fff', borderBottomColor: 'red', borderBottomWidth: 2 }}>Live</Text>
+                </View>
+                <View style={{}}>
+                    {fourScore ?
+                        // <Text style={{ fontSize: 32, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>1 Run</Text>
+                        // :
+                        <Lottie source={require('../../assets/animation/score.json')}
+                            autoPlay loop
+                            style={{
+                                height: height * 0.085,
+                                width: height * 0.085,
+                                alignSelf: 'center'
+                            }}
+                        /> :
+                        <Text style={{ fontSize: 32, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>2 Runs</Text>
+                    }
+                    {/* {wicketScore ?
+                        <Lottie source={require('../../assets/animation/ball2.json')}
+                            autoPlay loop
+                            style={{
+                                height: height * 0.085,
+                                width: height * 0.085,
+                                alignSelf: 'center'
+                            }}
+                        /> : null
+                    } */}
+                    {/* 
+                            
+                            <Lottie source={require('../../assets/animation/score4.json')}
+                                autoPlay loop
+                                style={{
+                                    height: height * 0.085,
+                                    width: height * 0.085,
+                                    alignSelf: 'center',
+                                }}
+                            /> */}
+                    {/* <Lottie source={require('../../assets/animation/ball.json')}
+                    autoPlay loop
+                    style={{
+                        zIndex: 1,
+                    }}
+                /> */}
+                    {/* <Lottie source={require('../../assets/animation/bat-ball.json')}
+                    autoPlay loop
+                    style={{
+                        zIndex: 1,
+                    }}
+                /> */}
+                </View>
+
             </View>
-            <View style={{ borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1.5, padding: height * 0.015 }}>
-                <Text style={{ color: 'gray', fontSize: 13, padding: 5 }}>Player of the Match</Text>
-                <Text style={{ color: '#000', fontSize: 16, padding: 5 }}>Sam Curran</Text>
+
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: height * 0.012, paddingHorizontal: height * 0.02, backgroundColor: '#CCCCFF' }}>
+                <View style={{ flexDirection: 'row' }}>
+                    <Image
+                        style={{
+                            width: height * 0.05,
+                            height: height * 0.05,
+                            alignSelf: 'center',
+                        }}
+                        source={require('../../assets/icons/flag1.png')}
+                    />
+                    <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingLeft: height * 0.005, alignSelf: 'center' }}>IND</Text>
+                </View>
+                <Text style={{ color: 'gray', fontSize: 20, fontWeight: '500', alignSelf: 'center' }}>V/S</Text>
+                <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingRight: height * 0.005, alignSelf: 'center' }}>PAK</Text>
+                    <Image
+                        style={{
+                            width: height * 0.05,
+                            height: height * 0.05,
+                            alignSelf: 'center',
+                        }}
+                        source={require('../../assets/icons/flag2.png')}
+                    />
+                </View>
             </View>
-            <View style={{ borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1.5, padding: height * 0.015, borderBottomColor: Colors.LIGHT_BG, borderBottomWidth: 1.5 }}>
-                <Text style={{ color: 'gray', fontSize: 13, padding: 5 }}>Player of the Series</Text>
-                <Text style={{ color: '#000', fontSize: 16, padding: 5 }}>Sam Curran</Text>
-            </View>
-            <View>
-                <Text style={{ padding: height * 0.017, color: '#000', fontSize: 13, lineHeight: height * 0.025, textAlign: 'justify' }}>
+
+            <ScrollView>
+                {/* <Text style={{ padding: height * 0.017, color: '#000', fontSize: 13, lineHeight: height * 0.025, textAlign: 'justify' }}>
                     Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                     industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
                     and scrambled it to make a type specimen book. It has survived not only five centuries, but also the
@@ -135,9 +255,64 @@ const Live = () => {
                     leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
                     with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop
                     publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-                </Text>
-            </View>
-        </ScrollView>
+                </Text> */}
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.6</Text>
+                    <Text style={styles.live_commentry_score}>4</Text>
+                    <Text style={[styles.right_text, { width: '65%', }]}>Rahul sharma to mohammad rizwan: Four run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.5</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Rahul sharma to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.4</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.3</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'green' }]}>6</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Six run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.2</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>3</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Three run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'green' }]}>6</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Six run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>0</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>N</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: No Ball. One Run.Free hit</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>1</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: One run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'purple' }]}>2</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Two run.</Text>
+                </View>
+                <View style={[styles.flew_row, { paddingVertical: height * 0.018 }]}>
+                    <Text style={styles.live_commentry_sr}>19.1</Text>
+                    <Text style={[styles.live_commentry_score, { backgroundColor: 'gray' }]}>wd</Text>
+                    <Text style={[styles.right_text, { width: '65%' }]}>Kohli to mohammad rizwan: Wide ball. One run.</Text>
+                </View>
+            </ScrollView>
+        </SafeAreaView >
     )
 };
 
@@ -753,7 +928,8 @@ const styles = StyleSheet.create({
     right_head: {
         fontSize: 12,
         color: '#000000',
-        width: '10%'
+        width: '10%',
+        alignSelf: 'center'
     },
     left_text: {
         fontSize: 12,
@@ -763,7 +939,28 @@ const styles = StyleSheet.create({
     right_text: {
         fontSize: 12,
         color: '#000000',
-        width: '50%'
+        width: '50%',
+        alignSelf: 'center'
+    },
+    live_commentry_sr: {
+        fontSize: 13,
+        color: '#000000',
+        width: '13%',
+        fontWeight: '500',
+        alignSelf: 'center'
+    },
+    live_commentry_score: {
+        fontSize: 12.5,
+        color: '#fff',
+        fontWeight: '400',
+        alignSelf: 'center',
+        backgroundColor: '#0096FF',
+        padding: 5,
+        borderRadius: 50,
+        height: height * 0.041,
+        width: height * 0.041,
+        textAlign: 'center',
+        marginRight: height * 0.03
     },
     player_name: {
         color: 'teal',
