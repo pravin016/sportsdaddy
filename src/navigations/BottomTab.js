@@ -99,6 +99,7 @@ const BottomTab = props => {
                                 setChangeTabSchedule(false);
                                 setChangeTabVideo(false);
                                 setChangeTabMore(false);
+                                navigation.navigate('BrowseSeries')
                             }}
                             style={{
                                 paddingVertical: height * 0.026,

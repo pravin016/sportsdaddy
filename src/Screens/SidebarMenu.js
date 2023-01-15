@@ -19,7 +19,6 @@ import { Colors } from '../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 const SidebarMenufirst = 'SidebarMenu';
-// import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const SidebarMenu = props => {
   const navigation = props.navigation;
@@ -27,17 +26,7 @@ const SidebarMenu = props => {
   const handlePress = () => setExpanded(!expanded);
   const [expanded1, setExpanded1] = useState(false);
   const handlePress1 = () => setExpanded1(!expanded1);
-  //   useEffect(() => {
-  //    ss()
-  //   });
-  //   const ss=async()=>{
-  //     const users = await AsyncStorage.getItem('users')
-  //     console.log('dsa...',users)
-  //   }
-  //  const  logout =async()=>{
-  //     const users = await AsyncStorage.removeItem('users')
-  //   console.log('removeItem',users)
-  //   }
+
   return (
     <SafeAreaView style={styles.Drawerstyle}>
       <View

@@ -76,7 +76,7 @@ const Home = props => {
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
       {/* top nav tab  */}
       <Toptab {...props} />
-     
+
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -89,7 +89,7 @@ const Home = props => {
           {/* live match score  */}
           <ScrollView
             horizontal={true}>
-            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
+            <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -119,7 +119,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Matches
+                      Live Match
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -157,14 +157,12 @@ const Home = props => {
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
-
                         }}>IND</Text>
                         <Text style={{
-                          fontSize: 10,
-                        }}>Bat to yet</Text>
+                          fontSize: 12,
+                        }}>45-0 (7)</Text>
                       </View>
                     </View>
                     <View style={{ flexDirection: 'row' }}>
@@ -177,14 +175,13 @@ const Home = props => {
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
                         }}>PAK</Text>
                         <Text style={{
-                          fontSize: 10,
+                          fontSize: 12,
                           color: 'red'
-                        }}>51-1 (6.5)</Text>
+                        }}>...</Text>
                       </View>
                       <Image
                         style={{
@@ -206,14 +203,18 @@ const Home = props => {
                     borderBottomLeftRadius: 8,
                     borderBottomEndRadius: 8
                   }}>
-                    <Text>Match postponed
+                    <Text
+                     style={{
+                      color: '#fff',
+                      fontSize: 14,
+                    }}>India opt to bat
                     </Text>
                   </View>
                 </View>
               </LinearGradient>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
+            <TouchableOpacity onPress={() => navigation.navigate('PastMatches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -243,7 +244,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Matches
+                      2 days ago Match
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -258,7 +259,7 @@ const Home = props => {
                       borderTopColor: '#CBC3E3',
                       borderTopWidth: 1,
                       justifyContent: 'space-between',
-                      padding: 30
+                      padding: 27
                     }}
                   >
                     <View style={{ flexDirection: 'row' }}>
@@ -281,34 +282,33 @@ const Home = props => {
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
-
                         }}>IND</Text>
                         <Text style={{
-                          fontSize: 10,
-                        }}>Bat to yet</Text>
+                          fontSize: 12,
+                          color: '#fff'
+                        }}>137-8 (20)</Text>
                       </View>
                     </View>
+
                     <View style={{ flexDirection: 'row' }}>
                       <View
                         style={{
                           bottom: 7,
-                          left: width * 0.11
+                          left: width * 0.08
                         }}>
 
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
                         }}>PAK</Text>
                         <Text style={{
-                          fontSize: 10,
+                          fontSize: 12,
                           color: 'red'
-                        }}>51-1 (6.5)</Text>
+                        }}>138-5 (19)</Text>
                       </View>
                       <Image
                         style={{
@@ -330,14 +330,18 @@ const Home = props => {
                     borderBottomLeftRadius: 8,
                     borderBottomEndRadius: 8
                   }}>
-                    <Text>Match postponed
+                    <Text
+                     style={{
+                      color: '#fff',
+                      fontSize: 14,
+                    }}>India won by 5 wkts
                     </Text>
                   </View>
                 </View>
               </LinearGradient>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={()=> navigation.navigate('Matches')}>
+            <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}>
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
@@ -367,7 +371,7 @@ const Home = props => {
                         top: 1,
                         left: width * 0.02
                       }}>
-                      Matches
+                      LiveMatches
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
@@ -405,13 +409,12 @@ const Home = props => {
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
-
                         }}>IND</Text>
                         <Text style={{
-                          fontSize: 10,
+                          fontSize: 12,
+                          color: "#fff"
                         }}>Bat to yet</Text>
                       </View>
                     </View>
@@ -419,18 +422,16 @@ const Home = props => {
                       <View
                         style={{
                           bottom: 7,
-                          left: width * 0.11
+                          left: width * 0.1
                         }}>
-
                         <Text style={{
                           color: 'black',
                           width: width * 0.25,
-                          fontSize: 12,
+                          fontSize: 13,
                           fontWeight: '500',
-                          height: 15
                         }}>PAK</Text>
                         <Text style={{
-                          fontSize: 10,
+                          fontSize: 12,
                           color: 'red'
                         }}>51-1 (6.5)</Text>
                       </View>
@@ -454,7 +455,11 @@ const Home = props => {
                     borderBottomLeftRadius: 8,
                     borderBottomEndRadius: 8
                   }}>
-                    <Text>Match postponed
+                    <Text 
+                    style={{
+                      color: '#fff',
+                      fontSize: 14,
+                    }}>Match postponed
                     </Text>
                   </View>
                 </View>

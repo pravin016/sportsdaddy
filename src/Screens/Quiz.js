@@ -17,10 +17,20 @@ import LinearGradient from 'react-native-linear-gradient';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
+import Tts from 'react-native-tts';
 
 const Quiz = props => {
     const navigation = props.navigation;
     const DirectorsRefRBSheet = useRef();
+    Tts.speak('Hello, world!');
+
+    // Tts.speak('Hello, world!', {
+    //     androidParams: {
+    //         KEY_PARAM_PAN: -1,
+    //         KEY_PARAM_VOLUME: 0.5,
+    //         KEY_PARAM_STREAM: 'STREAM_MUSIC',
+    //     },
+    // });
 
     return (
         <SafeAreaView style={styles.container}>
@@ -422,8 +432,6 @@ const Quiz = props => {
                     </TouchableOpacity>
                 </LinearGradient>
             </ScrollView>
-
-
         </SafeAreaView>
     );
 };

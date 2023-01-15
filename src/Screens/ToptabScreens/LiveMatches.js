@@ -40,7 +40,7 @@ const Info = () => {
                     </View>
                     <View style={styles.flew_row}>
                         <Text style={styles.left_text}>Toss</Text>
-                        <Text style={styles.right_text}>England opt to bowl</Text>
+                        <Text style={styles.right_text}>India opt to bowl</Text>
                     </View>
                     <View style={styles.flew_row}>
                         <Text style={styles.left_text}>Venue</Text>
@@ -95,9 +95,9 @@ const Live = () => {
     return (
         <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
             <View style={{ padding: height * 0.015 }}>
+                <Text style={{ color: '#000', fontSize: 22, padding: 2 }}>IND 138-5 (19)</Text>
                 <Text style={{ color: 'gray', fontSize: 22, padding: 2 }}>PAK 137-8 (20)</Text>
-                <Text style={{ color: '#000', fontSize: 22, padding: 2 }}>ENG 138-5 (19)</Text>
-                <Text style={{ color: 'teal', fontSize: 14, padding: 3 }}>England won by 5 wkts</Text>
+                <Text style={{ color: 'teal', fontSize: 14, padding: 3 }}>India opt to bowl</Text>
             </View>
             <View style={{ borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1.5, padding: height * 0.015 }}>
                 <Text style={{ color: 'gray', fontSize: 13, padding: 5 }}>Player of the Match</Text>
@@ -401,22 +401,155 @@ const Scorecard = () => {
 
 const Squard = () => {
     return (
-        <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-around', padding: height * 0.04 }}>
-                <Text style={{ Colors: '#000', fontSize: 18, fontWeight: '500' }}>PAK</Text>
-                <Text style={{ Colors: 'gray', fontSize: 20, fontWeight: '500' }}>V/S</Text>
-                <Text style={{ Colors: '#000', fontSize: 18, fontWeight: '500' }}>ENG</Text>
+        <SafeAreaView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: height * 0.012, paddingHorizontal: height * 0.02, backgroundColor: '#CCCCFF' }}>
+                <View style={{ flexDirection: 'row' }}>
+                    <Image
+                        style={{
+                            width: height * 0.05,
+                            height: height * 0.05,
+                            alignSelf: 'center',
+                        }}
+                        source={require('../../assets/icons/flag1.png')}
+                    />
+                    <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingLeft: height * 0.005, alignSelf: 'center' }}>IND</Text>
+                </View>
+                <Text style={{ color: 'gray', fontSize: 20, fontWeight: '500', alignSelf: 'center' }}>V/S</Text>
+                <View style={{ flexDirection: 'row' }}>
+                    <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingRight: height * 0.005, alignSelf: 'center' }}>PAK</Text>
+                    <Image
+                        style={{
+                            width: height * 0.05,
+                            height: height * 0.05,
+                            alignSelf: 'center',
+                        }}
+                        source={require('../../assets/icons/flag2.png')}
+                    />
+                </View>
             </View>
-        </ScrollView>
+            <ScrollView>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Rohit (c)</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Babar Azam (c)</Text>
+                        <Text style={styles.player_squard_right_gray}>Batsman</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Shubman Gill</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Kohli</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Shaheen shah afridi</Text>
+                        <Text style={styles.player_squard_right_gray}>Bowler</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Shreyas lyer</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Rahul (wk)</Text>
+                        <Text style={styles.player_name_2}>WK-Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Suryakumar Yadav</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Axar</Text>
+                        <Text style={styles.player_name_2}>Bowling Allrounder</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Kuldeep Yadav</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Rohit</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Rohit</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+                <View style={styles.flew_row_squard}>
+                    <View style={{ width: '50%', borderRightWidth: 1.5, borderRightColor: 'gray' }}>
+                        <Text style={styles.player_name}>Rohit</Text>
+                        <Text style={styles.player_name_2}>Batsman</Text>
+                    </View>
+                    <View style={{}}>
+                        <Text style={styles.player_squard_right_teal}>Rizwan (wk)</Text>
+                        <Text style={styles.player_squard_right_gray}>b Sam Curran</Text>
+                    </View>
+                </View>
+            </ScrollView>
+        </SafeAreaView>
     )
 };
+
 const Overs = () => {
     return (
         <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
             <View style={{ padding: height * 0.015 }}>
                 <Text style={{ color: 'gray', fontSize: 22, padding: 2 }}>PAK 137-8 (20)</Text>
                 <Text style={{ color: '#000', fontSize: 22, padding: 2 }}>ENG 138-5 (19)</Text>
-                <Text style={{ color: 'teal', fontSize: 14, padding: 3 }}>England won by 5 wkts</Text>
+                <Text style={{ color: 'teal', fontSize: 14, padding: 3 }}>India won by 5 wkts</Text>
             </View>
             <View style={{ borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1.5, padding: height * 0.015 }}>
                 <Text style={{ color: 'gray', fontSize: 13, padding: 5 }}>Player of the Match</Text>
@@ -459,6 +592,7 @@ const Overs = () => {
         </ScrollView>
     )
 };
+
 const Highlights = () => {
     return (
         <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
@@ -488,22 +622,22 @@ const Highlights = () => {
 };
 
 const renderScene = SceneMap({
-    first: Info,
-    second: Live,
+    first: Live,
+    second: Info,
     third: Scorecard,
     fourth: Squard,
     fifth: Overs,
     sixth: Highlights,
 });
 
-const Matches = props => {
+const LiveMatches = props => {
     const navigation = props.navigation;
     const layout = useWindowDimensions();
 
     const [index, setIndex] = useState(0);
     const [routes] = useState([
-        { key: 'first', title: 'Info' },
-        { key: 'second', title: 'Live' },
+        { key: 'first', title: 'Live' },
+        { key: 'second', title: 'Info' },
         { key: 'third', title: 'Scorecard' },
         { key: 'fourth', title: 'Squards' },
         { key: 'fifth', title: 'Overs' },
@@ -540,7 +674,7 @@ const Matches = props => {
                         fontSize: 18,
                         fontWeight: '400',
                         left: width * 0.05,
-                    }}>England v Pakistan</Text>
+                    }}>India v Pakistan</Text>
                 </View>
 
             </View>
@@ -564,7 +698,7 @@ const Matches = props => {
         </SafeAreaView>
     );
 };
-export default Matches;
+export default LiveMatches;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -587,6 +721,14 @@ const styles = StyleSheet.create({
         paddingHorizontal: width * 0.04,
         borderBottomColor: Colors.BG_COLOR,
         borderBottomWidth: 1.5
+    },
+    flew_row_squard: {
+        flexDirection: 'row',
+        paddingVertical: height * 0.012,
+        paddingHorizontal: width * 0.04,
+        borderBottomColor: Colors.BG_COLOR,
+        borderBottomWidth: 1.5,
+        justifyContent: 'space-between'
     },
     flew_row_head: {
         flexDirection: 'row',
@@ -612,7 +754,16 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: '#000000',
         width: '10%'
-
+    },
+    left_text: {
+        fontSize: 12,
+        color: '#000000',
+        width: '45%'
+    },
+    right_text: {
+        fontSize: 12,
+        color: '#000000',
+        width: '50%'
     },
     player_name: {
         color: 'teal',
@@ -620,6 +771,17 @@ const styles = StyleSheet.create({
     },
     player_name_2: {
         fontSize: 12,
-        color: 'gray'
-    }
+        color: 'gray',
+    },
+    player_squard_right_teal: {
+        fontSize: 13.5,
+        color: 'teal',
+        textAlign: 'right'
+    },
+    player_squard_right_gray: {
+        fontSize: 12,
+        color: 'gray',
+        textAlign: 'right'
+    },
+
 });

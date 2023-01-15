@@ -34,7 +34,8 @@ import BrowseTeams from '../Screens/ToptabScreens/BrowseTeams';
 import Archives from '../Screens/ToptabScreens/Archives';
 import ICCMens from '../Screens/ToptabScreens/ICCMens';
 import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
-import Matches from '../Screens/ToptabScreens/Matches';
+import LiveMatches from '../Screens/ToptabScreens/LiveMatches';
+import PastMatches from '../Screens/ToptabScreens/PastMatches';
 import Dashboard from '../Screens/ToptabScreens/Dashboard';
 
 const Stack = createStackNavigator();
@@ -46,7 +47,7 @@ function Navigator({ navigation }) {
         component={Home}
         options={{ headerShown: false }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="ICCWomens"
         component={ICCWomens}
         options={{ headerShown: false }}
@@ -61,7 +62,7 @@ function Navigator({ navigation }) {
         component={Dashboard}
         options={{ headerShown: false }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="Quotes"
         component={Quotes}
         options={{ headerShown: false }}
@@ -71,9 +72,14 @@ function Navigator({ navigation }) {
         component={Photos}
         options={{ headerShown: false }}
       />
-        <Stack.Screen
-        name="Matches"
-        component={Matches}
+      <Stack.Screen
+        name="LiveMatches"
+        component={LiveMatches}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PastMatches"
+        component={PastMatches}
         options={{ headerShown: false }}
       />
       <Stack.Screen
