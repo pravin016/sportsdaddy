@@ -77,11 +77,10 @@ const Home = props => {
       {/* top nav tab  */}
       <Toptab {...props} />
 
+      <ScrollView showsVerticalScrollIndicator={false} style={{
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{}}
-      >
+      }}>
+
         <View style={{
           marginHorizontal: width * 0.035,
           marginTop: height * 0.014
@@ -204,10 +203,10 @@ const Home = props => {
                     borderBottomEndRadius: 8
                   }}>
                     <Text
-                     style={{
-                      color: '#fff',
-                      fontSize: 14,
-                    }}>India opt to bat
+                      style={{
+                        color: '#fff',
+                        fontSize: 14,
+                      }}>India opt to bat
                     </Text>
                   </View>
                 </View>
@@ -331,10 +330,10 @@ const Home = props => {
                     borderBottomEndRadius: 8
                   }}>
                     <Text
-                     style={{
-                      color: '#fff',
-                      fontSize: 14,
-                    }}>India won by 5 wkts
+                      style={{
+                        color: '#fff',
+                        fontSize: 14,
+                      }}>India won by 5 wkts
                     </Text>
                   </View>
                 </View>
@@ -455,11 +454,11 @@ const Home = props => {
                     borderBottomLeftRadius: 8,
                     borderBottomEndRadius: 8
                   }}>
-                    <Text 
-                    style={{
-                      color: '#fff',
-                      fontSize: 14,
-                    }}>Match postponed
+                    <Text
+                      style={{
+                        color: '#fff',
+                        fontSize: 14,
+                      }}>Match postponed
                     </Text>
                   </View>
                 </View>
@@ -901,7 +900,6 @@ const Home = props => {
           </View>
         </View>
 
-
         {/* Squard List section  */}
         <View style={{
           height: height * 0.99,
@@ -1232,9 +1230,11 @@ const Home = props => {
           </View>
         </View>
 
-
         {/* bottom bg gradiant  */}
-        <View>
+        <View style={{
+          marginBottom: height * 0.1,
+          backgroundColor: '#fff'
+        }}>
 
           <LinearGradient
             start={{ x: 0, y: 1 }}
@@ -1244,7 +1244,6 @@ const Home = props => {
               width: '100%',
               alignSelf: 'center',
               padding: width * 0.03,
-              paddingVertical: height * 0.08,
             }}>
             <View style={{
               paddingHorizontal: width * 0.01,
@@ -1814,7 +1813,7 @@ const Home = props => {
                     Players Hub
                   </Text>
                   <TouchableOpacity
-                    onPress={handlePress}
+                    onPress={() => navigation.navigate('BrowseTeams')}
                     style={{
                       height: height * 0.1,
                       width: '100%',
@@ -1852,7 +1851,7 @@ const Home = props => {
 
                   </View>
                   <TouchableOpacity
-                    onPress={handlePress}
+                    onPress={() => navigation.navigate('BrowseTeams')}
                     style={{
                       height: height * 0.1,
                       width: '100%',
@@ -1884,11 +1883,210 @@ const Home = props => {
               </View>
             </View>
           </LinearGradient>
+
+          {/* live match score  */}
+          <View style={{
+            padding: 10
+          }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text
+                style={{
+                  fontSize: 24,
+                  fontWeight: '500',
+                  color: '#000',
+                }}>
+                Latest News
+              </Text>
+              <TouchableOpacity onPress={handlePressContent}>
+                <Text
+                  style={{
+                    fontSize: 18,
+                    fontWeight: '500',
+                    color: Colors.PRIMARY_2,
+                  }}>more</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView
+              style={{ paddingTop: height * 0.016 }}
+              horizontal={true}>
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img6.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handlePressContent}
+                style={styles.news_card}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img8.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img3.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img4.jpg')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img8.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img3.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={handlePressContent}
+
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img4.jpg')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+
+
         </View>
 
+
       </ScrollView>
-
-
       <BottomTab {...props} />
     </SafeAreaView>
   );
@@ -1911,4 +2109,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  title: { color: 'black', fontWeight: '500', fontSize: 16, },
+  quiz_img: {
+    height: width * 0.4,
+    width: '100%',
+    borderRadius: 20
+  },
+  sub_title: { color: 'gray', fontSize: 13, fontWeight: '500', padding: 3 },
+  quiz_card: { backgroundColor: '#fff' },
+  news_card: {
+    width: width * 0.62,
+    marginRight: width * 0.025
+  }
 });

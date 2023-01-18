@@ -8,6 +8,7 @@ import {
     StatusBar,
     TouchableOpacity,
     Dimensions,
+    Image
 } from 'react-native';
 import { Colors } from '../theme/color';
 import LinearGradient from 'react-native-linear-gradient';
@@ -33,6 +34,44 @@ const Photos = props => {
     const showModal = () => setVisible(true);
     const hideModal = () => setVisible(false);
     const containerStyle = { backgroundColor: 'white', padding: 20 };
+    const RowCard = () => {
+        return (
+            <>
+                <View style={{ flexDirection: 'row', width: '100%' }}>
+                    <TouchableOpacity onPress={showModal}
+                        style={{ height: height * 0.17, width: "33.33%" }}>
+                        {/* <FastImage
+                        style={{ width: "100%", height: "100%" }}
+                        source={{
+                            uri: 'https://cdn.britannica.com/63/211663-050-A674D74C/Jonny-Bairstow-batting-semifinal-match-England-Australia-2019.jpg',
+                            headers: { Authorization: 'someAuthToken' },
+                            priority: FastImage.priority.normal,
+                        }}
+                        resizeMode={FastImage.resizeMode.contain}
+                    /> */}
+                        <Image
+                            style={styles.quiz_img}
+                            source={require('../assets/images/img6.png')}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={showModal}
+                        style={{ height: height * 0.17, width: "33.33%" }}>
+                        <Image
+                            style={styles.quiz_img}
+                            source={require('../assets/images/img6.png')}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={showModal}
+                        style={{ height: height * 0.17, width: "33.33%" }}>
+                        <Image
+                            style={styles.quiz_img}
+                            source={require('../assets/images/img6.png')}
+                        />
+                    </TouchableOpacity>
+                </View>
+            </>
+        )
+    }
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -69,40 +108,52 @@ const Photos = props => {
 
             </View>
 
-            <View style={{ flexDirection: 'row' }}>
-                <TouchableOpacity onPress={showModal}>
-                    <FastImage
-                        style={{ width: 150, height: 150 }}
-                        source={{
-                            uri: 'https://cdn.britannica.com/63/211663-050-A674D74C/Jonny-Bairstow-batting-semifinal-match-England-Australia-2019.jpg',
-                            headers: { Authorization: 'someAuthToken' },
-                            priority: FastImage.priority.normal,
-                        }}
-                        resizeMode={FastImage.resizeMode.contain}
-                    />
-                </TouchableOpacity>
-            </View>
+            <ScrollView>
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+                <RowCard />
+            </ScrollView>
 
-            <Modal visible={visible} onDismiss={hideModal} contentContainerStyle={containerStyle}>
-                <TouchableOpacity onPress={hideModal}>
-                    <MaterialIcons
-                        name='keyboard-backspace'
-                        size={30}
-                        color={Colors.PRIMARY_2}
-                    />
-                </TouchableOpacity>
-                <FastImage
-                    style={{ width: '100%', height: '100%' }}
-                    source={{
-                        uri: 'https://cdn.britannica.com/63/211663-050-A674D74C/Jonny-Bairstow-batting-semifinal-match-England-Australia-2019.jpg',
-                        headers: { Authorization: 'someAuthToken' },
-                        priority: FastImage.priority.normal,
-                    }}
-                    resizeMode={FastImage.resizeMode.contain}
-                />
 
-
-            </Modal>
         </SafeAreaView>
     );
 };
@@ -149,6 +200,11 @@ const styles = StyleSheet.create({
     },
     rbs_row: {
         width: '20%', fontSize: 13, color: 'black'
-    }
-
+    },
+    quiz_img: {
+        height: '100%',
+        width: '100%',
+        borderColor: '#fff',
+        borderWidth: 2
+    },
 });
