@@ -14,6 +14,7 @@ import {
 import { Colors } from '../theme/color';
 import RBSheet from "react-native-raw-bottom-sheet";
 import LinearGradient from 'react-native-linear-gradient';
+import Lottie from 'lottie-react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
@@ -155,6 +156,13 @@ const MultiGames = props => {
                         }}
                         source={require('../assets/images/abdev.png')}
                     />
+                    <Lottie source={require('../assets/animation/multigames/ball.json')}
+                        autoPlay loop
+                        style={{
+                            zIndex: 1,
+                            bottom: height * 0.25
+                        }}
+                    />
                 </View>
                 <View style={{
                     borderRadius: 8,
@@ -177,14 +185,7 @@ const MultiGames = props => {
                             }}>
                             {item.name}
                         </Text>
-                        <Feather
-                            name='arrow-right-circle'
-                            size={20}
-                            color={'green'}
-                            style={{
-                                marginTop: height * 0.004,
-                            }}
-                        />
+
                     </View>
                     <Text style={{ color: 'gray', fontSize: 12 }}>{item.country}</Text>
                 </View>
@@ -228,7 +229,7 @@ const MultiGames = props => {
                 </View>
 
             </View>
-            
+
             {/* <ScrollView> */}
             <LinearGradient
                 start={{ x: 0, y: 1 }}

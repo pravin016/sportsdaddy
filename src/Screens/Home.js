@@ -760,6 +760,195 @@ const Home = props => {
 
           </View>
 
+          {/* Latest News  */}
+          <View style={{
+            padding: 10
+          }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text
+                style={{
+                  fontSize: 24,
+                  fontWeight: '500',
+                  color: '#000',
+                }}>
+                Latest News
+              </Text>
+              <TouchableOpacity onPress={handlePressContent}>
+                <Text
+                  style={{
+                    fontSize: 18,
+                    fontWeight: '500',
+                    color: Colors.PRIMARY_2,
+                  }}>more</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView
+              style={{ paddingTop: height * 0.016 }}
+              horizontal={true}>
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img6.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => navigation.navigate('News')}
+                style={styles.news_card}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img8.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img3.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img4.jpg')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img8.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img3.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('News')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../assets/images/img4.jpg')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+
           {/* most watched  */}
           <TouchableOpacity
             onPress={handlePress}
@@ -2105,195 +2294,6 @@ const Home = props => {
               </ScrollView>
             </View>
           </ LinearGradient>
-
-          {/* Latest News  */}
-          <View style={{
-            padding: 10
-          }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text
-                style={{
-                  fontSize: 24,
-                  fontWeight: '500',
-                  color: '#000',
-                }}>
-                Latest News
-              </Text>
-              <TouchableOpacity onPress={handlePressContent}>
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontWeight: '500',
-                    color: Colors.PRIMARY_2,
-                  }}>more</Text>
-              </TouchableOpacity>
-            </View>
-            <ScrollView
-              style={{ paddingTop: height * 0.016 }}
-              horizontal={true}>
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img6.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={() => navigation.navigate('News')}
-                style={styles.news_card}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img8.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img3.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img4.jpg')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img8.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img3.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img4.jpg')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
 
           {/* ICC CRICKET Rankings section  */}
           <LinearGradient

@@ -86,7 +86,7 @@ const Toptab = props => {
                         />
                     </TouchableOpacity>
                     <TouchableOpacity
-                        onPress={() => navigation.navigate('MultiGames')}
+                        // onPress={() => navigation.navigate('MultiGames')}
                         >
                         <Feather
                             name='more-vertical'
