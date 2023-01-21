@@ -139,7 +139,10 @@ const More = props => {
           </View>
 
           <View style={styles.group}>
-            <TouchableOpacity style={styles.more_sections}>
+            <TouchableOpacity style={styles.more_sections}
+
+              onPress={() => navigation.navigate('AllGames')}>
+
               <Ionicons
                 name='md-game-controller-outline'
                 size={22}
@@ -202,7 +205,7 @@ const More = props => {
               <Text style={styles.more_text}>ICC Rankings - Men</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.more_sections}
-            onPress={()=> navigation.navigate('ICCWomens')}>
+              onPress={() => navigation.navigate('ICCWomens')}>
               <MaterialIcons
                 name='score'
                 size={22}

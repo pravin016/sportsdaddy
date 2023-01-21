@@ -21,6 +21,7 @@
     "react-native": "0.70.5",
     "react-native-element-dropdown": "^2.3.1",
     "react-native-fast-image": "^8.6.3",
+    "react-native-game-engine": "^1.2.0",
     "react-native-gesture-handler": "^2.8.0",
     "react-native-linear-gradient": "^2.6.2",
     "react-native-pager-view": "^6.1.0",

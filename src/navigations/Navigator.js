@@ -14,6 +14,8 @@ import Terms from '../Screens/About/Terms';
 import BrowsePlayer from '../Screens/BrowsePlayer';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
+import Game from '../Screens/Game/Game';
+import AllGames from '../Screens/AllGames';
 import Splash from '../Screens/Spalsh';
 import Home from '../Screens/Home';
 import Photos from '../Screens/Photos';
@@ -22,7 +24,6 @@ import Registration from '../Screens/Users/Registration';
 import Login from '../Screens/Users/Login';
 import Otp from '../Screens/Users/Otp';
 import OtpOk from '../Screens/Users/OtpOk';
-// import SidebarMenu from '../Screens/SidebarMenu';
 import Onboarding from '../Screens/onboarding/Onboarding';
 import Onboarding2 from '../Screens/onboarding/Onboarding2';
 import Onboarding3 from '../Screens/onboarding/Onboarding3';
@@ -48,8 +49,18 @@ function Navigator({ navigation }) {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name="Game"
+        component={Game}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name="ICCWomens"
         component={ICCWomens}
+        options={{ headerShown: false }}
+      />
+       <Stack.Screen
+        name="AllGames"
+        component={AllGames}
         options={{ headerShown: false }}
       />
       <Stack.Screen
