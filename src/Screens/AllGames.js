@@ -72,7 +72,8 @@ const AllGames = props => {
                         alignSelf: 'center',
                         paddingBottom: height * 0.03,
                     }}>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                        onPress={() => navigation.navigate('Game')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/game1.jpg')}
@@ -85,7 +86,8 @@ const AllGames = props => {
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                        onPress={() => navigation.navigate('Game2')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/game6.webp')}
@@ -97,7 +99,7 @@ const AllGames = props => {
                             <Text style={styles.sub_title}>Cricket and fun</Text>
                         </View>
                     </TouchableOpacity>
-                    
+
                     <TouchableOpacity style={styles.quiz_card}>
                         <Image
                             style={styles.quiz_img}
@@ -123,7 +125,7 @@ const AllGames = props => {
                             <Text style={styles.sub_title}>Doom took top honors in our 2016 game of the year deathmatch with an incredibly confident reimagining of the classic shooter franchise that started it all.</Text>
                         </View>
                     </TouchableOpacity>
-                    
+
                     <TouchableOpacity style={styles.quiz_card}>
                         <Image
                             style={styles.quiz_img}

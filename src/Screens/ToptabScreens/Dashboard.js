@@ -51,7 +51,7 @@ const Dashboard = props => {
 
     const [index, setIndex] = useState(0);
     const [routes] = useState([
-        { key: 'first', title: 'Home' , },
+        { key: 'first', title: 'Home', },
         { key: 'second', title: 'Live' },
     ]);
     return (
@@ -60,7 +60,7 @@ const Dashboard = props => {
             {/* top nav tab  */}
             <Toptab {...props} />
 
-            <TabView 
+            <TabView
                 indicatorStyle={{ backgroundColor: Colors.PRIMARY_1, }}
                 style={{ fontSize: 12 }}
                 navigationState={{ index, routes }}

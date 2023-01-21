@@ -72,7 +72,8 @@ const Quiz = props => {
                         alignSelf: 'center',
                         paddingBottom: height * 0.03,
                     }}>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img6.png')}
@@ -85,7 +86,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img18.png')}
@@ -98,7 +100,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img11.jpg')}
@@ -111,7 +114,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img12.jpg')}
@@ -124,7 +128,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img21.png')}
@@ -137,7 +142,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img7.jpg')}
@@ -150,7 +156,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img22.png')}
@@ -163,7 +170,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img6.png')}
@@ -176,7 +184,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img13.jpg')}
@@ -189,7 +198,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img2.png')}
@@ -202,7 +212,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img3.png')}
@@ -215,7 +226,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img22.png')}
@@ -228,7 +240,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img2.png')}
@@ -241,7 +254,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img8.png')}
@@ -254,7 +268,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img6.png')}
@@ -267,7 +282,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img5.jpg')}
@@ -280,7 +296,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img7.jpg')}
@@ -293,7 +310,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img2.png')}
@@ -306,7 +324,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img4.jpg')}
@@ -319,7 +338,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img18.png')}
@@ -332,7 +352,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img2.png')}
@@ -345,7 +366,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img4.jpg')}
@@ -358,7 +380,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img6.png')}
@@ -371,7 +394,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img7.jpg')}
@@ -384,7 +408,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img11.jpg')}
@@ -397,7 +422,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img6.png')}
@@ -410,7 +436,8 @@ const Quiz = props => {
                                 Lorem Ipsum has been the industry's</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.quiz_card}>
+                    <TouchableOpacity style={styles.quiz_card}
+                    onPress={()=> navigation.navigate('QuizQuestion')}>
                         <Image
                             style={styles.quiz_img}
                             source={require('../assets/images/img7.jpg')}

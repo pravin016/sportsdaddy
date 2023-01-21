@@ -14,7 +14,10 @@ import Terms from '../Screens/About/Terms';
 import BrowsePlayer from '../Screens/BrowsePlayer';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
+import QuizQuestion from '../Screens/QuizQuestion';
+import News from '../Screens/News';
 import Game from '../Screens/Game/Game';
+import Game2 from '../Screens/Game/Game2';
 import AllGames from '../Screens/AllGames';
 import Splash from '../Screens/Spalsh';
 import Home from '../Screens/Home';
@@ -54,11 +57,26 @@ function Navigator({ navigation }) {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name="Game2"
+        component={Game2}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name="ICCWomens"
         component={ICCWomens}
         options={{ headerShown: false }}
       />
        <Stack.Screen
+        name="QuizQuestion"
+        component={QuizQuestion}
+        options={{ headerShown: false }}
+      />
+       <Stack.Screen
+        name="News"
+        component={News}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name="AllGames"
         component={AllGames}
         options={{ headerShown: false }}

@@ -1247,6 +1247,7 @@ const Home = props => {
             }}>
             <View style={{
               paddingHorizontal: width * 0.01,
+              marginTop: height * 0.056
             }}>
               <Text
                 style={{
@@ -1265,7 +1266,8 @@ const Home = props => {
                   backgroundColor: Colors.PRIMARY_2,
                   marginVertical: height * 0.02,
                   borderRadius: 25,
-                  elevation: 10
+                  elevation: 10,
+
                 }}>
                 <Image
                   style={{
@@ -1606,7 +1608,7 @@ const Home = props => {
 
               {/* blue bg gradian  */}
               <View style={{
-                marginVertical: height * 0.012
+                marginVertical: height * 0.012,
               }}>
                 <TouchableOpacity
                   onPress={() => navigation.navigate('Quiz')}>
@@ -1884,7 +1886,227 @@ const Home = props => {
             </View>
           </LinearGradient>
 
-          {/* live match score  */}
+          {/* timeline section  */}
+          <LinearGradient
+            start={{ x: 0, y: 1 }}
+            end={{ x: 1, y: 0 }}
+            colors={[Colors.PRIMARY_2, Colors.PRIMARY_1]}
+            style={{
+              width: '100%',
+              alignSelf: 'center',
+              padding: width * 0.03,
+            }}>
+            <View style={{
+              padding: 10,
+              // backgroundColor: Colors.PRIMARY_2
+            }}>
+              <View style={{}}>
+                <Text
+                  style={{
+                    fontSize: 22,
+                    fontWeight: '500',
+                    color: '#fff',
+                    paddingTop: height * 0.01
+                  }}>
+                  T20 WORLD CUP TIMELINE
+                </Text>
+              </View>
+              <ScrollView
+                style={{ paddingTop: height * 0.025 }}
+                horizontal={true}>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.timeline_year}>2021</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2014</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.timeline_year}>2012</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.timeline_year}>2010</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2007</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.timeline_year}>2009</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2004</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2003</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.timeline_year}>2002</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2001</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.timeline_year}>2000</Text>
+                  </View>
+                </TouchableOpacity>
+
+              </ScrollView>
+            </View>
+          </ LinearGradient>
+
+          {/* Latest News  */}
           <View style={{
             padding: 10
           }}>
@@ -1911,8 +2133,7 @@ const Home = props => {
               horizontal={true}>
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -1929,9 +2150,8 @@ const Home = props => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                onPress={handlePressContent}
+                onPress={() => navigation.navigate('News')}
                 style={styles.news_card}
-
               >
                 <View >
                   <Image
@@ -1949,8 +2169,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -1968,8 +2187,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -1987,8 +2205,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -2006,8 +2223,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -2025,8 +2241,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -2044,8 +2259,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -2063,8 +2277,7 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={handlePressContent}
-
+                onPress={() => navigation.navigate('News')}
               >
                 <View >
                   <Image
@@ -2082,9 +2295,179 @@ const Home = props => {
             </ScrollView>
           </View>
 
+          {/* ICC CRICKET Rankings section  */}
+          <LinearGradient
+            start={{ x: 0, y: 1 }}
+            end={{ x: 1, y: 0 }}
+            colors={[Colors.PRIMARY_2, Colors.LIGHT_BG]}
+            style={{
+              width: '100%',
+              alignSelf: 'center',
+              padding: width * 0.03,
+            }}>
+            <View style={{
+              padding: 10,
+              // backgroundColor: '#fff'
+            }}>
+              <View style={{}}>
+                <Text
+                  style={{
+                    fontSize: 22,
+                    fontWeight: '500',
+                    color: '#000',
+                    paddingTop: height * 0.012
+                  }}>
+                  ICC CRICKET Rankings
+                </Text>
+              </View>
+              <ScrollView
+                style={{ paddingTop: height * 0.025 }}
+                horizontal={true}>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>India</Text>
+                    <Text style={styles.rating}>Rating: 129</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Pakistan</Text>
+                    <Text style={styles.rating}>Rating: 128</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={[styles.timeline_img,
+                    ]}
+                    source={require('../assets/icons/us.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>America</Text>
+                    <Text style={styles.rating}>Rating: 128</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag1.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>West Indies</Text>
+                    <Text style={styles.rating}>Rating: 128</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>New Zealand</Text>
+                    <Text style={styles.rating}>Rating: 128</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={[styles.timeline_img,
+                    ]}
+                    source={require('../assets/icons/us.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>England</Text>
+                    <Text style={styles.rating}>Rating: 129</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={styles.timeline_img}
+                    source={require('../assets/icons/flag2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Namibia</Text>
+                    <Text style={styles.rating}>Rating: 129</Text>
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.timeline_section}
+                  onPress={handlePressContent}
+                >
+                  <Image
+                    style={[styles.timeline_img,
+                    ]}
+                    source={require('../assets/icons/us.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.005,
+                    alignSelf: 'center'
+                  }}>
+                    <Text style={styles.timeline_title}>Banladesh</Text>
+                    <Text style={styles.rating}>Rating: 129</Text>
+                  </View>
+                </TouchableOpacity>
+
+              </ScrollView>
+            </View>
+          </ LinearGradient>
 
         </View>
-
 
       </ScrollView>
       <BottomTab {...props} />
@@ -2109,16 +2492,38 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  title: { color: 'black', fontWeight: '500', fontSize: 16, },
+  title: { color: 'black', fontWeight: '500', fontSize: 15, },
+  timeline_title: {
+    color: 'black', fontWeight: '500', fontSize: 16,
+    alignSelf: 'center',
+  },
   quiz_img: {
     height: width * 0.4,
     width: '100%',
     borderRadius: 20
   },
   sub_title: { color: 'gray', fontSize: 13, fontWeight: '500', padding: 3 },
+  timeline_year: {
+    color: Colors.LIGHT_BG, fontSize: 13, fontWeight: '500', padding: 3,
+    alignSelf: 'center',
+  },
+  rating: {
+    color: Colors.PRIMARY_2, fontSize: 13, fontWeight: '500', padding: 3,
+    alignSelf: 'center'
+  },
   quiz_card: { backgroundColor: '#fff' },
   news_card: {
     width: width * 0.62,
     marginRight: width * 0.025
+  },
+  timeline_img: {
+    height: height * 0.12,
+    width: height * 0.12,
+    borderWidth: 2.5,
+    borderColor: '#fff',
+    borderRadius: 70,
+  },
+  timeline_section: {
+    paddingRight: width * 0.04,
   }
 });
