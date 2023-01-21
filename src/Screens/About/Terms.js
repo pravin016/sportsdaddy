@@ -5,23 +5,25 @@ import {
     Image,
     SafeAreaView,
     StyleSheet,
-    ScrollView,
+    Linking,
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    FlatList
+    Animated,
 } from 'react-native';
+import { ScrollView, State } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/color';
-import RBSheet from "react-native-raw-bottom-sheet";
 import LinearGradient from 'react-native-linear-gradient';
-import Feather from 'react-native-vector-icons/Feather';
+import RBSheet from "react-native-raw-bottom-sheet";
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Feather from 'react-native-vector-icons/Feather';
 const { height, width } = Dimensions.get('window');
 
 const Terms = props => {
     const navigation = props.navigation;
     const DirectorsRefRBSheet = useRef();
-
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -43,21 +45,20 @@ const Terms = props => {
                 >
                     <MaterialIcons
                         name='keyboard-backspace'
-                        size={28}
+                        size={30}
                         color={Colors.LIGHT_SKY}
                     />
                 </TouchableOpacity>
                 <View style={{ justifyContent: 'center' }}>
                     <Text style={{
                         color: Colors.LIGHT_SKY,
-                        fontSize: 18,
+                        fontSize: 19,
                         fontWeight: '400',
                         left: width * 0.05,
-                    }}>Terms of Use</Text>
+                    }}>Tearms and Conditions</Text>
                 </View>
 
             </View>
-
             <ScrollView>
                 <LinearGradient
                     start={{ x: 0, y: 1 }}
@@ -67,26 +68,52 @@ const Terms = props => {
                         width: '100%',
                         height: '100%',
                         alignSelf: 'center',
-                        paddingBottom: height * 0.03,
+                        paddingVertical: height * 0.01,
+                        paddingBottom: height * 0.085,
                     }}>
-                    <TouchableOpacity style={styles.quiz_card}>
-                        <Image
-                            style={styles.quiz_img}
-                            source={require('../../assets/images/img6.png')}
-                        />
-                        <View style={{
-                            padding: height * 0.018,
-                        }}>
-                            <Text style={styles.title}>World Test Championship 2021 quiz</Text>
-                            <Text style={styles.sub_title}>Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                                Lorem Ipsum has been the industry's</Text>
-                        </View>
-                    </TouchableOpacity>
-                  
-                 
+
+                    <Image
+                        source={require('../../assets/images/logo.png')}
+                        style={{
+                            height: height * 0.12,
+                            width: height * 0.12,
+                            resizeMode: 'contain',
+                            alignSelf: 'center',
+                            marginVertical: height * 0.03,
+                        }}
+                    />
+
+                    <View>
+                        <Text style={styles.more_text}>
+                            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a
+                            piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock,
+                            a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin
+                            words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical
+                            literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33
+                            of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC.
+                            This book is a treatise on the theory of ethics, very popular during the Renaissance. The first
+                            line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+                            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a
+                            piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock,
+                            a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin
+                            words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical
+                            literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33
+                            of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC.
+                            This book is a treatise on the theory of ethics, very popular during the Renaissance. The first
+                            line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+                            Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a
+                            piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock,
+                            a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin
+                            words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical
+                            literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33
+                            of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC.
+                            This book is a treatise on the theory of ethics, very popular during the Renaissance. The first
+                            line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+                        </Text>
+                    </View>
+
                 </LinearGradient>
             </ScrollView>
-
 
         </SafeAreaView>
     );
@@ -95,15 +122,25 @@ export default Terms;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.LIGHT_SKY,
+        backgroundColor: Colors.PRIMARY_2,
         height: '100%'
     },
-    title: { color: 'black', fontWeight: '500', fontSize: 18 },
-    quiz_img: {
-        width: width * 1,
-        height: width * 0.55,
-        alignSelf: 'center',
+    more_sections: {
+        backgroundColor: Colors.LIGHT_SKY,
+        flexDirection: 'row',
+        height: height * 0.075,
+        paddingHorizontal: width * 0.03,
+        marginVertical: height * 0.0009
     },
-    sub_title: { color: '#000000', fontSize: 12, paddingTop: height * 0.01 },
-    quiz_card: { marginTop: height * 0.015, backgroundColor: '#fff' }
+    more_text: {
+        color: '#000',
+        fontSize: 15,
+        alignSelf: 'center',
+        paddingHorizontal: '3%'
+    },
+
+    options_icon: {
+        alignSelf: 'center',
+        marginRight: width * 0.035
+    }
 });

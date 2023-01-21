@@ -12,6 +12,7 @@ import AboutApp from '../Screens/About/AboutApp';
 import PrivacyPolicy from '../Screens/About/PrivacyPolicy';
 import Terms from '../Screens/About/Terms';
 import BrowsePlayer from '../Screens/BrowsePlayer';
+import MultiGames from '../Screens/MultiGames';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
 import QuizQuestion from '../Screens/QuizQuestion';
@@ -59,6 +60,11 @@ function Navigator({ navigation }) {
       <Stack.Screen
         name="Game2"
         component={Game2}
+        options={{ headerShown: false }}
+      />
+       <Stack.Screen
+        name="MultiGames"
+        component={MultiGames}
         options={{ headerShown: false }}
       />
       <Stack.Screen
