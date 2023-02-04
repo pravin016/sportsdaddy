@@ -15,11 +15,16 @@ import {
 import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Octicons from 'react-native-vector-icons/Octicons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Feather from 'react-native-vector-icons/Feather';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import moment from 'moment';
 
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import Lottie from 'lottie-react-native';
 import Tts from 'react-native-tts';
+import { TextInput } from 'react-native-gesture-handler';
 
 const Info = () => {
     return (
@@ -97,8 +102,38 @@ const Info = () => {
 };
 
 const Live = () => {
+
+    const [Comments, SetComments] = useState([]);
+    const [commentValue, setCommentValue] = useState('');
+    const [showComment, setShowComment] = useState(false);
+    const [heart, setHeart] = useState(false);
+    const InputRef = useRef();
+
+
+    useEffect(() => {
+        setTimeout(() => {
+            setHeart(false)
+        }, 3900);
+    });
+
+    // Function to add comments to array
+    const AddToComments = () => {
+        let temp = {
+            id: GenerateUniqueID(),
+            commentValue: commentValue,
+        };
+        SetComments([...Comments, temp]); // Adds comment to Array
+        InputRef.current.clear(); // This clears the TextInput Field
+    };
+
+    // Function to Generate a Unique ID for array elements
+    const GenerateUniqueID = () => {
+        return Math.floor(Math.random() * Date.now()).toString();
+    };
+
     const [mute, setmute] = useState(false);
     const [fourScore, setfourScore] = useState(true);
+
     // Tts.speak('Batting');
 
     // Tts.speak('1 wicket', {
@@ -132,19 +167,19 @@ const Live = () => {
     return (
         <SafeAreaView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
 
-            <View style={{ backgroundColor: '#000', height: '28%', width: '100%' }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: height * 0.026 }}>
+            <View style={{ backgroundColor: '#000', height: '27%', width: '100%' }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: height * 0.02 }}>
                     <TouchableOpacity onPress={VoiceStart}>
                         {!mute ?
                             <Octicons
                                 name='mute'
-                                size={27}
+                                size={26}
                                 color={Colors.LIGHT_SKY}
                             />
                             :
                             <Octicons
                                 name='unmute'
-                                size={27}
+                                size={26}
                                 color={Colors.LIGHT_SKY}
                             />
                         }
@@ -163,45 +198,14 @@ const Live = () => {
                                 alignSelf: 'center'
                             }}
                         /> :
-                        <Text style={{ fontSize: 32, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>2 Runs</Text>
+                        <Text style={{ fontSize: 30, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>2 Runs</Text>
                     }
-                    {/* {wicketScore ?
-                        <Lottie source={require('../../assets/animation/ball2.json')}
-                            autoPlay loop
-                            style={{
-                                height: height * 0.085,
-                                width: height * 0.085,
-                                alignSelf: 'center'
-                            }}
-                        /> : null
-                    } */}
-                    {/* 
-                            
-                            <Lottie source={require('../../assets/animation/score4.json')}
-                                autoPlay loop
-                                style={{
-                                    height: height * 0.085,
-                                    width: height * 0.085,
-                                    alignSelf: 'center',
-                                }}
-                            /> */}
-                    {/* <Lottie source={require('../../assets/animation/ball.json')}
-                    autoPlay loop
-                    style={{
-                        zIndex: 1,
-                    }}
-                /> */}
-                    {/* <Lottie source={require('../../assets/animation/bat-ball.json')}
-                    autoPlay loop
-                    style={{
-                        zIndex: 1,
-                    }}
-                /> */}
+
                 </View>
 
             </View>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: height * 0.012, paddingHorizontal: height * 0.02, backgroundColor: '#CCCCFF' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: height * 0.008, paddingHorizontal: height * 0.02, backgroundColor: '#CCCCFF' }}>
                 <View style={{ flexDirection: 'row' }}>
                     <Image
                         style={{
@@ -213,7 +217,7 @@ const Live = () => {
                     />
                     <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingLeft: height * 0.005, alignSelf: 'center' }}>IND</Text>
                 </View>
-                <Text style={{ color: 'gray', fontSize: 20, fontWeight: '500', alignSelf: 'center' }}>V/S</Text>
+                <Text style={{ color: 'gray', fontSize: 18, fontWeight: '500', alignSelf: 'center' }}>V/S</Text>
                 <View style={{ flexDirection: 'row' }}>
                     <Text style={{ color: '#000', fontSize: 18, fontWeight: '500', paddingRight: height * 0.005, alignSelf: 'center' }}>PAK</Text>
                     <Image
@@ -446,8 +450,133 @@ const Live = () => {
                     <Text style={[styles.live_commentry_score, { backgroundColor: 'orange' }]}>W</Text>
                     <Text style={[styles.right_text, { width: '65%' }]}>Shaheen shah afridi to Kohli: Wicket! caught By afridi. No Run</Text>
                 </View>
-                
+
             </ScrollView>
+
+            <View style={styles.comment_section}>
+                {
+                    showComment == true ?
+                        <View style={{
+                            backgroundColor: '#fff',
+                            height: height * 0.45,
+                            width: '100%',
+                            elevation: 10,
+                            padding: 15,
+                            borderRadius: 29,
+                            marginVertical: height * 0.007,
+                        }}>
+                            <TouchableOpacity onPress={() => setShowComment(false)}>
+                                <Feather
+                                    name='chevrons-down'
+                                    size={28}
+                                    color={Colors.PRIMARY_2}
+                                    style={{
+                                        alignSelf: 'flex-end',
+                                        paddingHorizontal: height * 0.01
+                                    }}
+                                />
+                            </TouchableOpacity>
+                            <ScrollView style={{
+
+                            }}>
+                                {Comments.map((c) => (
+                                    <View style={styles.showComment_container} key={c.id}>
+                                        <View style={{ justifyContent: 'center' }}>
+                                            <View style={{
+                                                backgroundColor: Colors.PRIMARY_2,
+                                                height: height * 0.034,
+                                                width: height * 0.034,
+                                                borderRadius: 50,
+                                                justifyContent: 'center',
+                                                alignItems: 'center'
+                                            }}>
+                                                <Text style={{
+                                                    color: '#fff',
+                                                    fontSize: 10,
+                                                }}>
+                                                    JP
+                                                </Text>
+                                            </View>
+                                        </View>
+                                        <Text style={{
+                                            color: 'gray', fontSize: 15,
+                                            alignSelf: 'center', paddingLeft: height * 0.007, width: '81%'
+                                        }}>{c.commentValue}
+                                        </Text>
+                                        <Text style={{ color: '#000', fontSize: 11, alignItems: 'center', alignSelf: 'center', fontWeight: '500' }}>
+                                            {moment(new Date()).format("hh:mm")}
+                                        </Text>
+                                    </View>
+                                ))}
+                            </ScrollView>
+                        </View>
+                        :
+                        null
+                }
+                <View style={styles.chatbox_section}>
+                    <View style={{
+                        backgroundColor: Colors.PRIMARY_2,
+                        height: height * 0.06,
+                        width: height * 0.06,
+                        borderRadius: 50,
+                        justifyContent: 'center',
+                        alignItems: 'center'
+                    }}>
+                        <Text style={{
+                            color: '#fff',
+                            fontSize: 15,
+                            fontWeight: '500'
+                        }}>
+                            JP
+                        </Text>
+                    </View>
+                    <View style={{
+                        justifyContent: 'center', flex: 1,
+                    }}>
+                        <TextInput
+                            style={styles.input_txt}
+                            onChangeText={(text) => { setCommentValue(text); setShowComment(true) }}
+                            placeholder="Add a Comment..."
+                            ref={InputRef}
+                            placeholderTextColor='gray'
+                            value={commentValue}
+                        />
+                    </View>
+                    <TouchableOpacity
+                        onPress={() => AddToComments()}>
+                        <Ionicons
+                            name='md-send-outline'
+                            size={26}
+                            color={Colors.PRIMARY_2}
+                            style={{ marginRight: width * 0.025 }}
+                        />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                        onPress={() => setHeart(true)}>
+                        <AntDesign
+                            name='heart'
+                            size={26}
+                            color={'red'}
+                            style={{ marginRight: width * 0.03 }}
+                        />
+                    </TouchableOpacity>
+                    {
+                        heart == true ?
+                            <Lottie source={require('../../assets/animation/heart.json')}
+                                autoPlay loop
+                                style={{
+                                    height: height * 0.25,
+                                    width: height * 0.25,
+                                    bottom: 50,
+                                    color: 'red'
+                                }}
+                            />
+                            :
+                            null
+                    }
+                </View>
+            </View>
+
         </SafeAreaView >
     )
 };
@@ -964,7 +1093,7 @@ const LiveMatches = props => {
                     paddingHorizontal: '4%',
                     borderBottomColor: Colors.PRIMARY_1,
                     borderBottomWidth: 0.7,
-                    paddingVertical: height * 0.02,
+                    paddingVertical: height * 0.018,
                     backgroundColor: Colors.PRIMARY_2
                 }}>
                 <TouchableOpacity
@@ -985,7 +1114,7 @@ const LiveMatches = props => {
                         fontSize: 18,
                         fontWeight: '400',
                         left: width * 0.05,
-                    }}>India v Pakistan</Text>
+                    }}>India v/s Pakistan</Text>
                 </View>
 
             </View>
@@ -1015,6 +1144,35 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.LIGHT_SKY,
         height: '100%'
+    },
+    showComment_container: {
+        flexDirection: 'row',
+        paddingVertical: height * 0.008,
+    },
+    input_txt: {
+        width: '95%',
+        fontSize: 13,
+        color: '#000',
+        paddingLeft: height * 0.008
+    },
+    comment_section: {
+        position: 'absolute',
+        bottom: height * 0.012,
+        width: '100%',
+        marginHorizontal: '7%',
+        alignSelf: 'center',
+    },
+    chatbox_section: {
+        width: '100%',
+        height: height * 0.074,
+        backgroundColor: '#fff',
+        borderRadius: 30,
+        alignSelf: 'center',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: width * 0.016,
+        elevation: 10
     },
     options_icon: {
         alignSelf: 'center',
