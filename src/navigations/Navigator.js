@@ -46,7 +46,7 @@ import Dashboard from '../Screens/ToptabScreens/Dashboard';
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="LiveMatches">
+    <Stack.Navigator initialRouteName="Splash">
        <Stack.Screen
         name="Home"
         component={Home}
