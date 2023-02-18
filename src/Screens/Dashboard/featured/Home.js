@@ -17,14 +17,14 @@ import {
 
 // import KeyboardAwareScrollView from '@pietile-native-kit/keyboard-aware-scrollview';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Colors } from '../theme/color';
+import { Colors } from '../../../theme/color';
 import LinearGradient from 'react-native-linear-gradient';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
-import BottomTab from '../navigations/BottomTab';
-import Toptab from '../navigations/Toptab';
+import BottomTab from '../../../navigations/BottomTab';
+import Toptab from '../../../navigations/Toptab';
 
 import Lottie from 'lottie-react-native';
 const { height, width } = Dimensions.get('window');
@@ -77,12 +77,9 @@ const Home = props => {
       {/* top nav tab  */}
       <Toptab {...props} />
 
-      <ScrollView showsVerticalScrollIndicator={false} style={{
-
-      }}>
-
+      <ScrollView showsVerticalScrollIndicator={false} style={{}}>
         <View style={{
-          marginHorizontal: width * 0.035,
+          marginHorizontal: width * 0.026,
           marginTop: height * 0.014
         }}>
           {/* live match score  */}
@@ -145,7 +142,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag1.png')}
+                        source={require('../../../assets/icons/flag1.png')}
                       />
                       <View
                         style={{
@@ -190,7 +187,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag2.png')}
+                        source={require('../../../assets/icons/flag2.png')}
                       />
 
                     </View>
@@ -270,7 +267,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag1.png')}
+                        source={require('../../../assets/icons/flag1.png')}
                       />
                       <View
                         style={{
@@ -317,7 +314,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag2.png')}
+                        source={require('../../../assets/icons/flag2.png')}
                       />
 
                     </View>
@@ -397,7 +394,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag1.png')}
+                        source={require('../../../assets/icons/flag1.png')}
                       />
                       <View
                         style={{
@@ -442,7 +439,7 @@ const Home = props => {
                           marginVertical: height * 0.01,
                           marginVertical: height * 0.01,
                         }}
-                        source={require('../assets/icons/flag2.png')}
+                        source={require('../../../assets/icons/flag2.png')}
                       />
 
                     </View>
@@ -487,7 +484,7 @@ const Home = props => {
                 top: -5
 
               }}
-              source={require('../assets/images/img4.jpg')}
+              source={require('../../../assets/images/img4.jpg')}
             />
             <TouchableOpacity
               onPress={handlePress}
@@ -601,7 +598,7 @@ const Home = props => {
                   borderTopRightRadius: 240,
 
                 }}
-                source={require('../assets/images/img9.jpg')}
+                source={require('../../../assets/images/img9.jpg')}
               />
               <TouchableOpacity
                 onPress={handlePress}
@@ -688,7 +685,7 @@ const Home = props => {
                   borderTopRightRadius: 240,
 
                 }}
-                source={require('../assets/images/img7.jpg')}
+                source={require('../../../assets/images/img7.jpg')}
               />
               <TouchableOpacity
                 onPress={handlePress}
@@ -762,7 +759,7 @@ const Home = props => {
 
           {/* Latest News  */}
           <View style={{
-            padding: 10
+            paddingHorizontal: 1
           }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text
@@ -787,12 +784,12 @@ const Home = props => {
               horizontal={true}>
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img6.png')}
+                    source={require('../../../assets/images/img6.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -804,31 +801,13 @@ const Home = props => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
                 style={styles.news_card}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img8.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.01,
-                  }}>
-                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                  </View>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
-              >
-                <View >
-                  <Image
-                    style={styles.quiz_img}
-                    source={require('../assets/images/img3.png')}
+                    source={require('../../../assets/images/img8.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -841,12 +820,12 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img2.png')}
+                    source={require('../../../assets/images/img3.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -859,12 +838,12 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img4.jpg')}
+                    source={require('../../../assets/images/img2.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -877,12 +856,12 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img8.png')}
+                    source={require('../../../assets/images/img4.jpg')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -895,12 +874,12 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img3.png')}
+                    source={require('../../../assets/images/img8.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -913,12 +892,12 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img2.png')}
+                    source={require('../../../assets/images/img3.png')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -931,12 +910,30 @@ const Home = props => {
 
               <TouchableOpacity
                 style={styles.news_card}
-                onPress={() => navigation.navigate('News')}
+                onPress={() => navigation.navigate('FullNews')}
               >
                 <View >
                   <Image
                     style={styles.quiz_img}
-                    source={require('../assets/images/img4.jpg')}
+                    source={require('../../../assets/images/img2.png')}
+                  />
+                  <View style={{
+                    padding: height * 0.01,
+                  }}>
+                    <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                    <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.news_card}
+                onPress={() => navigation.navigate('FullNews')}
+              >
+                <View >
+                  <Image
+                    style={styles.quiz_img}
+                    source={require('../../../assets/images/img4.jpg')}
                   />
                   <View style={{
                     padding: height * 0.01,
@@ -998,7 +995,7 @@ const Home = props => {
                   bottom: 0,
                   right: 0
                 }}
-                source={require('../assets/images/img18.png')}
+                source={require('../../../assets/images/img18.png')}
               />
             </View>
           </TouchableOpacity>
@@ -1109,7 +1106,7 @@ const Home = props => {
                 opacity: 0.5,
 
               }}
-              source={require('../assets/images/img3.png')}
+              source={require('../../../assets/images/img3.png')}
             />
             <View
               style={{
@@ -1136,7 +1133,7 @@ const Home = props => {
                   borderRadius: 50,
                   marginTop: height * -0.073
                 }}
-                source={require('../assets/icons/flag1.png')}
+                source={require('../../../assets/icons/flag1.png')}
               />
               <View style={{
                 marginVertical: height * 0.015
@@ -1268,7 +1265,7 @@ const Home = props => {
                           position: 'absolute',
                           bottom: -8
                         }}
-                        source={require('../assets/images/abdev.png')}
+                        source={require('../../../assets/images/abdev.png')}
                       />
                     </View>
                     <TouchableOpacity
@@ -1323,7 +1320,7 @@ const Home = props => {
                           position: 'absolute',
                           bottom: 0,
                         }}
-                        source={require('../assets/images/chris.png')}
+                        source={require('../../../assets/images/chris.png')}
                       />
                     </View>
                     <TouchableOpacity
@@ -1379,7 +1376,7 @@ const Home = props => {
                           position: 'absolute',
                           bottom: 0
                         }}
-                        source={require('../assets/images/david.png')}
+                        source={require('../../../assets/images/david.png')}
                       />
                     </View>
                     <TouchableOpacity
@@ -1468,7 +1465,7 @@ const Home = props => {
                     position: 'absolute',
                     top: -5
                   }}
-                  source={require('../assets/images/img8.png')}
+                  source={require('../../../assets/images/img8.png')}
                 />
                 <TouchableOpacity
                   onPress={handlePress}
@@ -1583,7 +1580,7 @@ const Home = props => {
                       borderTopRightRadius: 240,
 
                     }}
-                    source={require('../assets/images/img2.png')}
+                    source={require('../../../assets/images/img2.png')}
                   />
                   <TouchableOpacity
                     onPress={handlePress}
@@ -1670,7 +1667,7 @@ const Home = props => {
                       borderTopRightRadius: 240,
 
                     }}
-                    source={require('../assets/images/img6.png')}
+                    source={require('../../../assets/images/img6.png')}
                   />
                   <TouchableOpacity
                     onPress={handlePress}
@@ -1790,7 +1787,7 @@ const Home = props => {
                     bottom: 0,
                     right: -15
                   }}
-                  source={require('../assets/images/img19.png')}
+                  source={require('../../../assets/images/img19.png')}
                 />
 
               </TouchableOpacity>
@@ -2028,7 +2025,7 @@ const Home = props => {
                           alignSelf: 'center',
                           marginBottom: height * 0.04,
                         }}
-                        source={require('../assets/images/img21.png')}
+                        source={require('../../../assets/images/img21.png')}
                       />
                     </View>
                   </TouchableOpacity>
@@ -2066,7 +2063,7 @@ const Home = props => {
                           alignSelf: 'center',
                           marginBottom: height * 0.04,
                         }}
-                        source={require('../assets/images/img22.png')}
+                        source={require('../../../assets/images/img22.png')}
                       />
                     </View>
                   </TouchableOpacity>
@@ -2110,7 +2107,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2127,7 +2124,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2144,7 +2141,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2161,7 +2158,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2178,7 +2175,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2195,7 +2192,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2212,7 +2209,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2229,7 +2226,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2246,7 +2243,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2263,7 +2260,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2280,7 +2277,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2330,7 +2327,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2347,7 +2344,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2365,7 +2362,7 @@ const Home = props => {
                   <Image
                     style={[styles.timeline_img,
                     ]}
-                    source={require('../assets/icons/us.png')}
+                    source={require('../../../assets/icons/us.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2382,7 +2379,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag1.png')}
+                    source={require('../../../assets/icons/flag1.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2399,7 +2396,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2417,7 +2414,7 @@ const Home = props => {
                   <Image
                     style={[styles.timeline_img,
                     ]}
-                    source={require('../assets/icons/us.png')}
+                    source={require('../../../assets/icons/us.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2434,7 +2431,7 @@ const Home = props => {
                 >
                   <Image
                     style={styles.timeline_img}
-                    source={require('../assets/icons/flag2.png')}
+                    source={require('../../../assets/icons/flag2.png')}
                   />
                   <View style={{
                     padding: height * 0.005,
@@ -2452,7 +2449,7 @@ const Home = props => {
                   <Image
                     style={[styles.timeline_img,
                     ]}
-                    source={require('../assets/icons/us.png')}
+                    source={require('../../../assets/icons/us.png')}
                   />
                   <View style={{
                     padding: height * 0.005,

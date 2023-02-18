@@ -15,11 +15,11 @@ import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
-import Home from '../Home';
+import Home from './featured/Home';
 import Toptab from '../../navigations/Toptab';
 
 
-const Live = () => {
+const Live = (props) => {
     return (
         <ScrollView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
             <View style={{ marginTop: height * 0.15 }}>
@@ -41,7 +41,7 @@ const Live = () => {
 
 const renderScene = SceneMap({
     // first: Home,
-    first: () => <Home />,
+    first: () => <Home {...props}  />,
     second: Live,
 });
 

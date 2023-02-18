@@ -16,12 +16,13 @@ import MultiGames from '../Screens/MultiGames';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
 import QuizQuestion from '../Screens/QuizQuestion';
-import News from '../Screens/News';
+import FullNews from '../Screens/news/FullNews';
+import MoreNews from '../Screens/news/MoreNews';
 import Game from '../Screens/Game/Game';
 import Game2 from '../Screens/Game/Game2';
 import AllGames from '../Screens/AllGames';
 import Splash from '../Screens/Spalsh';
-import Home from '../Screens/Home';
+import Home from '../Screens/Dashboard/featured/Home';
 import Photos from '../Screens/Photos';
 import Notifications from '../Screens/Notifications';
 import Registration from '../Screens/Users/Registration';
@@ -41,7 +42,7 @@ import ICCMens from '../Screens/ToptabScreens/ICCMens';
 import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
 import LiveMatches from '../Screens/ToptabScreens/LiveMatches';
 import PastMatches from '../Screens/ToptabScreens/PastMatches';
-import Dashboard from '../Screens/ToptabScreens/Dashboard';
+import Dashboard from '../Screens/Dashboard/Dashboard';
 
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
@@ -62,6 +63,11 @@ function Navigator({ navigation }) {
         component={Game2}
         options={{ headerShown: false }}
       />
+      <Stack.Screen
+        name="MoreNews"
+        component={MoreNews}
+        options={{ headerShown: false }}
+      />
        <Stack.Screen
         name="MultiGames"
         component={MultiGames}
@@ -78,8 +84,8 @@ function Navigator({ navigation }) {
         options={{ headerShown: false }}
       />
        <Stack.Screen
-        name="News"
-        component={News}
+        name="FullNews"
+        component={FullNews}
         options={{ headerShown: false }}
       />
       <Stack.Screen

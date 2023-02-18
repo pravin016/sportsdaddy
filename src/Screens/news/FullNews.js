@@ -12,14 +12,14 @@ import {
     FlatList,
     Button
 } from 'react-native';
-import { Colors } from '../theme/color';
+import { Colors } from '../../theme/color';
 import RBSheet from "react-native-raw-bottom-sheet";
 import LinearGradient from 'react-native-linear-gradient';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
 
-const News = props => {
+const FullNews = props => {
     const navigation = props.navigation;
     const DirectorsRefRBSheet = useRef();
 
@@ -60,14 +60,14 @@ const News = props => {
 
             </View>
 
-            <View style={{ height: '100%' }}>
+            <View style={{ height: '110%' }}>
                 <Image
                     style={styles.quiz_main_img}
-                    source={require('../assets/images/news.jpg')}
+                    source={require('../../assets/images/news.jpg')}
                 />
                 <ScrollView style={{
                     padding: height * 0.018,
-                    bottom: 80,
+                    bottom: height * 0.15,
                     backgroundColor: '#fff',
                     borderTopRightRadius: 40,
                     borderTopLeftRadius: 40,
@@ -126,7 +126,7 @@ const News = props => {
 
                     {/* Latest News  */}
                     <View style={{
-                        padding: 10
+                        // paddingVertical: 5
                     }}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                             <Text
@@ -144,12 +144,12 @@ const News = props => {
                             horizontal={true}>
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img6.png')}
+                                        source={require('../../assets/images/img6.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -161,31 +161,13 @@ const News = props => {
                             </TouchableOpacity>
 
                             <TouchableOpacity
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                                 style={styles.news_card}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img8.png')}
-                                    />
-                                    <View style={{
-                                        padding: height * 0.01,
-                                    }}>
-                                        <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                                        <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                                    </View>
-                                </View>
-                            </TouchableOpacity>
-
-                            <TouchableOpacity
-                                style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
-                            >
-                                <View >
-                                    <Image
-                                        style={styles.quiz_img}
-                                        source={require('../assets/images/img3.png')}
+                                        source={require('../../assets/images/img8.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -198,12 +180,12 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img2.png')}
+                                        source={require('../../assets/images/img3.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -216,12 +198,12 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img4.jpg')}
+                                        source={require('../../assets/images/img2.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -234,12 +216,12 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img8.png')}
+                                        source={require('../../assets/images/img4.jpg')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -252,12 +234,12 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img3.png')}
+                                        source={require('../../assets/images/img8.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -270,12 +252,12 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img2.png')}
+                                        source={require('../../assets/images/img3.png')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -288,12 +270,30 @@ const News = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('News')}
+                                onPress={() => navigation.navigate('FullNews')}
                             >
                                 <View >
                                     <Image
                                         style={styles.quiz_img}
-                                        source={require('../assets/images/img4.jpg')}
+                                        source={require('../../assets/images/img2.png')}
+                                    />
+                                    <View style={{
+                                        padding: height * 0.01,
+                                    }}>
+                                        <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                                        <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
+                                    </View>
+                                </View>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                style={styles.news_card}
+                                onPress={() => navigation.navigate('FullNews')}
+                            >
+                                <View >
+                                    <Image
+                                        style={styles.quiz_img}
+                                        source={require('../../assets/images/img4.jpg')}
                                     />
                                     <View style={{
                                         padding: height * 0.01,
@@ -311,7 +311,7 @@ const News = props => {
         </SafeAreaView>
     );
 };
-export default News;
+export default FullNews;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
