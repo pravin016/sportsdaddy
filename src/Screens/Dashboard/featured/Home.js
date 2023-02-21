@@ -76,7 +76,30 @@ const Home = props => {
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
       {/* top nav tab  */}
       <Toptab {...props} />
-
+      <TouchableOpacity
+        onPress={() => navigation.navigate('PlusDashboard')}
+        style={styles.premiumbtn}>
+        <Lottie source={require('../../../assets/animation/premium2.json')}
+          autoPlay loop
+          style={{
+            height: 40,
+            width: 40
+          }}
+        />
+        <Text style={{
+          alignSelf: 'center',
+          color: Colors.PRIMARY_2,
+          fontSize: 16,
+          fontWeight: '500'
+        }}>Sportsdaddy Plus</Text>
+        <Lottie source={require('../../../assets/animation/premium2.json')}
+          autoPlay loop
+          style={{
+            height: 40,
+            width: 40
+          }}
+        />
+      </TouchableOpacity>
       <ScrollView showsVerticalScrollIndicator={false} style={{}}>
         <View style={{
           marginHorizontal: width * 0.026,
@@ -770,7 +793,7 @@ const Home = props => {
                 }}>
                 Latest News
               </Text>
-              <TouchableOpacity onPress={handlePressContent}>
+              <TouchableOpacity onPress={() => navigation.navigate('MoreNews')}>
                 <Text
                   style={{
                     fontSize: 18,
@@ -2476,6 +2499,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#d7d7e1',
+  },
+  premiumbtn: {
+    backgroundColor: Colors.LIGHT_SKY,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    elevation: 10
   },
   para_text: {
     fontWeight: 'bold',

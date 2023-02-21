@@ -23,6 +23,7 @@ import Game2 from '../Screens/Game/Game2';
 import AllGames from '../Screens/AllGames';
 import Splash from '../Screens/Spalsh';
 import Home from '../Screens/Dashboard/featured/Home';
+import PlusDashboard from '../Screens/Dashboard/premium/PlusDashboard';
 import Photos from '../Screens/Photos';
 import Notifications from '../Screens/Notifications';
 import Registration from '../Screens/Users/Registration';
@@ -42,15 +43,19 @@ import ICCMens from '../Screens/ToptabScreens/ICCMens';
 import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
 import LiveMatches from '../Screens/ToptabScreens/LiveMatches';
 import PastMatches from '../Screens/ToptabScreens/PastMatches';
-import Dashboard from '../Screens/Dashboard/Dashboard';
 
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="Splash">
-       <Stack.Screen
+    <Stack.Navigator initialRouteName="Home">
+      <Stack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="PlusDashboard"
+        component={PlusDashboard}
         options={{ headerShown: false }}
       />
       <Stack.Screen
@@ -68,7 +73,7 @@ function Navigator({ navigation }) {
         component={MoreNews}
         options={{ headerShown: false }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="MultiGames"
         component={MultiGames}
         options={{ headerShown: false }}
@@ -78,12 +83,12 @@ function Navigator({ navigation }) {
         component={ICCWomens}
         options={{ headerShown: false }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="QuizQuestion"
         component={QuizQuestion}
         options={{ headerShown: false }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="FullNews"
         component={FullNews}
         options={{ headerShown: false }}
@@ -96,11 +101,6 @@ function Navigator({ navigation }) {
       <Stack.Screen
         name="Archives"
         component={Archives}
-        options={{ headerShown: false }}
-      />
-      <Stack.Screen
-        name="Dashboard"
-        component={Dashboard}
         options={{ headerShown: false }}
       />
       <Stack.Screen

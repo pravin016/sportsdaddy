@@ -140,7 +140,7 @@ const FullNews = props => {
 
                         </View>
                         <ScrollView
-                            style={{ paddingTop: height * 0.016 }}
+                            style={{ paddingTop: height * 0.016, marginBottom: height * 0.055 }}
                             horizontal={true}>
                             <TouchableOpacity
                                 style={styles.news_card}
