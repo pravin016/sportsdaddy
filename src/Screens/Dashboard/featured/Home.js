@@ -76,6 +76,7 @@ const Home = props => {
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
       {/* top nav tab  */}
       <Toptab {...props} />
+
       <TouchableOpacity
         onPress={() => navigation.navigate('PlusDashboard')}
         style={styles.premiumbtn}>
@@ -86,6 +87,11 @@ const Home = props => {
             width: 40
           }}
         />
+        <Text style={{
+          alignSelf: 'center',
+          color: Colors.PRIMARY_2,
+          fontSize: 14,
+        }}>Click to{" "}</Text>
         <Text style={{
           alignSelf: 'center',
           color: Colors.PRIMARY_2,
@@ -101,6 +107,7 @@ const Home = props => {
         />
       </TouchableOpacity>
       <ScrollView showsVerticalScrollIndicator={false} style={{}}>
+
         <View style={{
           marginHorizontal: width * 0.026,
           marginTop: height * 0.014
@@ -2500,6 +2507,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#d7d7e1',
   },
+
   premiumbtn: {
     backgroundColor: Colors.LIGHT_SKY,
     flexDirection: 'row',

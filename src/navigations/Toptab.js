@@ -7,6 +7,7 @@ import {
     TouchableOpacity,
     Dimensions,
     Animated,
+    Text,
 } from 'react-native';
 import { Colors } from '../theme/color';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -28,9 +29,7 @@ const Toptab = props => {
         ).start();
     })
 
-
     const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
-
     useEffect(() => {
         Animated.timing(
             LeftAnimate,
@@ -42,39 +41,44 @@ const Toptab = props => {
         ).start();
     })
 
-
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
             {/* top nav tab  */}
             <View
-                style={styles.searchbg}>
+                style={styles.topbar_container}>
                 <Animated.Image
                     style={{
                         width: height * 0.09,
                         height: height * 0.082,
-                        // marginTop: 2,
                         resizeMode: 'contain',
-                        opacity: fadeAnimate
+                        opacity: fadeAnimate,
+                        alignSelf: 'center'
                     }}
                     source={require('../assets/images/logo.png')}
                 />
+                <Text style={{
+                    alignSelf: 'center',
+                    color: '#fff',
+                    fontSize: 16.5,
+                    fontWeight: '500',
+                }}>{props.heading}</Text>
                 <View style={{
-                    marginTop: height * 0.025,
                     flexDirection: 'row',
+                    alignSelf: 'center'
                 }}>
-                    <TouchableOpacity >
+                    <TouchableOpacity style={{}}>
                         <Feather
                             name='search'
                             size={26}
                             color={
                                 Colors.LIGHT_SKY}
                             style={{
-                                paddingHorizontal: width * 0.024
+                                paddingHorizontal: width * 0.024,
                             }}
                         />
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={()=> navigation.navigate('Notifications')}>
+                    <TouchableOpacity onPress={() => navigation.navigate('Notifications')}>
                         <MaterialCommunityIcons
                             name='bell'
                             size={23}
@@ -86,8 +90,7 @@ const Toptab = props => {
                         />
                     </TouchableOpacity>
                     <TouchableOpacity
-                        // onPress={() => navigation.navigate('MultiGames')}
-                        >
+                    >
                         <Feather
                             name='more-vertical'
                             size={27}
@@ -105,15 +108,14 @@ const Toptab = props => {
 export default Toptab;
 const styles = StyleSheet.create({
     container: {
-        // flex: 1,
         backgroundColor: Colors.LIGHT_SKY,
     },
-    searchbg: {
+    topbar_container: {
         backgroundColor: Colors.PRIMARY_2,
-        height: height * 0.1,
-        paddingTop: height * 0.0145,
+        height: height * 0.09,
         flexDirection: 'row',
         justifyContent: 'space-between',
-        padding: 18
+        paddingHorizontal: width * 0.02
     },
+  
 });
