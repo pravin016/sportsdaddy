@@ -12,6 +12,7 @@ import {
 import { Colors } from '../theme/color';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Feather from 'react-native-vector-icons/Feather';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
 const { height, width } = Dimensions.get('window');
 
 const Toptab = props => {
@@ -90,13 +91,15 @@ const Toptab = props => {
                         />
                     </TouchableOpacity>
                     <TouchableOpacity
+                        onPress={() => navigation.navigate('Profile')}
                     >
-                        <Feather
-                            name='more-vertical'
-                            size={27}
+                        <EvilIcons
+                            name='user'
+                            size={36}
                             color={
                                 Colors.LIGHT_SKY}
                             style={{
+                                paddingRight: width * 0.008
                             }}
                         />
                     </TouchableOpacity>
@@ -117,5 +120,5 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         paddingHorizontal: width * 0.02
     },
-  
+
 });

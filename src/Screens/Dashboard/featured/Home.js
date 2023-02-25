@@ -2505,7 +2505,7 @@ export default Home;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#d7d7e1',
+    backgroundColor: '#fff',
   },
 
   premiumbtn: {

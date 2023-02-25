@@ -187,11 +187,23 @@ const BottomTab = props => {
 
                 {
                     ChangeTabMore == true ?
-                        <Lottie source={require('../assets/animation/more.json')}
-                            autoPlay loop
+                        // <Lottie source={require('../assets/animation/more.json')}
+                        //     autoPlay loop
+                        //     style={{
+                        //         marginLeft: width * 0.392,
+                        //         zIndex: 1,
+                        //         // transform: [{ rotate: '90deg' }],
+                        //         // backgroundColor: 'red',
+                        //         // bottom: 60
+                        //     }}
+                        // />
+                        <Entypo
+                            name='dots-three-vertical'
+                            size={26.5}
+                            color={Colors.PRIMARY_2}
                             style={{
-                                marginLeft: width * 0.392,
-                                zIndex: 1
+                                marginLeft: width * 0.840,
+                                alignSelf: 'center'
                             }}
                         />
                         :

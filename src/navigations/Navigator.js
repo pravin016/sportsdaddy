@@ -29,6 +29,7 @@ import Photos from '../Screens/Photos';
 import Notifications from '../Screens/Notifications';
 import Registration from '../Screens/Users/Registration';
 import Login from '../Screens/Users/Login';
+import Profile from '../Screens/Users/Profile';
 import Otp from '../Screens/Users/Otp';
 import OtpOk from '../Screens/Users/OtpOk';
 import Onboarding from '../Screens/onboarding/Onboarding';
@@ -48,10 +49,15 @@ import PastMatches from '../Screens/ToptabScreens/PastMatches';
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="Splash">
+    <Stack.Navigator initialRouteName="Profile">
       <Stack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Profile"
+        component={Profile}
         options={{ headerShown: false }}
       />
       <Stack.Screen

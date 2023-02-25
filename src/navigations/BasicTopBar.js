@@ -37,7 +37,7 @@ const BasicTopBar = props => {
                 <View style={{ justifyContent: 'center' }}>
                     <Text style={{
                         color: Colors.LIGHT_SKY,
-                        fontSize: 19,
+                        fontSize: 18,
                         fontWeight: '400',
                         left: width * 0.05,
                     }}>{props.basicHeadingTxt}</Text>
@@ -55,8 +55,6 @@ const styles = StyleSheet.create({
     basic_topbar_contain: {
         flexDirection: 'row',
         paddingHorizontal: '4%',
-        borderBottomColor: Colors.PRIMARY_1,
-        borderBottomWidth: 0.7,
         paddingVertical: height * 0.02,
         backgroundColor: Colors.PRIMARY_2
     },

@@ -93,7 +93,7 @@ const GetPremium = props => {
                                 <Text style={styles.existing_price}>₹ 1199</Text>
                                 <Text style={{ backgroundColor: '#189AB4', color: '#05445E', borderColor: '#05445E', borderWidth: 1, fontSize: 10, padding: 3, alignSelf: 'center', borderRadius: 15, paddingHorizontal: width * 0.03, fontWeight: '500', marginLeft: width * 0.025 }}>You Save 50%</Text>
                             </View>
-                            <Text style={{ backgroundColor: '#05445E', color: '#fff', fontSize: 10, padding: 4, alignSelf: 'center', borderRadius: 5, paddingHorizontal: width * 0.03 }}>GOLD</Text>
+                            <Text style={{ backgroundColor: '#05445E', color: '#fff', fontSize: 10, padding: 4, alignSelf: 'center', borderRadius: 5, paddingHorizontal: width * 0.03 }}>PREMIUM</Text>
                         </View>
                         <View style={styles.flex_row}>
                             <Text style={styles.preType_txt}>₹ 599</Text>
