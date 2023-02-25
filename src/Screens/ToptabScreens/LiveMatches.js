@@ -19,7 +19,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import moment from 'moment';
-
+import EmojiSelector, { Categories } from "react-native-emoji-selector";
 const { height, width } = Dimensions.get('window');
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import Lottie from 'lottie-react-native';
@@ -106,14 +106,16 @@ const Live = () => {
     const [Comments, SetComments] = useState([]);
     const [commentValue, setCommentValue] = useState('');
     const [showComment, setShowComment] = useState(false);
+    const [commentryEmoji, setCommentryEmoji] = useState(false);
     const [heart, setHeart] = useState(false);
+    const [thumbCommentry, setThumbCommentry] = useState(false);
     const InputRef = useRef();
-
 
     useEffect(() => {
         setTimeout(() => {
             setHeart(false)
-        }, 3900);
+            setThumbCommentry(false)
+        }, 3800);
     });
 
     // Function to add comments to array
@@ -535,15 +537,20 @@ const Live = () => {
                     }}>
                         <TextInput
                             style={styles.input_txt}
-                            onChangeText={(text) => { setCommentValue(text); setShowComment(true) }}
+                            onChangeText={(text) => { setCommentValue(text); setShowComment(true); setCommentryEmoji(false) }}
                             placeholder="Add a Comment..."
                             ref={InputRef}
                             placeholderTextColor='gray'
                             value={commentValue}
                         />
                     </View>
+                    {/* <EmojiSelector
+                        category={Categories.symbols}
+                        // onEmojiSelected={emoji => console.log(emoji)}
+                        style={{color: '#000'}}
+                    /> */}
                     <TouchableOpacity
-                        onPress={() => AddToComments()}>
+                        onPress={() => { AddToComments() }}>
                         <Ionicons
                             name='md-send-outline'
                             size={26}
@@ -551,29 +558,59 @@ const Live = () => {
                             style={{ marginRight: width * 0.025 }}
                         />
                     </TouchableOpacity>
-                    <TouchableOpacity
-                        onPress={() => setHeart(true)}>
-                        <AntDesign
-                            name='heart'
-                            size={26}
-                            color={'red'}
-                            style={{ marginRight: width * 0.03 }}
-                        />
-                    </TouchableOpacity>
+
+                    {commentryEmoji == true ?
+                        <View style={{ flexDirection: 'row' }}>
+                            <TouchableOpacity
+                                onPress={() => setHeart(true)}>
+                                <Text style={{ fontSize: 20, color: 'red', paddingHorizontal: width * 0.006 }}>❤️</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Text style={{ fontSize: 20, paddingHorizontal: width * 0.006 }}>😂</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                onPress={() => setThumbCommentry(true)}>
+                                <Text style={{ fontSize: 20, paddingHorizontal: width * 0.006 }}>👍</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Text style={{ fontSize: 20, paddingHorizontal: width * 0.006 }}>😫</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Text style={{ fontSize: 20, paddingHorizontal: width * 0.006 }}>💯</Text>
+                            </TouchableOpacity>
+                        </View> :
+                        <TouchableOpacity
+                            onPress={() => setCommentryEmoji(true)}
+                        >
+                            <Text style={{ fontSize: 20, color: 'red', marginRight: width * 0.03 }}>❤️</Text>
+                        </TouchableOpacity>
+                    }
                     {
                         heart == true ?
                             <Lottie source={require('../../assets/animation/heart.json')}
                                 autoPlay loop
                                 style={{
-                                    height: height * 0.25,
-                                    width: height * 0.25,
+                                    width: height * 0.3,
                                     bottom: 50,
-                                    color: 'red'
+                                    color: 'red',
+                                    right: 10
                                 }}
                             />
                             :
-                            null
+                            thumbCommentry == true ?
+                                <Lottie source={require('../../assets/animation/thumbup.json')}
+                                    autoPlay loop
+                                    style={{
+                                        width: height * 0.4,
+                                        bottom: 50,
+                                        color: 'red',
+                                        right: width * 0.1
+                                    }}
+                                />
+                                :
+                                null
                     }
+
                 </View>
             </View>
 

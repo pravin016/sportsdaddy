@@ -24,6 +24,7 @@ import AllGames from '../Screens/AllGames';
 import Splash from '../Screens/Spalsh';
 import Home from '../Screens/Dashboard/featured/Home';
 import PlusDashboard from '../Screens/Dashboard/premium/PlusDashboard';
+import GetPremium from '../Screens/Dashboard/premium/GetPremium';
 import Photos from '../Screens/Photos';
 import Notifications from '../Screens/Notifications';
 import Registration from '../Screens/Users/Registration';
@@ -47,10 +48,15 @@ import PastMatches from '../Screens/ToptabScreens/PastMatches';
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="Home">
+    <Stack.Navigator initialRouteName="Splash">
       <Stack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="GetPremium"
+        component={GetPremium}
         options={{ headerShown: false }}
       />
       <Stack.Screen

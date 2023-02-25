@@ -9,15 +9,11 @@ import {
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    FlatList,
-    Button
 } from 'react-native';
 import { Colors } from '../../../theme/color';
-import RBSheet from "react-native-raw-bottom-sheet";
 import LinearGradient from 'react-native-linear-gradient';
-import Feather from 'react-native-vector-icons/Feather';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Lottie from 'lottie-react-native';
+import Toptab from '../../../navigations/Toptab';
 const { height, width } = Dimensions.get('window');
 
 const PlusDashboard = props => {
@@ -42,38 +38,7 @@ const PlusDashboard = props => {
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
             {/* top nav tab  */}
-
-            <View
-                style={{
-                    flexDirection: 'row',
-                    paddingHorizontal: '4%',
-                    borderBottomColor: Colors.PRIMARY_1,
-                    borderBottomWidth: 0.7,
-                    paddingVertical: height * 0.02,
-                    backgroundColor: Colors.PRIMARY_2
-                }}>
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={{
-                        justifyContent: 'center'
-                    }}
-                >
-                    <MaterialIcons
-                        name='keyboard-backspace'
-                        size={28}
-                        color={Colors.LIGHT_SKY}
-                    />
-                </TouchableOpacity>
-                <View style={{ justifyContent: 'center' }}>
-                    <Text style={{
-                        color: Colors.LIGHT_SKY,
-                        fontSize: 18,
-                        fontWeight: '400',
-                        left: width * 0.05,
-                    }}>Sportsdaddy Plus</Text>
-                </View>
-
-            </View>
+            <Toptab {...props} heading={"Sportsdaddy Plus"} />
 
             {/* premium News  */}
             <ScrollView>
@@ -103,14 +68,17 @@ const PlusDashboard = props => {
                                 }}>
                                 TRENDING
                             </Text>
-
+                            <TouchableOpacity style={styles.premium_opt}
+                                onPress={() => navigation.navigate('GetPremium')}>
+                                <Text style={styles.premium_opttxt}>GET PREMIUM</Text>
+                            </TouchableOpacity>
                         </View>
                         <ScrollView
                             style={{ paddingTop: height * 0.006 }}
                             horizontal={true}>
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View>
                                     <Image
@@ -129,7 +97,7 @@ const PlusDashboard = props => {
                             </TouchableOpacity>
 
                             <TouchableOpacity
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                                 style={styles.news_card}
                             >
                                 <View >
@@ -149,7 +117,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -168,7 +136,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -187,7 +155,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -206,7 +174,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -225,7 +193,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -244,7 +212,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -263,7 +231,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -304,7 +272,7 @@ const PlusDashboard = props => {
                             horizontal={true}>
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -323,7 +291,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -341,7 +309,7 @@ const PlusDashboard = props => {
                             </TouchableOpacity>
 
                             <TouchableOpacity
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                                 style={styles.news_card}
                             >
                                 <View >
@@ -361,7 +329,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -380,7 +348,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -399,7 +367,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -418,7 +386,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -437,7 +405,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -456,7 +424,7 @@ const PlusDashboard = props => {
 
                             <TouchableOpacity
                                 style={styles.news_card}
-                                onPress={() => navigation.navigate('FullNews')}
+                                onPress={() => navigation.navigate('GetPremium')}
                             >
                                 <View >
                                     <Image
@@ -478,7 +446,70 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
+                    >
+                        <View >
+                            <Image
+                                style={styles.full_news_img}
+                                source={require('../../../assets/images/img8.png')}
+                            />
+                            {pluspremiumicon}
+                            <View style={{
+                                padding: height * 0.01,
+                            }}>
+                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                                <Text style={[styles.title_para, { color: 'gray' }]}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
+                                <Text style={[styles.sub_title, { color: 'gray' }]}>22:13 (IST) Jan 18</Text>
+                            </View>
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* full frame news  */}
+                    <TouchableOpacity
+                        style={styles.full_news_card}
+                        onPress={() => navigation.navigate('GetPremium')}
+                    >
+                        <View >
+                            <Image
+                                style={styles.full_news_img}
+                                source={require('../../../assets/images/img2.png')}
+                            />
+                            {pluspremiumicon}
+                            <View style={{
+                                padding: height * 0.01,
+                            }}>
+                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                                <Text style={[styles.title_para, { color: 'gray' }]}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
+                                <Text style={[styles.sub_title, { color: 'gray' }]}>22:13 (IST) Jan 18</Text>
+                            </View>
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* full frame news  */}
+                    <TouchableOpacity
+                        style={styles.full_news_card}
+                        onPress={() => navigation.navigate('GetPremium')}
+                    >
+                        <View >
+                            <Image
+                                style={styles.full_news_img}
+                                source={require('../../../assets/images/img2.png')}
+                            />
+                            {pluspremiumicon}
+                            <View style={{
+                                padding: height * 0.01,
+                            }}>
+                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
+                                <Text style={[styles.title_para, { color: 'gray' }]}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
+                                <Text style={[styles.sub_title, { color: 'gray' }]}>22:13 (IST) Jan 18</Text>
+                            </View>
+                        </View>
+                    </TouchableOpacity>
+
+                    {/* full frame news  */}
+                    <TouchableOpacity
+                        style={styles.full_news_card}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -499,49 +530,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
-                    >
-                        <View >
-                            <Image
-                                style={styles.full_news_img}
-                                source={require('../../../assets/images/img2.png')}
-                            />
-                            {pluspremiumicon}
-                            <View style={{
-                                padding: height * 0.01,
-                            }}>
-                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                                <Text style={styles.title_para}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
-                                <Text style={[styles.sub_title, { color: '#fff' }]}>22:13 (IST) Jan 18</Text>
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-
-                    {/* full frame news  */}
-                    <TouchableOpacity
-                        style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
-                    >
-                        <View >
-                            <Image
-                                style={styles.full_news_img}
-                                source={require('../../../assets/images/img2.png')}
-                            />
-                            {pluspremiumicon}
-                            <View style={{
-                                padding: height * 0.01,
-                            }}>
-                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                                <Text style={styles.title_para}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
-                                <Text style={styles.sub_title}>22:13 (IST) Jan 18</Text>
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-
-                    {/* full frame news  */}
-                    <TouchableOpacity
-                        style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -562,28 +551,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
-                    >
-                        <View >
-                            <Image
-                                style={styles.full_news_img}
-                                source={require('../../../assets/images/img8.png')}
-                            />
-                            {pluspremiumicon}
-                            <View style={{
-                                padding: height * 0.01,
-                            }}>
-                                <Text style={styles.title}>IND vs NZ Live 1st ODI Highlights: Bracewell heroics in vain as India edge NZ in high-scoring thriller</Text>
-                                <Text style={styles.title_para}>Lyon (5/67) helped Australia reign supreme in the first half of the second day of the second Test, however, Axar Patel and Ravichandran Ashwin inspired a brilliant rearguard action for India.</Text>
-                                <Text style={[styles.sub_title, { color: '#fff' }]}>22:13 (IST) Jan 18</Text>
-                            </View>
-                        </View>
-                    </TouchableOpacity>
-
-                    {/* full frame news  */}
-                    <TouchableOpacity
-                        style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -604,7 +572,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -625,7 +593,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -646,7 +614,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -667,7 +635,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -688,7 +656,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -709,7 +677,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -730,7 +698,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -751,7 +719,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -772,7 +740,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -793,7 +761,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -814,7 +782,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -835,7 +803,7 @@ const PlusDashboard = props => {
                     {/* full frame news  */}
                     <TouchableOpacity
                         style={styles.full_news_card}
-                        onPress={() => navigation.navigate('FullNews')}
+                        onPress={() => navigation.navigate('GetPremium')}
                     >
                         <View >
                             <Image
@@ -864,6 +832,20 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.LIGHT_SKY,
         height: '100%'
+    },
+    premium_opt: {
+        alignSelf: 'center',
+        borderColor: Colors.PRIMARY_2,
+        borderWidth: 1.5,
+        borderRadius: 5,
+    },
+    premium_opttxt: {
+        alignSelf: 'center',
+        color: Colors.PRIMARY_2,
+        fontSize: 12,
+        padding: 4.5,
+        paddingHorizontal: width * 0.027,
+        fontWeight: '500'
     },
     title: { color: 'black', fontWeight: '500', fontSize: 15, },
     full_news_card: {
