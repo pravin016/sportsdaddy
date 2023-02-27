@@ -8,6 +8,8 @@ import {
     Dimensions,
     Animated,
     Text,
+    Image,
+    Easing
 } from 'react-native';
 import { Colors } from '../theme/color';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -42,6 +44,28 @@ const Toptab = props => {
         ).start();
     })
 
+    const spinValue = new Animated.Value(0)
+
+    // First set up animation 
+    Animated.loop(
+        Animated.timing(
+            spinValue,
+            {
+                toValue: 1,
+                duration: 3000,
+                easing: Easing.linear,
+                useNativeDriver: true
+            }
+        )
+    ).start();
+
+    // Next, interpolate beginning and end values (in this case 0 and 1)
+    const spin = spinValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: ['0deg', '360deg']
+    })
+
+
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -58,17 +82,42 @@ const Toptab = props => {
                     }}
                     source={require('../assets/images/logo.png')}
                 />
-                <Text style={{
+                {/* <Text style={{
                     alignSelf: 'center',
                     color: '#fff',
                     fontSize: 16.5,
                     fontWeight: '500',
-                }}>{props.heading}</Text>
+                }}>{props.heading}</Text> */}
                 <View style={{
                     flexDirection: 'row',
                     alignSelf: 'center'
                 }}>
-                    <TouchableOpacity style={{}}>
+                    <TouchableOpacity style={{ justifyContent: 'center' }}
+                        onPress={() => navigation.navigate('MultiGames')}>
+
+                        <Animated.View style={{
+                            height: height * 0.069,
+                            width: height * 0.069,
+                            borderColor: Colors.PRIMARY_3,
+                            borderWidth: 2,
+                            borderRadius: 50,
+                            // transform: [{ rotate: spin }],
+                            justifyContent: 'center'
+                        }}>
+                            <Animated.Image
+                                style={{
+                                    width: height * 0.06,
+                                    height: height * 0.06,
+                                    resizeMode: 'contain',
+                                    alignSelf: 'center',
+                                    transform: [{ rotate: spin }],
+                                }}
+                                source={require('../assets/images/multigame.png')}
+                            />
+                        </Animated.View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style={{ justifyContent: 'center' }}>
                         <Feather
                             name='search'
                             size={26}
@@ -79,7 +128,9 @@ const Toptab = props => {
                             }}
                         />
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={() => navigation.navigate('Notifications')}>
+
+                    <TouchableOpacity style={{ justifyContent: 'center' }}
+                        onPress={() => navigation.navigate('Notifications')}>
                         <MaterialCommunityIcons
                             name='bell'
                             size={23}
@@ -90,7 +141,8 @@ const Toptab = props => {
                             }}
                         />
                     </TouchableOpacity>
-                    <TouchableOpacity
+
+                    <TouchableOpacity style={{ justifyContent: 'center' }}
                         onPress={() => navigation.navigate('Profile')}
                     >
                         <EvilIcons

@@ -12,10 +12,8 @@ import {
     FlatList
 } from 'react-native';
 import { Colors } from '../theme/color';
-import RBSheet from "react-native-raw-bottom-sheet";
 import LinearGradient from 'react-native-linear-gradient';
-import Feather from 'react-native-vector-icons/Feather';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import BasicTopBar from '../navigations/BasicTopBar';
 const { height, width } = Dimensions.get('window');
 
 const Notifications = props => {
@@ -26,37 +24,7 @@ const Notifications = props => {
         <SafeAreaView style={styles.container}>
             <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
             {/* top nav tab  */}
-            <View
-                style={{
-                    flexDirection: 'row',
-                    paddingHorizontal: '4%',
-                    borderBottomColor: Colors.PRIMARY_1,
-                    borderBottomWidth: 0.7,
-                    paddingVertical: height * 0.02,
-                    backgroundColor: Colors.PRIMARY_2
-                }}>
-                <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    style={{
-                        justifyContent: 'center'
-                    }}
-                >
-                    <MaterialIcons
-                        name='keyboard-backspace'
-                        size={28}
-                        color={Colors.LIGHT_SKY}
-                    />
-                </TouchableOpacity>
-                <View style={{ justifyContent: 'center' }}>
-                    <Text style={{
-                        color: Colors.LIGHT_SKY,
-                        fontSize: 18,
-                        fontWeight: '400',
-                        left: width * 0.05,
-                    }}>Notification</Text>
-                </View>
-
-            </View>
+            <BasicTopBar {...props} basicHeadingTxt={"Notifications"} />
 
             <ScrollView>
                 <LinearGradient

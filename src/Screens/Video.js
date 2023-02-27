@@ -147,7 +147,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -178,7 +178,7 @@ const Video = props => {
                   2019- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -251,7 +251,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -282,7 +282,7 @@ const Video = props => {
                   2022- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -355,7 +355,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -386,7 +386,7 @@ const Video = props => {
                   2019- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -459,7 +459,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -490,7 +490,7 @@ const Video = props => {
                   2022- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -736,7 +736,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -823,7 +823,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -922,7 +922,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1009,7 +1009,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1106,7 +1106,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1190,7 +1190,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1287,7 +1287,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -1318,7 +1318,7 @@ const Video = props => {
                   2019- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -1393,7 +1393,7 @@ const Video = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -1424,7 +1424,7 @@ const Video = props => {
                   2022- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -1586,7 +1586,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1673,7 +1673,7 @@ const Video = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
@@ -1931,7 +1931,7 @@ const Video = props => {
                   }}>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       width: width * 0.36,
                       padding: 10,
                       borderRadius: 8,
@@ -1962,7 +1962,7 @@ const Video = props => {
                         2019- The year of the Cricket World Cup
                       </Text>
                       <Text style={{
-                        color: Colors.PINK_LABEL,
+                        color: Colors.PRIMARY_3,
                         textAlign: 'center',
                         fontSize: 13,
                         fontWeight: '700'
@@ -2035,7 +2035,7 @@ const Video = props => {
                   }}>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       width: width * 0.36,
                       padding: 10,
                       borderRadius: 8,
@@ -2066,7 +2066,7 @@ const Video = props => {
                         2022- The year of the Cricket World Cup
                       </Text>
                       <Text style={{
-                        color: Colors.PINK_LABEL,
+                        color: Colors.PRIMARY_3,
                         textAlign: 'center',
                         fontSize: 13,
                         fontWeight: '700'
@@ -2139,7 +2139,7 @@ const Video = props => {
                   }}>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       width: width * 0.36,
                       padding: 10,
                       borderRadius: 8,
@@ -2170,7 +2170,7 @@ const Video = props => {
                         2019- The year of the Cricket World Cup
                       </Text>
                       <Text style={{
-                        color: Colors.PINK_LABEL,
+                        color: Colors.PRIMARY_3,
                         textAlign: 'center',
                         fontSize: 13,
                         fontWeight: '700'
@@ -2414,7 +2414,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2501,7 +2501,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2598,7 +2598,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2685,7 +2685,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2781,7 +2781,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2865,7 +2865,7 @@ const Video = props => {
                     </TouchableOpacity>
 
                     <View style={{
-                      backgroundColor: Colors.PINK_LABEL,
+                      backgroundColor: Colors.PRIMARY_3,
                       padding: 5,
                       borderRadius: 8,
                       paddingHorizontal: 9,
@@ -2920,7 +2920,7 @@ const Video = props => {
                           fontWeight: 'bold',
                           // padding: 10
                         }}>
-                        Fictures
+                        Betting
                       </Text>
                       <Feather
                         name='arrow-right-circle'

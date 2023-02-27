@@ -835,13 +835,13 @@ const styles = StyleSheet.create({
     },
     premium_opt: {
         alignSelf: 'center',
-        borderColor: Colors.PRIMARY_2,
+        borderColor: Colors.PRIMARY_3,
         borderWidth: 1.5,
         borderRadius: 5,
     },
     premium_opttxt: {
         alignSelf: 'center',
-        color: Colors.PRIMARY_2,
+        color: Colors.PRIMARY_3,
         fontSize: 12,
         padding: 4.5,
         paddingHorizontal: width * 0.027,

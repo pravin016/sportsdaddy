@@ -12,7 +12,7 @@ import AboutApp from '../Screens/About/AboutApp';
 import PrivacyPolicy from '../Screens/About/PrivacyPolicy';
 import Terms from '../Screens/About/Terms';
 import BrowsePlayer from '../Screens/BrowsePlayer';
-import MultiGames from '../Screens/MultiGames';
+import MultiGames from '../Screens/multigame/MultiGames';
 import Quotes from '../Screens/Quotes';
 import Quiz from '../Screens/Quiz';
 import QuizQuestion from '../Screens/QuizQuestion';
@@ -49,7 +49,7 @@ import PastMatches from '../Screens/ToptabScreens/PastMatches';
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="Profile">
+    <Stack.Navigator initialRouteName="Home">
       <Stack.Screen
         name="Home"
         component={Home}

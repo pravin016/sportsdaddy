@@ -2,15 +2,13 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import {
     View,
     Text,
-    Image,
     SafeAreaView,
     StyleSheet,
-    ScrollView,
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    FlatList,
-    Button
+    Modal,
+    TextInput
 } from 'react-native';
 import { Colors } from '../theme/color';
 import RBSheet from "react-native-raw-bottom-sheet";
@@ -18,10 +16,44 @@ import LinearGradient from 'react-native-linear-gradient';
 import Feather from 'react-native-vector-icons/Feather';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const { height, width } = Dimensions.get('window');
+import { Dropdown } from 'react-native-element-dropdown';
+
+
+const Data = [
+    {
+        label: 'Basket ball',
+        value: 1
+    },
+    {
+        label: 'Tennis',
+        value: 2
+    },
+    {
+        label: 'Cricket',
+        value: 3
+    },
+    {
+        label: 'Football',
+        value: 4
+    },
+    {
+        label: 'Badminton',
+        value: 5
+    },
+    {
+        label: 'Rugby',
+        value: 6
+    },
+    {
+        label: 'Soccer',
+        value: 6
+    }
+]
 
 const QuizQuestion = props => {
     const navigation = props.navigation;
-    const DirectorsRefRBSheet = useRef();
+    const [enquiryModal, setEnquiryModal] = useState(true);
+    const [interestType, setInterestType] = useState("");
 
 
     return (
@@ -95,6 +127,116 @@ const QuizQuestion = props => {
                 </View>
 
             </LinearGradient>
+
+            <Modal
+                visible={enquiryModal}
+                onDismiss={() => setEnquiryModal(false)}
+                transparent={true}
+                animationType={'slide'}
+            >
+                <View style={{ flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                    <View style={styles.modal}>
+
+                        <Text
+                            style={{
+                                fontSize: 20,
+                                color: '#fff',
+                                textAlign: 'center',
+                                width: '85%',
+                                alignSelf: 'center',
+                                fontWeight: '500',
+                                marginVertical: height * 0.02
+                            }}>
+                            Enquiry Form
+                        </Text>
+
+                        <View style={{}}>
+                            <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                                <Text style={styles.label_type}>Name</Text>
+                                <TextInput
+                                    style={styles.info_card}
+                                    placeholder="Enter your name"
+                                    placeholderTextColor="gray"
+                                    keyboardType='default'
+                                //   onChangeText={Login => setLogin(Login)}
+                                />
+                            </View>
+
+                            <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                                <Text style={styles.label_type}>Mobile</Text>
+                                <TextInput
+                                    style={styles.info_card}
+                                    placeholder="Enter your mobile no."
+                                    placeholderTextColor="gray"
+                                    keyboardType='phone-pad'
+                                    maxLength={10}
+                                />
+                            </View>
+
+                            <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                                <Text style={styles.label_type}>Email</Text>
+                                <TextInput
+                                    style={styles.info_card}
+                                    placeholder="Enter your e-mail"
+                                    placeholderTextColor="gray"
+                                    keyboardType='email-address'
+                                />
+                            </View>
+
+                            <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                                <Text style={styles.label_type}>Your Interest for Sportsdaddy</Text>
+                                <Dropdown
+                                    placeholderStyle={styles.placeholderStyle}
+                                    selectedTextStyle={styles.selectedTextStyle}
+                                    inputSearchStyle={styles.inputSearchStyle}
+                                    labelStyle={styles.labelStyle}
+                                    itemTextStyle={styles.itemTextStyle}
+                                    iconStyle={styles.iconStyle}
+                                    style={styles.info_card}
+                                    data={Data}
+                                    search={false}
+                                    maxHeight={300}
+                                    labelField="label"
+                                    valueField="value"
+                                    placeholder="Select"
+                                    searchPlaceholder="Search..."
+                                    value={interestType}
+                                    onChange={interestType => {
+                                        setInterestType(interestType);
+                                    }}
+                                />
+                            </View>
+                        </View>
+
+                        <View style={{ flexDirection: 'row', justifyContent: 'center', position: 'absolute', bottom: height * 0.08, alignSelf: 'center' }}>
+                            <TouchableOpacity style={[styles.modalBtn, { backgroundColor: '#000' }]} onPress={() => setEnquiryModal(false)}>
+                                <Text
+                                    style={{
+                                        fontSize: 15,
+                                        color: Colors.White,
+                                        fontWeight: '500',
+                                        textAlign: 'center',
+                                    }}>
+                                    Cancel
+                                </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.modalBtn}
+                                onPress={() => setEnquiryModal(false)}>
+                                <Text
+                                    style={{
+                                        fontSize: 15,
+                                        color: Colors.White,
+                                        fontWeight: '500',
+                                        textAlign: 'center',
+                                    }}>
+                                    Submit
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+
+            </Modal>
         </SafeAreaView>
     );
 };
@@ -104,6 +246,35 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: Colors.LIGHT_SKY,
         height: '100%'
+    },
+    info_card: {
+        width: '100%',
+        height: height * 0.065,
+        backgroundColor: '#fff',
+        elevation: 6,
+        alignSelf: 'center',
+        marginVertical: height * 0.006,
+        paddingHorizontal: width * 0.03,
+        borderRadius: 4,
+        color: '#000', fontSize: 14, fontWeight: '500',
+    },
+    label_type: { color: '#fff', fontSize: 14, fontWeight: '500' },
+    modalBtn: {
+        width: '42%',
+        backgroundColor: Colors.PRIMARY_3,
+        alignSelf: 'center',
+        borderRadius: 8,
+        height: height * 0.068,
+        justifyContent: 'center',
+        // marginTop: height * 0.03,
+        elevation: 10,
+        margin: 4
+    },
+    modal: {
+        backgroundColor: Colors.PRIMARY_2,
+        margin: 10,
+        borderRadius: 8,
+        height: '85%'
     },
     title: { color: 'black', fontWeight: '500', fontSize: 18, },
     quiz_opt: {
@@ -118,5 +289,27 @@ const styles = StyleSheet.create({
     },
     quiz_btn_text: {
         color: '#fff', fontSize: 15, fontWeight: '500', textAlign: 'center'
-    }
+    },
+    placeholderStyle: {
+        color: 'gray',
+        fontSize: 14.5,
+      },
+      selectedTextStyle: {
+        color: 'black',
+        fontSize: 14.5,
+      },
+      inputSearchStyle: {
+        color: 'gray'
+      },
+      labelStyle: {
+        fontSize: 14,
+        color: 'gray'
+      },
+      itemTextStyle: {
+        color: 'gray',
+        fontSize: 14.5
+      },
+      iconStyle: {
+        color: 'gray'
+      },
 });

@@ -75,7 +75,7 @@ const BottomTab = props => {
                             <Foundation
                                 name='home'
                                 size={29}
-                                color={Colors.MUTE_ICON}
+                                color='#000'
                                 style={{}}
 
                             />
@@ -111,7 +111,7 @@ const BottomTab = props => {
                             <Ionicons
                                 name='trophy-sharp'
                                 size={28}
-                                color={Colors.MUTE_ICON}
+                                color='#000'
                             />
                         </TouchableOpacity>
                 }
@@ -144,7 +144,7 @@ const BottomTab = props => {
                             <FontAwesome5
                                 name='calendar-alt'
                                 size={28}
-                                color={Colors.MUTE_ICON}
+                                color='#000'
                                 style={{}}
                             />
                         </TouchableOpacity>
@@ -178,7 +178,7 @@ const BottomTab = props => {
                             <MaterialIcons
                                 name='play-circle-fill'
                                 size={29}
-                                color={Colors.MUTE_ICON}
+                                color='#000'
                                 style={{
                                 }}
                             />
@@ -225,7 +225,7 @@ const BottomTab = props => {
                             <Entypo
                                 name='dots-three-vertical'
                                 size={26.5}
-                                color={Colors.MUTE_ICON}
+                                color='#000'
                                 style={{
                                 }}
                             />

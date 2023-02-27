@@ -7,15 +7,13 @@ import {
   SafeAreaView,
   StyleSheet,
   Linking,
-  Button,
   StatusBar,
   TouchableOpacity,
   Dimensions,
   Animated,
-  Pressable,
+  Modal,
+  TextInput
 } from 'react-native';
-
-// import KeyboardAwareScrollView from '@pietile-native-kit/keyboard-aware-scrollview';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Colors } from '../../../theme/color';
 import LinearGradient from 'react-native-linear-gradient';
@@ -23,15 +21,49 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import BottomTab from '../../../navigations/BottomTab';
 import Toptab from '../../../navigations/Toptab';
+import { Dropdown } from 'react-native-element-dropdown';
 
 import Lottie from 'lottie-react-native';
 const { height, width } = Dimensions.get('window');
 
+
+const Data = [
+  {
+    label: 'Basket ball',
+    value: 1
+  },
+  {
+    label: 'Tennis',
+    value: 2
+  },
+  {
+    label: 'Cricket',
+    value: 3
+  },
+  {
+    label: 'Football',
+    value: 4
+  },
+  {
+    label: 'Badminton',
+    value: 5
+  },
+  {
+    label: 'Rugby',
+    value: 6
+  },
+  {
+    label: 'Soccer',
+    value: 6
+  }
+]
 const Home = props => {
   const navigation = props.navigation;
-  const [Like, setLike] = useState(5624);
+  const [enquiryModal, setEnquiryModal] = useState(false);
+  const [interestType, setInterestType] = useState("");
 
   const fadeAnimate = useRef(new Animated.Value(0)).current
   useEffect(() => {
@@ -71,6 +103,11 @@ const Home = props => {
     await Linking.openURL("https://www.hindustantimes.com/cricket/babar-azam-equals-virat-kohli-rohit-sharma-s-spectacular-t20i-records-with-incredible-match-winning-79-vs-new-zealand-101665222602208.html");
   }, []);
 
+  // useEffect(() => {
+  //   setTimeout(() =>
+  //     setEnquiryModal(true), 3500);
+  // });
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={Colors.PRIMARY_2} barStyle="light-content" />
@@ -89,12 +126,12 @@ const Home = props => {
         />
         <Text style={{
           alignSelf: 'center',
-          color: Colors.PRIMARY_2,
+          color: '#fff',
           fontSize: 14,
         }}>Click to{" "}</Text>
         <Text style={{
           alignSelf: 'center',
-          color: Colors.PRIMARY_2,
+          color: '#fff',
           fontSize: 16,
           fontWeight: '500'
         }}>Sportsdaddy Plus</Text>
@@ -106,17 +143,30 @@ const Home = props => {
           }}
         />
       </TouchableOpacity>
+
       <ScrollView showsVerticalScrollIndicator={false} style={{}}>
 
         <View style={{
-          marginHorizontal: width * 0.026,
-          marginTop: height * 0.014
+          // marginHorizontal: width * 0.026,
+          marginTop: height * 0.01,
+          paddingHorizontal: width * 0.02
         }}>
           {/* live match score  */}
           <ScrollView
             horizontal={true}>
-            <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}>
-              <LinearGradient
+            <ImageBackground source={require('../../../assets/images/bgimg.png')}
+              resizeMode="cover"
+              style={{
+                alignSelf: 'center',
+                padding: width * 0.03,
+                paddingVertical: height * 0.02,
+                marginBottom: height * 0.01,
+                margin: 2
+              }}
+              imageStyle={{ borderRadius: 25 }}>
+              <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}
+              >
+                {/* <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
                 colors={[Colors.PRIMARY_2, '#fff']}
@@ -124,11 +174,10 @@ const Home = props => {
                   width: '99%',
                   borderRadius: 25,
                   alignSelf: 'center',
-                  padding: width * 0.02,
+                  padding: width * 0.03,
                   paddingVertical: height * 0.02,
                   marginBottom: height * 0.015,
-                  elevation: 10
-                }}>
+                }}> */}
                 <View>
                   <View style={{
                     flexDirection: 'row',
@@ -139,18 +188,13 @@ const Home = props => {
                     padding: 10
                   }}>
                     <Text
-                      style={{
-                        fontSize: 14,
-                        color: 'red',
-                        top: 1,
-                        left: width * 0.02
-                      }}>
+                      style={styles.live_heading}>
                       Live Match
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
                       size={20}
-                      color={'black'}
+                      color={'#fff'}
                     />
                   </View>
                   <View
@@ -181,7 +225,7 @@ const Home = props => {
                         }}>
 
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
@@ -199,14 +243,14 @@ const Home = props => {
                         }}>
 
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
                         }}>PAK</Text>
                         <Text style={{
                           fontSize: 12,
-                          color: 'red'
+                          color: 'yellow'
                         }}>...</Text>
                       </View>
                       <Image
@@ -237,11 +281,22 @@ const Home = props => {
                     </Text>
                   </View>
                 </View>
-              </LinearGradient>
-            </TouchableOpacity>
+                {/* </LinearGradient> */}
+              </TouchableOpacity>
+            </ImageBackground>
 
-            <TouchableOpacity onPress={() => navigation.navigate('PastMatches')}>
-              <LinearGradient
+            <ImageBackground source={require('../../../assets/images/bgimg.png')}
+              resizeMode="cover"
+              style={{
+                alignSelf: 'center',
+                padding: width * 0.03,
+                paddingVertical: height * 0.02,
+                marginBottom: height * 0.01,
+                margin: 2
+              }}
+              imageStyle={{ borderRadius: 25 }}>
+              <TouchableOpacity onPress={() => navigation.navigate('PastMatches')}>
+                {/* <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
                 colors={[Colors.PRIMARY_2, '#fff']}
@@ -253,7 +308,7 @@ const Home = props => {
                   padding: width * 0.03,
                   paddingVertical: height * 0.02,
                   marginBottom: height * 0.015
-                }}>
+                }}> */}
                 <View>
                   <View style={{
                     flexDirection: 'row',
@@ -264,18 +319,13 @@ const Home = props => {
                     padding: 10
                   }}>
                     <Text
-                      style={{
-                        fontSize: 14,
-                        color: 'red',
-                        top: 1,
-                        left: width * 0.02
-                      }}>
+                      style={styles.live_heading}>
                       2 days ago Match
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
                       size={20}
-                      color={'black'}
+                      color={'#fff'}
                     />
                   </View>
                   <View
@@ -306,7 +356,7 @@ const Home = props => {
                         }}>
 
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
@@ -326,14 +376,14 @@ const Home = props => {
                         }}>
 
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
                         }}>PAK</Text>
                         <Text style={{
                           fontSize: 12,
-                          color: 'red'
+                          color: 'yellow'
                         }}>138-5 (19)</Text>
                       </View>
                       <Image
@@ -364,11 +414,22 @@ const Home = props => {
                     </Text>
                   </View>
                 </View>
-              </LinearGradient>
-            </TouchableOpacity>
+                {/* </LinearGradient> */}
+              </TouchableOpacity>
+            </ImageBackground>
 
-            <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}>
-              <LinearGradient
+            <ImageBackground source={require('../../../assets/images/bgimg.png')}
+              resizeMode="cover"
+              style={{
+                alignSelf: 'center',
+                padding: width * 0.03,
+                paddingVertical: height * 0.02,
+                marginBottom: height * 0.01,
+                margin: 2
+              }}
+              imageStyle={{ borderRadius: 25 }}>
+              <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}>
+                {/* <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 2 }}
                 colors={[Colors.PRIMARY_2, '#fff']}
@@ -380,7 +441,7 @@ const Home = props => {
                   padding: width * 0.03,
                   paddingVertical: height * 0.02,
                   marginBottom: height * 0.015
-                }}>
+                }}> */}
                 <View>
                   <View style={{
                     flexDirection: 'row',
@@ -391,18 +452,13 @@ const Home = props => {
                     padding: 10
                   }}>
                     <Text
-                      style={{
-                        fontSize: 14,
-                        color: 'red',
-                        top: 1,
-                        left: width * 0.02
-                      }}>
-                      LiveMatches
+                      style={styles.live_heading}>
+                      Live Matche
                     </Text>
                     <MaterialCommunityIcons
                       name='bell'
                       size={20}
-                      color={'black'}
+                      color={'#fff'}
                     />
                   </View>
                   <View
@@ -433,7 +489,7 @@ const Home = props => {
                         }}>
 
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
@@ -451,14 +507,14 @@ const Home = props => {
                           left: width * 0.1
                         }}>
                         <Text style={{
-                          color: 'black',
+                          color: '#fff',
                           width: width * 0.25,
                           fontSize: 13,
                           fontWeight: '500',
                         }}>PAK</Text>
                         <Text style={{
                           fontSize: 12,
-                          color: 'red'
+                          color: 'yellow'
                         }}>51-1 (6.5)</Text>
                       </View>
                       <Image
@@ -489,8 +545,10 @@ const Home = props => {
                     </Text>
                   </View>
                 </View>
-              </LinearGradient>
-            </TouchableOpacity>
+                {/* </LinearGradient> */}
+              </TouchableOpacity>
+            </ImageBackground>
+
           </ScrollView>
 
           {/* video section  */}
@@ -558,7 +616,7 @@ const Home = props => {
             }}>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 width: width * 0.36,
                 padding: 10,
                 borderRadius: 8,
@@ -589,7 +647,7 @@ const Home = props => {
                   2019- The year of the Cricket World Cup
                 </Text>
                 <Text style={{
-                  color: Colors.PINK_LABEL,
+                  color: Colors.PRIMARY_3,
                   textAlign: 'center',
                   fontSize: 13,
                   fontWeight: '700'
@@ -666,11 +724,11 @@ const Home = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
-                bottom: height * 0.023,
+                bottom: height * 0.02,
                 alignSelf: 'center'
               }}>
                 <Text style={{
@@ -753,11 +811,11 @@ const Home = props => {
               </TouchableOpacity>
 
               <View style={{
-                backgroundColor: Colors.PINK_LABEL,
+                backgroundColor: Colors.PRIMARY_3,
                 padding: 5,
                 borderRadius: 8,
                 paddingHorizontal: 9,
-                bottom: height * 0.023,
+                bottom: height * 0.02,
                 alignSelf: 'center'
               }}>
                 <Text style={{
@@ -1038,7 +1096,7 @@ const Home = props => {
               <LinearGradient
                 start={{ x: 0, y: 1 }}
                 end={{ x: 1, y: 0 }}
-                colors={[Colors.PINK_LABEL, Colors.PRIMARY_2]}
+                colors={[Colors.PRIMARY_3, Colors.PRIMARY_2]}
                 style={{
                   width: '100%',
                   // height: 100,
@@ -1218,7 +1276,7 @@ const Home = props => {
                   <View
                     style={{
                       borderRadius: 8,
-                      backgroundColor: '#FB6B90',
+                      backgroundColor: Colors.PRIMARY_3,
                       elevation: 10,
                       width: height * 0.0895,
                       height: height * 0.0895,
@@ -1539,7 +1597,7 @@ const Home = props => {
                 }}>
 
                   <View style={{
-                    backgroundColor: Colors.PINK_LABEL,
+                    backgroundColor: Colors.PRIMARY_3,
                     width: width * 0.36,
                     padding: 10,
                     borderRadius: 8,
@@ -1570,7 +1628,7 @@ const Home = props => {
                       2019- The year of the Cricket World Cup
                     </Text>
                     <Text style={{
-                      color: Colors.PINK_LABEL,
+                      color: Colors.PRIMARY_3,
                       textAlign: 'center',
                       fontSize: 13,
                       fontWeight: '700'
@@ -1648,7 +1706,7 @@ const Home = props => {
                   </TouchableOpacity>
 
                   <View style={{
-                    backgroundColor: Colors.PINK_LABEL,
+                    backgroundColor: Colors.PRIMARY_3,
                     padding: 5,
                     borderRadius: 8,
                     paddingHorizontal: 9,
@@ -1735,7 +1793,7 @@ const Home = props => {
                   </TouchableOpacity>
 
                   <View style={{
-                    backgroundColor: Colors.PINK_LABEL,
+                    backgroundColor: Colors.PRIMARY_3,
                     padding: 5,
                     borderRadius: 8,
                     paddingHorizontal: 9,
@@ -1831,7 +1889,7 @@ const Home = props => {
                   <LinearGradient
                     start={{ x: 0, y: 1 }}
                     end={{ x: 1, y: 0 }}
-                    colors={[Colors.PINK_LABEL, Colors.PRIMARY_2]}
+                    colors={[Colors.PRIMARY_3, Colors.PRIMARY_2]}
                     style={{
                       width: '100%',
                       // height: 100,
@@ -1887,7 +1945,7 @@ const Home = props => {
                         fontWeight: 'bold',
                         // padding: 10
                       }}>
-                      Fictures
+                      Betting
                     </Text>
                     <Feather
                       name='arrow-right-circle'
@@ -2498,6 +2556,138 @@ const Home = props => {
 
       </ScrollView>
       <BottomTab {...props} />
+      
+      <Modal
+        visible={enquiryModal}
+        onDismiss={() => setEnquiryModal(false)}
+        transparent={true}
+        animationType={'fade'}
+      >
+        <View style={{ flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.7)' }}>
+          <View style={styles.modal}>
+
+            <Text
+              style={{
+                fontSize: 20,
+                color: '#fff',
+                textAlign: 'center',
+                width: '85%',
+                alignSelf: 'center',
+                fontWeight: '500',
+                marginVertical: height * 0.02
+              }}>
+              Enquiry Form
+            </Text>
+
+            <View style={{}}>
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Name</Text>
+                <TextInput
+                  style={styles.info_card}
+                  placeholder="Enter your name"
+                  placeholderTextColor="gray"
+                  keyboardType='default'
+                //   onChangeText={Login => setLogin(Login)}
+                />
+              </View>
+
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Mobile</Text>
+                <TextInput
+                  style={styles.info_card}
+                  placeholder="Enter your mobile no."
+                  placeholderTextColor="gray"
+                  keyboardType='phone-pad'
+                  maxLength={10}
+                />
+              </View>
+
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Email</Text>
+                <TextInput
+                  style={styles.info_card}
+                  placeholder="Enter your e-mail"
+                  placeholderTextColor="gray"
+                  keyboardType='email-address'
+                />
+              </View>
+
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Your Interest for Sportsdaddy</Text>
+                <Dropdown
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.selectedTextStyle}
+                  inputSearchStyle={styles.inputSearchStyle}
+                  labelStyle={styles.labelStyle}
+                  itemTextStyle={styles.itemTextStyle}
+                  iconStyle={styles.iconStyle}
+                  style={styles.info_card}
+                  data={Data}
+                  search={false}
+                  maxHeight={300}
+                  labelField="label"
+                  valueField="value"
+                  placeholder="Select"
+                  searchPlaceholder="Search..."
+                  value={interestType}
+                  onChange={interestType => {
+                    setInterestType(interestType);
+                  }}
+                />
+              </View>
+            </View>
+
+            <View style={{ flexDirection: 'row', justifyContent: 'center', position: 'absolute', bottom: height * 0.08, alignSelf: 'center' }}>
+              <TouchableOpacity style={[styles.modalBtn, { backgroundColor: '#000' }]} onPress={() => setEnquiryModal(false)}>
+                <Text
+                  style={{
+                    fontSize: 15,
+                    color: Colors.White,
+                    fontWeight: '500',
+                    textAlign: 'center',
+                  }}>
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.modalBtn}
+                onPress={() => setEnquiryModal(false)}>
+                <Text
+                  style={{
+                    fontSize: 15,
+                    color: Colors.White,
+                    fontWeight: '500',
+                    textAlign: 'center',
+                  }}>
+                  Submit
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+
+      </Modal>
+
+      <TouchableOpacity
+        onPress={() => setEnquiryModal(true)}
+        style={{
+          height: height * 0.072,
+          width: height * 0.072,
+          backgroundColor: Colors.PRIMARY_3,
+          position: 'absolute',
+          borderRadius: 50,
+          bottom: height * 0.1,
+          right: height * 0.008,
+          justifyContent: 'center'
+        }}>
+        <AntDesign
+          name='plus'
+          size={30}
+          color={'#fff'}
+          style={{
+            alignSelf: 'center',
+          }}
+        />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 };
@@ -2507,12 +2697,48 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
   },
-
+  info_card: {
+    width: '100%',
+    height: height * 0.065,
+    backgroundColor: '#fff',
+    elevation: 6,
+    alignSelf: 'center',
+    marginVertical: height * 0.006,
+    paddingHorizontal: width * 0.03,
+    borderRadius: 4,
+    color: '#000', fontSize: 14, fontWeight: '500',
+  },
+  label_type: { color: '#fff', fontSize: 14, fontWeight: '500' },
+  modalBtn: {
+    width: '42%',
+    backgroundColor: Colors.PRIMARY_3,
+    alignSelf: 'center',
+    borderRadius: 8,
+    height: height * 0.068,
+    justifyContent: 'center',
+    // marginTop: height * 0.03,
+    elevation: 10,
+    margin: 4
+  },
+  modal: {
+    backgroundColor: Colors.PRIMARY_2,
+    margin: 10,
+    borderRadius: 8,
+    height: '85%'
+  },
   premiumbtn: {
-    backgroundColor: Colors.LIGHT_SKY,
+    backgroundColor: Colors.PRIMARY_3,
     flexDirection: 'row',
     justifyContent: 'center',
-    elevation: 10
+    elevation: 6,
+    opacity: 0.98
+  },
+  live_heading: {
+    fontSize: 14,
+    color: '#fff',
+    top: 1,
+    left: width * 0.02,
+    fontWeight: '500'
   },
   para_text: {
     fontWeight: 'bold',
@@ -2559,5 +2785,27 @@ const styles = StyleSheet.create({
   },
   timeline_section: {
     paddingRight: width * 0.04,
-  }
+  },
+  placeholderStyle: {
+    color: 'gray',
+    fontSize: 14.5,
+  },
+  selectedTextStyle: {
+    color: 'black',
+    fontSize: 14.5,
+  },
+  inputSearchStyle: {
+    color: 'gray'
+  },
+  labelStyle: {
+    fontSize: 14,
+    color: 'gray'
+  },
+  itemTextStyle: {
+    color: 'gray',
+    fontSize: 14.5
+  },
+  iconStyle: {
+    color: 'gray'
+  },
 });

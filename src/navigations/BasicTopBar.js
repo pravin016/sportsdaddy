@@ -55,8 +55,8 @@ const styles = StyleSheet.create({
     basic_topbar_contain: {
         flexDirection: 'row',
         paddingHorizontal: '4%',
-        paddingVertical: height * 0.02,
-        backgroundColor: Colors.PRIMARY_2
+        backgroundColor: Colors.PRIMARY_2,
+        height: height * 0.068
     },
 
 });
