@@ -102,7 +102,7 @@ const Profile = props => {
 
             <View style={styles.premium_card_unloack}>
                 <Text style={{ color: '#fff', fontSize: 14, fontWeight: '500' }}>SPORTSDADDY PLUS</Text>
-                <Text style={{ color: '#fff', fontSize: 15, paddingVertical: height * 0.005 }}>No Intrusive Ads, Premium Editorials & Cricbuzz Originals</Text>
+                <Text style={{ color: '#fff', fontSize: 15, paddingVertical: height * 0.005 }}>No Intrusive Ads, Premium Editorials & SportsDaddy Originals</Text>
                 <TouchableOpacity style={styles.unlock_btn}
                     onPress={() => navigation.navigate('GetPremium')}>
                     <Text style={styles.btn_text}>Unlock now</Text>
@@ -232,3 +232,11 @@ const styles = StyleSheet.create({
         marginRight: width * 0.035
     }
 });
+
+// -webkit-animation: border-animation 4s linear infinite;
+// animation: border-animation 4s linear infinite;
+// background: linear-gradient(315deg,#fff,red,#000);
+// content: "";
+// inset: -5px 70px;
+// position: absolute;
+// transition: .5s;

@@ -9,7 +9,8 @@ import {
     StatusBar,
     TouchableOpacity,
     Dimensions,
-    FlatList
+    Animated,
+    Easing,
 } from 'react-native';
 import { Colors } from '../../theme/color';
 import LinearGradient from 'react-native-linear-gradient';
@@ -21,51 +22,26 @@ const MultiGames = props => {
     const navigation = props.navigation;
     const DirectorsRefRBSheet = useRef();
 
-    const data = [
-        {
-            id: 1,
-            game_name: "BASKET BALL",
-            country: "Netherlands",
-            game_anim: require('../../assets/animation/multigames/basket.json')
-        },
-        {
-            id: 2,
-            game_name: "Surya Kumar Yadav",
-            country: "India",
-            game_anim: require('../../assets/animation/multigames/soccer.json')
+    const spinValue = new Animated.Value(0)
 
-        },
-        {
-            id: 3,
-            game_name: "AB de Villiers",
-            country: "South Africa",
-            game_anim: require('../../assets/animation/multigames/rugby.json')
+    // First set up animation 
+    Animated.loop(
+        Animated.timing(
+            spinValue,
+            {
+                toValue: 1,
+                duration: 4000,
+                easing: Easing.linear,
+                useNativeDriver: true
+            }
+        )
+    ).start();
 
-        },
-        {
-            id: 4,
-            game_name: "Shaheen Shah Afridi",
-            country: "Pakistan",
-            game_anim: require('../../assets/animation/multigames/tennis.json')
-
-        },
-        {
-            id: 5,
-            game_name: "Babar Azam",
-            country: "Pakistan",
-            game_anim: require('../../assets/animation/multigames/badminton.json')
-
-        },
-        {
-            id: 6,
-            game_name: "Chris Morris",
-            country: "South Africa",
-            game_anim: require('../../assets/animation/multigames/ball.json')
-
-        },
-
-    ]
-
+    // Next, interpolate beginning and end values (in this case 0 and 1)
+    const spin = spinValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: ['0deg', '360deg']
+    })
 
     return (
         <SafeAreaView style={styles.container}>
@@ -82,116 +58,100 @@ const MultiGames = props => {
                     height: '100%',
                     alignSelf: 'center',
                 }}>
-                <Text style={{ textAlign: 'center', fontSize: 16, fontWeight: '500', color: '#fff', paddingVertical: height * 0.015, backgroundColor: Colors.PRIMARY_3, width: '95%', borderRadius: 8, alignSelf: 'center', marginVertical: height * 0.014 }}>Our Games Zone</Text>
-                <View>
+                <Text style={{ textAlign: 'center', fontSize: 16, fontWeight: '500', color: '#fff', paddingVertical: height * 0.015, backgroundColor: Colors.PRIMARY_3, width: '95%', borderRadius: 8, alignSelf: 'center', marginVertical: height * 0.008 }}>Others Games</Text>
+                <ScrollView>
                     <View style={{
-                        flexDirection: 'row',
                         width: '100%',
                         alignSelf: 'center',
-                        justifyContent: 'center'
+                        justifyContent: 'center',
+                        paddingHorizontal: width * 0.02,
+                        // height: '90%'
+                        marginBottom: height * 0.074
                     }}>
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/basket.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.2,
-                                        width: height * 0.2,
-                                        alignSelf: 'center'
-                                    }}
-                                />
-                                <Text style={styles.game_txt}>BASKET BALL</Text>
-                            </View>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/soccer.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.2,
-                                        width: height * 0.2,
-                                        alignSelf: 'center'
-                                    }}
-                                />
+                        <View style={styles.game_card}>
+                            <Animated.View style={[styles.anim_rotate, {
+                                transform: [{ rotate: spin }],
+                            }]}>
+                            </Animated.View>
+                            <Image
+                                source={require('../../assets/images/multigame/football.png')}
+                                style={styles.game_img}
+                            />
+                            <View style={{ justifyContent: 'center' }}>
                                 <Text style={styles.game_txt}>FOOTBALL</Text>
+                                <TouchableOpacity
+                                    style={styles.viewmore_btn}>
+                                    <Text style={styles.viewmore_btn_txt}>VIEW MORE</Text>
+                                </TouchableOpacity>
                             </View>
-                        </TouchableOpacity>
+                        </View>
+
+                        <View style={styles.game_card}>
+                            <Animated.View style={[styles.anim_rotate, {
+                                transform: [{ rotate: spin }],
+                            }]}>
+                            </Animated.View>
+                            <Image
+                                source={require('../../assets/images/multigame/hockey.png')}
+                                style={[styles.game_img, {
+                                    height: height * 0.17,
+                                    width: height * 0.17,
+                                    left: height * 0.065
+                                }]}
+                            />
+                            <View style={{ justifyContent: 'center' }}>
+                                <Text style={styles.game_txt}>HOCKEY</Text>
+                                <TouchableOpacity
+                                    style={styles.viewmore_btn}>
+                                    <Text style={styles.viewmore_btn_txt}>VIEW MORE</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+
+                        <View style={styles.game_card}>
+                            <Animated.View style={[styles.anim_rotate, {
+                                transform: [{ rotate: spin }],
+                            }]}>
+                            </Animated.View>
+                            <Image
+                                source={require('../../assets/images/multigame/kabaddi.png')}
+                                style={[styles.game_img, {
+                                    height: height * 0.17,
+                                    width: height * 0.17,
+                                    left: height * 0.055
+                                }]}
+                            />
+                            <View style={{ justifyContent: 'center' }}>
+                                <Text style={styles.game_txt}>KABADDI</Text>
+                                <TouchableOpacity
+                                    style={styles.viewmore_btn}>
+                                    <Text style={styles.viewmore_btn_txt}>VIEW MORE</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+
+                        <View style={styles.game_card}>
+                            <Animated.View style={[styles.anim_rotate, {
+                                transform: [{ rotate: spin }],
+                            }]}>
+                            </Animated.View>
+                            <Image
+                                source={require('../../assets/images/multigame/tennis.png')}
+                                style={[styles.game_img, {
+                                    left: height * 0.032
+                                }]}
+                            />
+                            <View style={{ justifyContent: 'center' }}>
+                                <Text style={styles.game_txt}>KABADDI</Text>
+                                <TouchableOpacity
+                                    style={styles.viewmore_btn}>
+                                    <Text style={styles.viewmore_btn_txt}>VIEW MORE</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
 
                     </View>
-
-                    <View style={{
-                        flexDirection: 'row',
-                        width: '100%',
-                        alignSelf: 'center',
-                        justifyContent: 'center'
-                    }}>
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/tennis.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.2,
-                                        width: height * 0.2,
-                                        alignSelf: 'center'
-                                    }}
-                                />
-                                <Text style={styles.game_txt}>TENNIS</Text>
-                            </View>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/rugby.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.2,
-                                        width: height * 0.2,
-                                        alignSelf: 'center'
-                                    }}
-                                />
-                                <Text style={styles.game_txt}>RUGBY</Text>
-                            </View>
-                        </TouchableOpacity>
-
-                    </View>
-
-                    <View style={{
-                        flexDirection: 'row',
-                        width: '100%',
-                        alignSelf: 'center',
-                        justifyContent: 'center'
-                    }}>
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/badminton.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.17,
-                                        width: height * 0.17,
-                                        alignSelf: 'center'
-                                    }}
-                                />
-                                <Text style={[styles.game_txt, { marginTop: height * 0.03 }]}>BADMINTON</Text>
-                            </View>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity style={styles.game_card}>
-                            <View>
-                                <Lottie source={require('../../assets/animation/multigames/ball.json')}
-                                    autoPlay loop
-                                    style={{
-                                        height: height * 0.2,
-                                        width: height * 0.2,
-                                        alignSelf: 'center'
-                                    }}
-                                />
-                                <Text style={styles.game_txt}>CRICKET</Text>
-                            </View>
-                        </TouchableOpacity>
-
-                    </View>
-                </View>
+                </ScrollView>
             </LinearGradient>
 
         </SafeAreaView>
@@ -207,17 +167,38 @@ const styles = StyleSheet.create({
     game_card: {
         borderRadius: 8,
         backgroundColor: '#fff',
-        width: '46%',
-        height: height * 0.23,
-        margin: height * 0.007,
-        justifyContent: 'center'
+        width: '100%',
+        height: height * 0.25,
+        marginVertical: height * 0.005,
+        flexDirection: 'row',
+        justifyContent: 'space-evenly'
     },
     game_txt: {
         fontSize: 15,
         color: Colors.PRIMARY_3,
         fontWeight: 'bold',
         textAlign: 'center',
-        bottom: height * 0.015,
-    }
+        paddingBottom: height * 0.01
 
+    },
+    anim_rotate: {
+        height: height * 0.23,
+        width: height * 0.23,
+        borderTopColor: Colors.PRIMARY_3,
+        borderBottomColor: Colors.PRIMARY_3,
+        borderWidth: 6,
+        alignSelf: 'center',
+        borderRadius: 100,
+        opacity: 0.8
+    },
+    game_img: {
+        height: height * 0.2,
+        width: height * 0.2,
+        resizeMode: 'contain',
+        alignSelf: 'center',
+        position: 'absolute',
+        left: height * 0.05
+    },
+    viewmore_btn: { backgroundColor: '#000', width: width * 0.35, height: height * 0.056, justifyContent: 'center', borderRadius: 30 },
+    viewmore_btn_txt: { color: '#fff', fontSize: 12, textAlign: 'center', letterSpacing: 1 }
 });

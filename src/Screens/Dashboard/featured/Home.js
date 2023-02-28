@@ -12,7 +12,7 @@ import {
   Dimensions,
   Animated,
   Modal,
-  TextInput
+  TextInput,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Colors } from '../../../theme/color';
@@ -232,6 +232,7 @@ const Home = props => {
                         }}>IND</Text>
                         <Text style={{
                           fontSize: 12,
+                          color: '#fff'
                         }}>45-0 (7)</Text>
                       </View>
                     </View>
@@ -2556,7 +2557,7 @@ const Home = props => {
 
       </ScrollView>
       <BottomTab {...props} />
-      
+
       <Modal
         visible={enquiryModal}
         onDismiss={() => setEnquiryModal(false)}
@@ -2579,7 +2580,16 @@ const Home = props => {
               Enquiry Form
             </Text>
 
-            <View style={{}}>
+            <Image
+              style={{
+                width: height * 0.11,
+                height: height * 0.11,
+                resizeMode: 'contain',
+                alignSelf: 'center'
+              }}
+              source={require('../../../assets/images/logo.png')}
+            />
+            <ScrollView>
               <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
                 <Text style={styles.label_type}>Name</Text>
                 <TextInput
@@ -2635,33 +2645,39 @@ const Home = props => {
                   }}
                 />
               </View>
-            </View>
 
-            <View style={{ flexDirection: 'row', justifyContent: 'center', position: 'absolute', bottom: height * 0.08, alignSelf: 'center' }}>
-              <TouchableOpacity style={[styles.modalBtn, { backgroundColor: '#000' }]} onPress={() => setEnquiryModal(false)}>
-                <Text
-                  style={{
-                    fontSize: 15,
-                    color: Colors.White,
-                    fontWeight: '500',
-                    textAlign: 'center',
-                  }}>
-                  Cancel
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.modalBtn}
-                onPress={() => setEnquiryModal(false)}>
-                <Text
-                  style={{
-                    fontSize: 15,
-                    color: Colors.White,
-                    fontWeight: '500',
-                    textAlign: 'center',
-                  }}>
-                  Submit
-                </Text>
-              </TouchableOpacity>
-            </View>
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignSelf: 'center',
+                marginTop: height * 0.1
+              }}>
+                <TouchableOpacity style={[styles.modalBtn, { backgroundColor: '#000' }]} onPress={() => setEnquiryModal(false)}>
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      color: Colors.White,
+                      fontWeight: '500',
+                      textAlign: 'center',
+                    }}>
+                    Cancel
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalBtn}
+                  onPress={() => setEnquiryModal(false)}>
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      color: Colors.White,
+                      fontWeight: '500',
+                      textAlign: 'center',
+                    }}>
+                    Submit
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+
           </View>
         </View>
 
@@ -2724,7 +2740,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.PRIMARY_2,
     margin: 10,
     borderRadius: 8,
-    height: '85%'
+    height: '90%'
   },
   premiumbtn: {
     backgroundColor: Colors.PRIMARY_3,
