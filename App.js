@@ -2,7 +2,6 @@ import React from 'react';
 import {StyleSheet} from 'react-native';
 import AppContainer from './src/navigations/Navigator';
 // import DrawerBar from './src/navigations/DrawerBar';
-
 const App = () => {
 
     return <AppContainer />;

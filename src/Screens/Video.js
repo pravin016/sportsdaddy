@@ -57,15 +57,15 @@ const Video = props => {
 
   })
 
-  // video 
-  const handlePress = useCallback(async () => {
-    await Linking.openURL("https://www.youtube.com/watch?v=nqgP37hJFzs");
-  }, []);
+  // // video 
+  // const handlePress = useCallback(async () => {
+  //   await Linking.openURL("https://www.youtube.com/watch?v=nqgP37hJFzs");
+  // }, []);
 
-  // context 
-  const handlePressContent = useCallback(async () => {
-    await Linking.openURL("https://www.hindustantimes.com/cricket/babar-azam-equals-virat-kohli-rohit-sharma-s-spectacular-t20i-records-with-incredible-match-winning-79-vs-new-zealand-101665222602208.html");
-  }, []);
+  // // context 
+  // const handlecontent=()=> navigation.navigate('VideoPlay') = useCallback(async () => {
+  //   await Linking.openURL("https://www.hindustantimes.com/cricket/babar-azam-equals-virat-kohli-rohit-sharma-s-spectacular-t20i-records-with-incredible-match-winning-79-vs-new-zealand-101665222602208.html");
+  // }, []);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -106,7 +106,7 @@ const Video = props => {
               source={require('../assets/images/img4.jpg')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -210,7 +210,7 @@ const Video = props => {
               source={require('../assets/images/img5.jpg')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -314,7 +314,7 @@ const Video = props => {
               source={require('../assets/images/img6.png')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -418,7 +418,7 @@ const Video = props => {
               source={require('../assets/images/img8.png')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -518,7 +518,7 @@ const Video = props => {
                 Trending Videos
               </Text>
               <TouchableOpacity
-                onPress={handlePressContent}>
+                onPress={() => navigation.navigate('VideoPlay')}>
                 <Image
                   style={{
                     width: '100%',
@@ -540,7 +540,7 @@ const Video = props => {
               </TouchableOpacity>
               <View style={{ marginTop: height * 0.022 }}>
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -561,7 +561,7 @@ const Video = props => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -603,7 +603,7 @@ const Video = props => {
                 Trending Videos
               </Text>
               <TouchableOpacity
-                onPress={handlePressContent}>
+                onPress={() => navigation.navigate('VideoPlay')}>
                 <Image
                   style={{
                     width: '100%',
@@ -625,7 +625,7 @@ const Video = props => {
               </TouchableOpacity>
               <View style={{ marginTop: height * 0.022 }}>
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -646,7 +646,7 @@ const Video = props => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -701,7 +701,7 @@ const Video = props => {
                 source={require('../assets/images/img9.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -788,7 +788,7 @@ const Video = props => {
                 source={require('../assets/images/img7.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -887,7 +887,7 @@ const Video = props => {
                 source={require('../assets/images/img18.png')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -974,7 +974,7 @@ const Video = props => {
                 source={require('../assets/images/img18.png')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -1071,7 +1071,7 @@ const Video = props => {
                 source={require('../assets/images/img5.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.05,
@@ -1155,7 +1155,7 @@ const Video = props => {
                 source={require('../assets/images/img4.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.05,
@@ -1246,7 +1246,7 @@ const Video = props => {
               source={require('../assets/images/img6.png')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -1352,7 +1352,7 @@ const Video = props => {
               source={require('../assets/images/img8.png')}
             />
             <TouchableOpacity
-              onPress={handlePress}
+              onPress={() => navigation.navigate('VideoPlay')}
               style={{
                 borderColor: '#fff',
                 height: height * 0.1,
@@ -1453,7 +1453,7 @@ const Video = props => {
                 Trending Videos
               </Text>
               <TouchableOpacity
-                onPress={handlePressContent}>
+                onPress={() => navigation.navigate('VideoPlay')}>
                 <Image
                   style={{
                     width: '100%',
@@ -1475,7 +1475,7 @@ const Video = props => {
               </TouchableOpacity>
               <View style={{ marginTop: height * 0.022 }}>
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -1496,7 +1496,7 @@ const Video = props => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  onPress={handlePressContent}>
+                  onPress={() => navigation.navigate('VideoPlay')}>
                   <View style={{ flexDirection: 'row', }}>
                     <Image
                       style={{
@@ -1551,7 +1551,7 @@ const Video = props => {
                 source={require('../assets/images/img9.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -1638,7 +1638,7 @@ const Video = props => {
                 source={require('../assets/images/img7.jpg')}
               />
               <TouchableOpacity
-                onPress={handlePress}
+                onPress={() => navigation.navigate('VideoPlay')}
                 style={{
                   borderColor: '#fff',
                   height: height * 0.055,
@@ -1890,7 +1890,7 @@ const Video = props => {
                     source={require('../assets/images/img4.jpg')}
                   />
                   <TouchableOpacity
-                    onPress={handlePress}
+                    onPress={() => navigation.navigate('VideoPlay')}
                     style={{
                       borderColor: '#fff',
                       height: height * 0.1,
@@ -1994,7 +1994,7 @@ const Video = props => {
                     source={require('../assets/images/img5.jpg')}
                   />
                   <TouchableOpacity
-                    onPress={handlePress}
+                    onPress={() => navigation.navigate('VideoPlay')}
                     style={{
                       borderColor: '#fff',
                       height: height * 0.1,
@@ -2098,7 +2098,7 @@ const Video = props => {
                     source={require('../assets/images/img6.png')}
                   />
                   <TouchableOpacity
-                    onPress={handlePress}
+                    onPress={() => navigation.navigate('VideoPlay')}
                     style={{
                       borderColor: '#fff',
                       height: height * 0.1,
@@ -2198,7 +2198,7 @@ const Video = props => {
                       Trending Videos
                     </Text>
                     <TouchableOpacity
-                      onPress={handlePressContent}>
+                      onPress={() => navigation.navigate('VideoPlay')}>
                       <Image
                         style={{
                           width: '100%',
@@ -2220,7 +2220,7 @@ const Video = props => {
                     </TouchableOpacity>
                     <View style={{ marginTop: height * 0.022 }}>
                       <TouchableOpacity
-                        onPress={handlePressContent}>
+                        onPress={() => navigation.navigate('VideoPlay')}>
                         <View style={{ flexDirection: 'row', }}>
                           <Image
                             style={{
@@ -2241,7 +2241,7 @@ const Video = props => {
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        onPress={handlePressContent}>
+                        onPress={() => navigation.navigate('VideoPlay')}>
                         <View style={{ flexDirection: 'row', }}>
                           <Image
                             style={{
@@ -2282,7 +2282,7 @@ const Video = props => {
                       Trending Videos
                     </Text>
                     <TouchableOpacity
-                      onPress={handlePressContent}>
+                      onPress={() => navigation.navigate('VideoPlay')}>
                       <Image
                         style={{
                           width: '100%',
@@ -2304,7 +2304,7 @@ const Video = props => {
                     </TouchableOpacity>
                     <View style={{ marginTop: height * 0.022 }}>
                       <TouchableOpacity
-                        onPress={handlePressContent}>
+                        onPress={() => navigation.navigate('VideoPlay')}>
                         <View style={{ flexDirection: 'row', }}>
                           <Image
                             style={{
@@ -2325,7 +2325,7 @@ const Video = props => {
                       </TouchableOpacity>
 
                       <TouchableOpacity
-                        onPress={handlePressContent}>
+                        onPress={() => navigation.navigate('VideoPlay')}>
                         <View style={{ flexDirection: 'row', }}>
                           <Image
                             style={{
@@ -2379,7 +2379,7 @@ const Video = props => {
                       source={require('../assets/images/img9.jpg')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.055,
@@ -2466,7 +2466,7 @@ const Video = props => {
                       source={require('../assets/images/img7.jpg')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.055,
@@ -2563,7 +2563,7 @@ const Video = props => {
                       source={require('../assets/images/img18.png')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.055,
@@ -2650,7 +2650,7 @@ const Video = props => {
                       source={require('../assets/images/img18.png')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.055,
@@ -2746,7 +2746,7 @@ const Video = props => {
                       source={require('../assets/images/img5.jpg')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.05,
@@ -2830,7 +2830,7 @@ const Video = props => {
                       source={require('../assets/images/img4.jpg')}
                     />
                     <TouchableOpacity
-                      onPress={handlePress}
+                      onPress={() => navigation.navigate('VideoPlay')}
                       style={{
                         borderColor: '#fff',
                         height: height * 0.05,

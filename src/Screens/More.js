@@ -342,7 +342,7 @@ const More = props => {
             textAlign: 'center',
             paddingBottom: height * 0.028
           }}>
-            App Version: 21.01.2023
+            App Version: 28.02.2023
           </Text>
         </LinearGradient>
       </ScrollView>

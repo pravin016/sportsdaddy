@@ -45,6 +45,7 @@ import ICCMens from '../Screens/ToptabScreens/ICCMens';
 import ICCWomens from '../Screens/ToptabScreens/ICCWomens';
 import LiveMatches from '../Screens/ToptabScreens/LiveMatches';
 import PastMatches from '../Screens/ToptabScreens/PastMatches';
+import VideoPlay from '../Screens/VideoPlay';
 
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
@@ -53,6 +54,11 @@ function Navigator({ navigation }) {
       <Stack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="VideoPlay"
+        component={VideoPlay}
         options={{ headerShown: false }}
       />
       <Stack.Screen
