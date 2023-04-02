@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useState } from 'react';
 import {
     View,
     Text,
@@ -14,8 +14,6 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import EvilIcons from 'react-native-vector-icons/EvilIcons';
-import { TextInput } from 'react-native-gesture-handler';
-// import { Avatar } from 'react-native-elements';
 const { height, width } = Dimensions.get('window');
 
 const Profile = props => {

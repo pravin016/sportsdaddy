@@ -29,8 +29,10 @@ import Toptab from '../../../navigations/Toptab';
 import { Dropdown } from 'react-native-element-dropdown';
 import { apiURL } from '../../../util/Api';
 import axios from 'axios';
+import moment from 'moment';
 
 import Lottie from 'lottie-react-native';
+import { colors } from 'react-native-elements';
 const { height, width } = Dimensions.get('window');
 
 
@@ -77,6 +79,7 @@ const Home = props => {
   const [enquiryModal, setEnquiryModal] = useState(false);
   const [interestType, setInterestType] = useState("");
   const [loader, setLoader] = useState(false);
+  const [timeLineModal, setTimeLineModal] = useState(false);
 
   const [liveScoreData, setLiveScoreData] = useState();
   const [cricketScheduleData, setCricketScheduleData] = useState([]);
@@ -140,9 +143,9 @@ const Home = props => {
   // All about API
   const HomeContentAPI = () => {
     // setLoader(true)
-    fetch(`${apiURL.home_api}`, {
+    fetch(`${apiURL.home_api}`, {                                                               
       method: 'get'
-    })
+    })                                                          
       .then((response) => response.json())
       .then((res) => {
         // setLoader(false)
@@ -150,11 +153,11 @@ const Home = props => {
         // setLiveScoreData(JSON.stringify(res.response.sections.sport_daday_live_score))
         setCricketScheduleData(res.response.sections.sport_daday_cricket_schedule)
         setNewsArticleData(res.response.sections.sport_daday_news_article)
-        // setICCRankingData(JSON.stringify(res.response.sections.sport_daday_icc_ranking))
+        setICCRankingData(res.response.sections.sport_daday_icc_ranking)
         // setVideoHubData(JSON.stringify(res.response.sections.sport_daday_vidoehub))
-        // setPhotoGallaryData(JSON.stringify(res.response.sections.sport_daday_photo_gallary))
-        // setEventTimeLineData(JSON.stringify(res.response.sections.sport_daday_event_time_Line))
-        // setTeamData(JSON.stringify(res.response.sections.sport_daday_team))
+        setTeamData(res.response.sections.sport_daday_team)
+        setEventTimeLineData(res.response.sections.sport_daday_event_time_Line)
+        setPhotoGallaryData(res.response.sections.sport_daday_photo_gallary)
         // setassetDetails(res.data)
         //  if (res.status !== 200) {
         //     setModalVisible(true)
@@ -175,6 +178,826 @@ const Home = props => {
   useEffect(() => {
     HomeContentAPI();
   }, []);
+
+
+  const kk = 'http://52.205.83.44:1337/uploads/wp7419423_sri_lanka_national_cricket_team_wallpapers_eb4029be09.jpg';
+
+  const TeamsContainer = (props) => {
+    return (
+      <View style={styles.side_space}>
+        <Text
+          style={{
+            fontSize: 24,
+            fontWeight: '500',
+            color: '#000',
+          }}>
+          Our Cricket Teams
+        </Text>
+        {/* {teamData.map((teamEle) => (
+          <View
+            style={{
+              marginBottom: height * 0.044,
+              marginTop: height * 0.004
+            }}
+          >
+            <ImageBackground
+              style={{
+                width: '100%',
+                height: height * 0.205,
+                alignSelf: 'center',
+              }}
+              imageStyle={{ borderRadius: 12 }}
+              source={{ uri: kk }}
+            >
+              <TouchableOpacity
+                style={{
+                  position: 'absolute',
+                  bottom: -22.2,
+                  alignSelf: 'center',
+                  width: '90%',
+                }}
+                onPress={() => navigation.navigate('BrowseTeams')}>
+                <LinearGradient
+                  start={{ x: 0, y: 1 }}
+                  end={{ x: 1, y: 0 }}
+                  colors={['#fff', Colors.PRIMARY_2]}
+                  style={styles.team_card}>
+                  <Text
+                    style={styles.title}>
+                    {teamEle?.TeamName} {'\n'}
+                    {teamEle?.TeamDetail}
+                  </Text>
+                  <Text
+                    style={styles.sub_title}>
+                    {moment(new Date(teamEle?.publishedAt)).format("DD-MM-YYYY")}
+                  </Text>
+                </LinearGradient>
+              </TouchableOpacity>
+              <Image
+                style={styles.team_circle_img}
+                source={{ uri: kk }}
+              />
+            </ImageBackground>
+          </View>
+        ))} */}
+      </View>
+    );
+  }
+
+  const PhotoGalleryCont = (props) => {
+    return (
+      <View style={styles.side_space}>
+        <Text
+          style={{
+            fontSize: 24,
+            fontWeight: '500',
+            color: '#000',
+          }}>
+          Our Sportsdaddy Gallery
+        </Text>
+        {photoGallaryData.map((photoEle) => (
+          <View
+            style={{ flexDirection: 'row', alignSelf: 'center' }}
+          >
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Photos')}
+            >
+              <ImageBackground
+                style={{
+                  width: height * 0.236,
+                  height: height * 0.16,
+                  alignSelf: 'center',
+                  marginHorizontal: width * 0.01,
+                  marginTop: height * 0.011,
+                }}
+                imageStyle={{
+                  borderTopLeftRadius: 15,
+                  borderBottomRightRadius: 15,
+                }}
+                source={{ uri: kk }}
+              >
+                <View
+                  style={{
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    position: 'absolute',
+                    bottom: 0,
+                    width: '100%',
+                    paddingVertical: height * 0.007,
+                    borderBottomRightRadius: 15,
+                    paddingHorizontal: height * 0.01
+                  }}>
+                  <Text style={{
+                    color: '#fff',
+                    fontSize: 15
+                  }}>{photoEle?.EventName}
+                  </Text>
+                  <Text style={{
+                    color: 'gray',
+                    fontSize: 15,
+                    fontWeight: '500'
+                  }}>{moment(new Date(photoEle?.publishedAt)).format("DD-MM-YYYY")}
+                  </Text>
+                </View>
+              </ImageBackground>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Photos')}
+            >
+              <ImageBackground
+                style={{
+                  width: height * 0.236,
+                  height: height * 0.16,
+                  marginHorizontal: width * 0.01,
+                  marginTop: height * 0.011,
+                }}
+                imageStyle={{
+                  borderTopLeftRadius: 15,
+                  borderBottomRightRadius: 15,
+                }}
+                source={{ uri: kk }}
+              >
+                <View
+                  style={{
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    position: 'absolute',
+                    bottom: 0,
+                    width: '60%',
+                    right: 0,
+                    height: '100%',
+                    paddingVertical: height * 0.02,
+                    borderBottomRightRadius: 15,
+                    paddingHorizontal: height * 0.01,
+                    alignSelf: 'center',
+                    alignItems: 'center'
+                  }}>
+                  <Text style={{
+                    color: '#fff',
+                    fontSize: 15
+                  }}>{photoEle?.EventName}
+                  </Text>
+                  <Text style={{
+                    color: 'gray',
+                    fontSize: 15,
+                    fontWeight: '500'
+                  }}>{moment(new Date(photoEle?.publishedAt)).format("DD-MM-YYYY")}
+                  </Text>
+                </View>
+              </ImageBackground>
+            </TouchableOpacity>
+          </View>
+        ))
+        }
+      </View>
+    );
+  }
+
+  const CricketScheduleCont = (props) => {
+    return (
+      <ScrollView style={styles.side_space}
+        horizontal={true}>
+        {/* {cricketScheduleData.map((scheduleEle) => (
+          <ImageBackground source={require('../../../assets/images/bgimg.png')}
+            resizeMode="cover"
+            style={{
+              alignSelf: 'center',
+              padding: width * 0.03,
+              paddingVertical: height * 0.02,
+              marginBottom: height * 0.01,
+              margin: 1,
+            }}
+            imageStyle={{ borderRadius: 25 }}>
+            <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}
+            >
+              <View>
+                <View style={{
+                  flexDirection: 'row',
+                  borderTopLeftRadius: 8,
+                  borderTopEndRadius: 8,
+                  justifyContent: 'space-between',
+                  paddingHorizontal: 2,
+                  paddingTop: 7
+                }}>
+                  <Text
+                    style={styles.live_heading}>
+                    {scheduleEle?.matchScheduleMap?.date}
+                  </Text>
+                  <MaterialCommunityIcons
+                    name='bell'
+                    size={20}
+                    color={'#fff'}
+                  />
+                </View>
+                <Text style={{
+                  padding: 7,
+                  color: '#fff',
+                  fontSize: 14
+                }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.seriesName}</Text>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    height: height * 0.1,
+                    borderTopColor: '#CBC3E3',
+                    borderTopWidth: 1,
+                    justifyContent: 'space-between',
+                    padding: 30
+                  }}
+                >
+                  <View style={{ flexDirection: 'row' }}>
+                    <Image
+                      style={{
+                        width: width * 0.12,
+                        height: height * 0.065,
+                        alignSelf: 'center',
+                        marginVertical: height * 0.01,
+                      }}
+                      source={require('../../../assets/icons/flag1.png')}
+                    />
+                    <Text style={{
+                      color: '#fff',
+                      width: width * 0.25,
+                      fontSize: 15,
+                      fontWeight: '500',
+                      left: 10,
+                      alignSelf: 'center',
+                      bottom: 5,
+                      height: height * 0.03,
+                    }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.team1?.teamSName}</Text>
+                  </View>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Text style={{
+                      color: '#fff',
+                      width: width * 0.25,
+                      fontSize: 15,
+                      fontWeight: '500',
+                      left: width * 0.11,
+                      alignSelf: 'center',
+                      height: height * 0.03,
+                      bottom: 5
+                    }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.team2?.teamSName}</Text>
+                    <Image
+                      style={{
+                        width: width * 0.12,
+                        height: height * 0.065,
+                        alignSelf: 'center',
+                        marginVertical: height * 0.01,
+                        marginVertical: height * 0.01,
+                      }}
+                      source={require('../../../assets/icons/flag2.png')}
+                    />
+
+                  </View>
+                </View>
+                <View style={{
+                  borderTopColor: '#CBC3E3',
+                  borderTopWidth: 1,
+                  padding: 8,
+                  borderBottomLeftRadius: 8,
+                  borderBottomEndRadius: 8
+                }}>
+                  <Text
+                    style={{
+                      color: '#fff',
+                      fontSize: 14,
+                    }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.matchDesc}
+                  </Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          </ImageBackground>
+        ))} */}
+
+      </ScrollView>
+    );
+  }
+
+  const LatestNewsCont = (props) => {
+    return (
+      <View style={styles.side_space}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text
+            style={{
+              fontSize: 24,
+              fontWeight: '500',
+              color: '#000',
+            }}>
+            Latest News
+          </Text>
+          <TouchableOpacity onPress={() => navigation.navigate('MoreNews')}>
+            <Text
+              style={{
+                fontSize: 15,
+                fontWeight: '500',
+                color: Colors.PRIMARY_2,
+                bottom: height * -0.01
+              }}>MORE</Text>
+          </TouchableOpacity>
+        </View>
+        <ScrollView
+          style={{ paddingTop: height * 0.013 }}
+          horizontal={true}>
+
+          {newsArticleData.map((scheduleEle) => (
+            <TouchableOpacity
+              style={styles.news_card}
+              onPress={() => navigation.navigate('FullNews')}
+            >
+              <View >
+                <Image
+                  style={styles.quiz_img}
+                  source={require('../../../assets/images/img6.png')}
+                />
+                <View style={{
+                  padding: height * 0.01,
+                }}>
+                  <Text style={styles.title}>{scheduleEle?.Title}</Text>
+                  <Text style={styles.sub_title}>{scheduleEle?.publishedAt}</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          ))}
+
+        </ScrollView>
+      </View>
+    );
+  }
+
+  const VideosCont = (props) => {
+    return (
+      <View style={{ paddingHorizontal: width * 0.015 }}>
+        <View
+          style={{
+            height: height * 0.37,
+            width: '100%',
+            backgroundColor: Colors.PRIMARY_2,
+            marginVertical: height * 0.008,
+            borderRadius: 25,
+            elevation: 10
+          }}>
+          <Image
+            style={{
+              width: '100%',
+              height: '70%',
+              resizeMode: 'contain',
+              borderRadius: 25,
+              borderBottomLeftRadius: 80,
+              position: 'absolute',
+              top: -5
+
+            }}
+            source={require('../../../assets/images/img4.jpg')}
+          />
+          <TouchableOpacity
+            onPress={() => navigation.navigate('VideoPlay')}
+            style={{
+              borderColor: '#fff',
+              height: height * 0.1,
+              width: height * 0.1,
+              borderRadius: 50,
+              borderWidth: 2,
+              position: 'absolute',
+              top: height * 0.092,
+              justifyContent: 'center',
+              opacity: 0.5,
+              alignSelf: 'center',
+            }}>
+            <View style={{
+              backgroundColor: '#fff',
+              height: height * 0.087,
+              width: height * 0.087,
+              borderRadius: 50,
+              justifyContent: 'center',
+              paddingLeft: 5,
+              alignSelf: 'center',
+            }}>
+              <Entypo
+                name='controller-play'
+                size={40}
+                color={Colors.PRIMARY_2}
+                style={{
+                  alignSelf: 'center',
+
+                }}
+              />
+            </View>
+          </TouchableOpacity>
+
+          <View style={{
+            position: 'absolute',
+            bottom: height * 0.038,
+            alignSelf: 'center',
+          }}>
+
+            <View style={{
+              backgroundColor: Colors.PRIMARY_3,
+              width: width * 0.36,
+              padding: 10,
+              borderRadius: 8,
+              alignSelf: 'center',
+            }}>
+              <Text style={{
+                color: '#fff',
+                textAlign: 'center',
+                fontSize: 11,
+                fontWeight: '600',
+                letterSpacing: 0.6
+              }}>
+                CWC 01:01 Mins
+              </Text>
+            </View>
+
+            <View style={{
+              alignSelf: 'center',
+              top: height * 0.014,
+              textAlign: 'center'
+            }}>
+              <Text style={{
+                color: '#fff',
+                textAlign: 'center',
+                fontSize: 13.5,
+                fontWeight: '500'
+              }}>
+                2019- The year of the Cricket World Cup
+              </Text>
+              <Text style={{
+                color: Colors.PRIMARY_3,
+                textAlign: 'center',
+                fontSize: 13,
+                fontWeight: '700'
+              }}>
+                01 Jan 2019
+              </Text>
+            </View>
+          </View>
+        </View>
+        {/* min video section  */}
+        <View
+          style={{
+            height: height * 0.256,
+            width: '100%',
+            backgroundColor: Colors.PRIMARY_2,
+            marginBottom: height * 0.02,
+            borderRadius: 25,
+            elevation: 10,
+            flexDirection: 'row',
+            justifyContent: 'center',
+          }}>
+
+          <View style={{
+            width: '45%',
+            height: '50%',
+            marginTop: height * 0.02,
+          }}>
+            <Image
+              style={{
+                width: '98%',
+                height: '120%',
+                resizeMode: 'contain',
+                borderRadius: 35,
+                borderBottomRightRadius: 240,
+                borderTopRightRadius: 240,
+
+              }}
+              source={require('../../../assets/images/img9.jpg')}
+            />
+            <TouchableOpacity
+              onPress={() => navigation.navigate('VideoPlay')}
+              style={{
+                borderColor: '#fff',
+                height: height * 0.055,
+                width: height * 0.055,
+                borderRadius: 50,
+                borderWidth: 2,
+                justifyContent: 'center',
+                opacity: 0.7,
+                position: 'absolute',
+                top: height * 0.06,
+                alignSelf: 'center',
+              }}>
+              <View style={{
+                backgroundColor: '#fff',
+                height: height * 0.043,
+                width: height * 0.043,
+                borderRadius: 50,
+                justifyContent: 'center',
+                paddingLeft: 5,
+                alignSelf: 'center',
+              }}>
+                <Entypo
+                  name='controller-play'
+                  size={25}
+                  color={Colors.PRIMARY_2}
+                  style={{
+                    alignSelf: 'center',
+
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
+
+            <View style={{
+              backgroundColor: Colors.PRIMARY_3,
+              padding: 5,
+              borderRadius: 8,
+              paddingHorizontal: 9,
+              bottom: height * 0.02,
+              alignSelf: 'center'
+            }}>
+              <Text style={{
+                color: '#fff',
+                textAlign: 'center',
+                fontSize: 9,
+                fontWeight: '600',
+                letterSpacing: 0.6
+              }}>
+                01:01
+              </Text>
+            </View>
+
+            <View style={{
+              bottom: height * 0.015,
+            }}>
+              <Text style={{
+                color: '#fff',
+                fontSize: 10,
+                fontWeight: '500',
+                paddingLeft: width * 0.03,
+                width: width * 0.25
+              }}>
+                NEL vs Cricket World Cup
+              </Text>
+            </View>
+          </View>
+
+          <View style={{
+            width: '45%',
+            height: '50%',
+            paddingLeft: 10,
+            marginTop: height * 0.025,
+          }}>
+            <Image
+              style={{
+                width: '98%',
+                height: '120%',
+                resizeMode: 'contain',
+                borderRadius: 35,
+                borderBottomRightRadius: 240,
+                borderTopRightRadius: 240,
+
+              }}
+              source={require('../../../assets/images/img7.jpg')}
+            />
+            <TouchableOpacity
+              onPress={() => navigation.navigate('VideoPlay')}
+              style={{
+                borderColor: '#fff',
+                height: height * 0.055,
+                width: height * 0.055,
+                borderRadius: 50,
+                borderWidth: 2,
+                justifyContent: 'center',
+                opacity: 0.7,
+                position: 'absolute',
+                top: height * 0.06,
+                alignSelf: 'center',
+              }}>
+              <View style={{
+                backgroundColor: '#fff',
+                height: height * 0.043,
+                width: height * 0.043,
+                borderRadius: 50,
+                justifyContent: 'center',
+                paddingLeft: 5,
+                alignSelf: 'center',
+              }}>
+                <Entypo
+                  name='controller-play'
+                  size={25}
+                  color={Colors.PRIMARY_2}
+                  style={{
+                    alignSelf: 'center',
+
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
+
+            <View style={{
+              backgroundColor: Colors.PRIMARY_3,
+              padding: 5,
+              borderRadius: 8,
+              paddingHorizontal: 9,
+              bottom: height * 0.02,
+              alignSelf: 'center'
+            }}>
+              <Text style={{
+                color: '#fff',
+                textAlign: 'center',
+                fontSize: 9,
+                fontWeight: '600',
+                letterSpacing: 0.6
+              }}>
+                01:01
+              </Text>
+            </View>
+
+            <View style={{
+              bottom: height * 0.015,
+            }}>
+              <Text style={{
+                color: '#fff',
+                fontSize: 10,
+                fontWeight: '500',
+                paddingLeft: width * 0.03,
+              }}>
+                The Cricket World Cup Carnival is coming
+              </Text>
+            </View>
+          </View>
+
+        </View>
+      </View>
+    );
+  }
+
+  const ICCRankingCont = (props) => {
+    const [endListSize, setEndListSize] = useState(5);
+    const [startListSize, setStartListSize] = useState(0);
+
+    const firstICCListSize = 5;
+    const SecICCListSize = 10;
+    const ThirdICCListSize = 15;
+
+    return (
+      <View style={{
+        height: height * 0.85,
+        marginTop: height * 0.005,
+        zIndex: 1,
+      }}>
+        <View style={{
+          width: '100%',
+          height: height * 0.295,
+          backgroundColor: Colors.PRIMARY_2,
+          zIndex: 2,
+        }}>
+          <Image
+            style={{
+              width: '100%',
+              height: '100%',
+              resizeMode: 'contain',
+              opacity: 0.5,
+            }}
+            source={require('../../../assets/images/img3.png')}
+          />
+          <View
+            style={{
+              width: '100%',
+              backgroundColor: Colors.LIGHT_SKY,
+              position: 'absolute',
+              top: height * 0.15,
+              elevation: 10,
+              opacity: 1,
+              zIndex: 3,
+              borderTopLeftRadius: 50,
+              borderTopRightRadius: 50,
+              paddingHorizontal: width * 0.025,
+              paddingVertical: width * 0.04,
+              paddingBottom: height * 0.025
+            }}
+          >
+            <View style={{}}>
+              <Text
+                style={{
+                  color: Colors.PRIMARY_2,
+                  textAlign: 'center',
+                  fontSize: 25,
+                  fontWeight: '500'
+                }}>
+                ICC Cricket
+              </Text>
+              <Text style={{
+                color: Colors.PRIMARY_2,
+                textAlign: 'center',
+                fontSize: 13,
+                fontWeight: '500',
+                letterSpacing: 5,
+                marginTop: height * 0.005
+              }}>RANKINGS
+              </Text>
+
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  paddingTop: height * 0.01
+                }}>
+                <TouchableOpacity style={[styles.icc_crick_type, { backgroundColor: '#055C9D' }]}
+                  onPress={() => { setEndListSize(firstICCListSize); setStartListSize(0) }}>
+                  <Text style={styles.white_boldtext}>
+                    ODI {'\n'}4
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.icc_crick_type}
+                  onPress={() => { setEndListSize(SecICCListSize); setStartListSize(firstICCListSize) }}>
+                  <Text style={styles.white_boldtext}>
+                    Test {'\n'}2
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.icc_crick_type, { backgroundColor: '#77dd77' }]}
+                  onPress={() => { setEndListSize(ThirdICCListSize); setStartListSize(SecICCListSize) }}>
+                  <Text style={styles.white_boldtext}>
+                    T20 {'\n'}2
+                  </Text>
+                </TouchableOpacity>
+
+              </View>
+              {ICCRankingData.slice(startListSize, endListSize).map((rankingEle) => (
+                <View style={{}}>
+                  <TouchableOpacity style={styles.icc_opt_section}
+                    onPress={() => navigation.navigate('BrowsePlayer')}>
+                    <Text style={[styles.primary_boldtext, { width: '5.5%' }]}>
+                      {rankingEle?.rank}
+                    </Text>
+                    <Text style={[styles.primary_boldtext, { backgroundColor: '#000', paddingVertical: height * 0.005, borderRadius: 5, width: '30%', textAlign: 'center', marginRight: width * 0.012, color: '#fff' }]}>
+                      {rankingEle?.country}
+                    </Text>
+                    <Text
+                      style={[styles.primary_boldtext, { width: '40%' }]}>
+                      {rankingEle?.name}
+                    </Text>
+                    <Text
+                      style={[styles.primary_boldtext, { width: '17.5%' }]}>
+                      {rankingEle?.points}
+                    </Text>
+                    <Feather
+                      name='arrow-right-circle'
+                      size={20}
+                      color={'green'}
+                      style={{
+                        alignSelf: 'center',
+                        width: '9%'
+                      }}
+                    />
+                  </TouchableOpacity>
+                </View>
+              ))}
+
+            </View>
+          </View>
+        </View>
+      </View>
+    );
+  }
+
+  const WorldCupTimelineCont = (props) => {
+    return (
+      <LinearGradient
+        start={{ x: 0, y: 1 }}
+        end={{ x: 1, y: 0 }}
+        colors={[Colors.PRIMARY_2, '#fff']}
+        style={{
+          width: '100%',
+          alignSelf: 'center',
+          padding: width * 0.03,
+        }}>
+        <View>
+          <View style={{}}>
+            <Text
+              style={{
+                fontSize: 22,
+                fontWeight: '500',
+                color: '#fff',
+                paddingTop: height * 0.01
+              }}>
+              T20 WORLD CUP TIMELINE
+            </Text>
+          </View>
+          <ScrollView
+            style={{ paddingTop: height * 0.025 }}
+            horizontal={true}>
+            {/* {eventTimeLineData.reverse().map((timeLineEle) => (
+              <TouchableOpacity
+                style={styles.timeline_section}
+                onPress={() => setTimeLineModal(true)}
+              >
+                <Image
+                  style={styles.timeline_img}
+                  source={require('../../../assets/icons/flag1.png')}
+                />
+                <View style={{
+                  padding: height * 0.005,
+                  alignSelf: 'center'
+                }}>
+                  <Text style={[styles.timeline_title, { color: '#fff' }]}>{timeLineEle?.Winner}</Text>
+                  <Text style={styles.timeline_year}>{moment(new Date(timeLineEle?.Year)).format("YYYY")}</Text>
+                </View>
+              </TouchableOpacity>
+            ))} */}
+          </ScrollView>
+        </View>
+      </ LinearGradient>
+    );
+  }
 
   // console.log("livedata--", liveScoreData);
   return (
@@ -217,529 +1040,82 @@ const Home = props => {
       <ScrollView showsVerticalScrollIndicator={false} style={{}}>
 
         <View style={{
-          // marginHorizontal: width * 0.026,
           marginTop: height * 0.01,
-          paddingHorizontal: width * 0.02
         }}>
           {/* live match score  */}
-          <ScrollView
-            horizontal={true}>
-
-            {cricketScheduleData.map((scheduleEle) => (
-              <ImageBackground source={require('../../../assets/images/bgimg.png')}
-                resizeMode="cover"
-                style={{
-                  alignSelf: 'center',
-                  padding: width * 0.03,
-                  paddingVertical: height * 0.02,
-                  marginBottom: height * 0.01,
-                  margin: 2
-                }}
-                imageStyle={{ borderRadius: 25 }}>
-                <TouchableOpacity onPress={() => navigation.navigate('LiveMatches')}
-                >
-                  <View>
-                    <View style={{
-                      flexDirection: 'row',
-                      // height: height * 0.06,
-                      borderTopLeftRadius: 8,
-                      borderTopEndRadius: 8,
-                      justifyContent: 'space-between',
-                      paddingHorizontal: 2,
-                      paddingTop: 7
-                    }}>
-                      <Text
-                        style={styles.live_heading}>
-                        {scheduleEle?.matchScheduleMap?.date}
-                      </Text>
-                      <MaterialCommunityIcons
-                        name='bell'
-                        size={20}
-                        color={'#fff'}
-                      />
-                    </View>
-                    <Text style={{
-                      padding: 7,
-                      color: '#fff',
-                      fontSize: 14
-                    }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.seriesName}</Text>
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        height: height * 0.1,
-                        borderTopColor: '#CBC3E3',
-                        borderTopWidth: 1,
-                        justifyContent: 'space-between',
-                        padding: 30
-                      }}
-                    >
-                      <View style={{ flexDirection: 'row' }}>
-                        <Image
-                          style={{
-                            width: width * 0.12,
-                            height: height * 0.065,
-                            alignSelf: 'center',
-                            marginVertical: height * 0.01,
-                          }}
-                          source={require('../../../assets/icons/flag1.png')}
-                        />
-                        <Text style={{
-                          color: '#fff',
-                          width: width * 0.25,
-                          fontSize: 15,
-                          fontWeight: '500',
-                          left: 10,
-                          alignSelf: 'center',
-                          bottom: 5,
-                          height: height * 0.03,
-                        }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.team1?.teamSName}</Text>
-                      </View>
-                      <View style={{ flexDirection: 'row' }}>
-                        <Text style={{
-                          color: '#fff',
-                          width: width * 0.25,
-                          fontSize: 15,
-                          fontWeight: '500',
-                          left: width * 0.11,
-                          alignSelf: 'center',
-                          height: height * 0.03,
-                          bottom: 5
-                        }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.team2?.teamSName}</Text>
-                        <Image
-                          style={{
-                            width: width * 0.12,
-                            height: height * 0.065,
-                            alignSelf: 'center',
-                            marginVertical: height * 0.01,
-                            marginVertical: height * 0.01,
-                          }}
-                          source={require('../../../assets/icons/flag2.png')}
-                        />
-
-                      </View>
-                    </View>
-                    <View style={{
-                      borderTopColor: '#CBC3E3',
-                      borderTopWidth: 1,
-                      padding: 8,
-                      borderBottomLeftRadius: 8,
-                      borderBottomEndRadius: 8
-                    }}>
-                      <Text
-                        style={{
-                          color: '#fff',
-                          fontSize: 14,
-                        }}>{scheduleEle?.matchScheduleMap?.matchScheduleList[0]?.matchInfo[0]?.matchDesc}
-                      </Text>
-                    </View>
-                  </View>
-                  {/* </LinearGradient> */}
-                </TouchableOpacity>
-              </ImageBackground>
-            ))}
-
-          </ScrollView>
+          <CricketScheduleCont />
 
           {/* video section  */}
-          <View
-            style={{
-              height: height * 0.37,
-              width: '100%',
-              backgroundColor: Colors.PRIMARY_2,
-              marginVertical: height * 0.008,
-              borderRadius: 25,
-              elevation: 10
-            }}>
-            <Image
-              style={{
-                width: '100%',
-                height: '70%',
-                resizeMode: 'contain',
-                borderRadius: 25,
-                borderBottomLeftRadius: 80,
-                position: 'absolute',
-                top: -5
+          <VideosCont />
 
-              }}
-              source={require('../../../assets/images/img4.jpg')}
-            />
+          {/* Squard List section  */}
+          <ICCRankingCont />
+
+          {/* Latest News  */}
+          <LatestNewsCont />
+
+          {/* photo gallery  */}
+          <PhotoGalleryCont />
+
+          {/* most watched  */}
+          <View style={styles.side_space}>
             <TouchableOpacity
               onPress={() => navigation.navigate('VideoPlay')}
               style={{
-                borderColor: '#fff',
                 height: height * 0.1,
-                width: height * 0.1,
-                borderRadius: 50,
-                borderWidth: 2,
-                position: 'absolute',
-                top: height * 0.092,
-                justifyContent: 'center',
-                opacity: 0.5,
-                alignSelf: 'center',
+                width: '100%',
+                backgroundColor: Colors.PRIMARY_2,
+                marginBottom: height * 0.01,
+                borderRadius: 25,
+                elevation: 10,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: height * 0.04,
               }}>
               <View style={{
-                backgroundColor: '#fff',
-                height: height * 0.087,
-                width: height * 0.087,
-                borderRadius: 50,
                 justifyContent: 'center',
-                paddingLeft: 5,
-                alignSelf: 'center',
+                left: width * 0.05
               }}>
-                <Entypo
-                  name='controller-play'
-                  size={40}
-                  color={Colors.PRIMARY_2}
+                <Text
                   style={{
-                    alignSelf: 'center',
-
+                    color: '#fff',
+                    textAlign: 'center',
+                    fontSize: 14,
+                    fontWeight: '600'
+                  }}>
+                  Most Watched
+                </Text>
+                <Text
+                  style={{
+                    color: Colors.MUTE_ICON,
+                    textAlign: 'center',
+                    fontSize: 9,
+                    fontWeight: '600',
+                    letterSpacing: 3
+                  }}>VIDEOES</Text>
+              </View>
+              <View style={{
+                justifyContent: 'center'
+              }}>
+                <Image
+                  style={{
+                    width: width * 0.52,
+                    height: width * 0.27,
+                    resizeMode: 'contain',
+                    position: 'absolute',
+                    bottom: 0,
+                    right: 0
                   }}
+                  source={require('../../../assets/images/img18.png')}
                 />
               </View>
             </TouchableOpacity>
-
-            <View style={{
-              position: 'absolute',
-              bottom: height * 0.038,
-              alignSelf: 'center',
-            }}>
-
-              <View style={{
-                backgroundColor: Colors.PRIMARY_3,
-                width: width * 0.36,
-                padding: 10,
-                borderRadius: 8,
-                alignSelf: 'center',
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  textAlign: 'center',
-                  fontSize: 11,
-                  fontWeight: '600',
-                  letterSpacing: 0.6
-                }}>
-                  CWC 01:01 Mins
-                </Text>
-              </View>
-
-              <View style={{
-                alignSelf: 'center',
-                top: height * 0.014,
-                textAlign: 'center'
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  textAlign: 'center',
-                  fontSize: 13.5,
-                  fontWeight: '500'
-                }}>
-                  2019- The year of the Cricket World Cup
-                </Text>
-                <Text style={{
-                  color: Colors.PRIMARY_3,
-                  textAlign: 'center',
-                  fontSize: 13,
-                  fontWeight: '700'
-                }}>
-                  01 Jan 2019
-                </Text>
-              </View>
-            </View>
           </View>
-
-          {/* min video section  */}
-          <View
-            style={{
-              height: height * 0.256,
-              width: '100%',
-              backgroundColor: Colors.PRIMARY_2,
-              marginBottom: height * 0.025,
-              borderRadius: 25,
-              elevation: 10,
-              flexDirection: 'row',
-              justifyContent: 'center',
-            }}>
-
-            <View style={{
-              width: '45%',
-              height: '50%',
-              marginTop: height * 0.02,
-            }}>
-              <Image
-                style={{
-                  width: '98%',
-                  height: '120%',
-                  resizeMode: 'contain',
-                  borderRadius: 35,
-                  borderBottomRightRadius: 240,
-                  borderTopRightRadius: 240,
-
-                }}
-                source={require('../../../assets/images/img9.jpg')}
-              />
-              <TouchableOpacity
-                onPress={() => navigation.navigate('VideoPlay')}
-                style={{
-                  borderColor: '#fff',
-                  height: height * 0.055,
-                  width: height * 0.055,
-                  borderRadius: 50,
-                  borderWidth: 2,
-                  justifyContent: 'center',
-                  opacity: 0.7,
-                  position: 'absolute',
-                  top: height * 0.06,
-                  alignSelf: 'center',
-                }}>
-                <View style={{
-                  backgroundColor: '#fff',
-                  height: height * 0.043,
-                  width: height * 0.043,
-                  borderRadius: 50,
-                  justifyContent: 'center',
-                  paddingLeft: 5,
-                  alignSelf: 'center',
-                }}>
-                  <Entypo
-                    name='controller-play'
-                    size={25}
-                    color={Colors.PRIMARY_2}
-                    style={{
-                      alignSelf: 'center',
-
-                    }}
-                  />
-                </View>
-              </TouchableOpacity>
-
-              <View style={{
-                backgroundColor: Colors.PRIMARY_3,
-                padding: 5,
-                borderRadius: 8,
-                paddingHorizontal: 9,
-                bottom: height * 0.02,
-                alignSelf: 'center'
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  textAlign: 'center',
-                  fontSize: 9,
-                  fontWeight: '600',
-                  letterSpacing: 0.6
-                }}>
-                  01:01
-                </Text>
-              </View>
-
-              <View style={{
-                bottom: height * 0.015,
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  fontSize: 10,
-                  fontWeight: '500',
-                  paddingLeft: width * 0.03,
-                  width: width * 0.25
-                }}>
-                  NEL vs Cricket World Cup
-                </Text>
-              </View>
-            </View>
-
-            <View style={{
-              width: '45%',
-              height: '50%',
-              paddingLeft: 10,
-              marginTop: height * 0.025,
-            }}>
-              <Image
-                style={{
-                  width: '98%',
-                  height: '120%',
-                  resizeMode: 'contain',
-                  borderRadius: 35,
-                  borderBottomRightRadius: 240,
-                  borderTopRightRadius: 240,
-
-                }}
-                source={require('../../../assets/images/img7.jpg')}
-              />
-              <TouchableOpacity
-                onPress={() => navigation.navigate('VideoPlay')}
-                style={{
-                  borderColor: '#fff',
-                  height: height * 0.055,
-                  width: height * 0.055,
-                  borderRadius: 50,
-                  borderWidth: 2,
-                  justifyContent: 'center',
-                  opacity: 0.7,
-                  position: 'absolute',
-                  top: height * 0.06,
-                  alignSelf: 'center',
-                }}>
-                <View style={{
-                  backgroundColor: '#fff',
-                  height: height * 0.043,
-                  width: height * 0.043,
-                  borderRadius: 50,
-                  justifyContent: 'center',
-                  paddingLeft: 5,
-                  alignSelf: 'center',
-                }}>
-                  <Entypo
-                    name='controller-play'
-                    size={25}
-                    color={Colors.PRIMARY_2}
-                    style={{
-                      alignSelf: 'center',
-
-                    }}
-                  />
-                </View>
-              </TouchableOpacity>
-
-              <View style={{
-                backgroundColor: Colors.PRIMARY_3,
-                padding: 5,
-                borderRadius: 8,
-                paddingHorizontal: 9,
-                bottom: height * 0.02,
-                alignSelf: 'center'
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  textAlign: 'center',
-                  fontSize: 9,
-                  fontWeight: '600',
-                  letterSpacing: 0.6
-                }}>
-                  01:01
-                </Text>
-              </View>
-
-              <View style={{
-                bottom: height * 0.015,
-              }}>
-                <Text style={{
-                  color: '#fff',
-                  fontSize: 10,
-                  fontWeight: '500',
-                  paddingLeft: width * 0.03,
-                }}>
-                  The Cricket World Cup Carnival is coming
-                </Text>
-              </View>
-            </View>
-
-          </View>
-
-          {/* Latest News  */}
-          <View style={{
-            paddingHorizontal: 1
-          }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text
-                style={{
-                  fontSize: 24,
-                  fontWeight: '500',
-                  color: '#000',
-                }}>
-                Latest News
-              </Text>
-              <TouchableOpacity onPress={() => navigation.navigate('MoreNews')}>
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontWeight: '500',
-                    color: Colors.PRIMARY_2,
-                  }}>more</Text>
-              </TouchableOpacity>
-            </View>
-            <ScrollView
-              style={{ paddingTop: height * 0.016 }}
-              horizontal={true}>
-
-              {newsArticleData.map((scheduleEle) => (
-                <TouchableOpacity
-                  style={styles.news_card}
-                  onPress={() => navigation.navigate('FullNews')}
-                >
-                  <View >
-                    <Image
-                      style={styles.quiz_img}
-                      source={require('../../../assets/images/img6.png')}
-                    />
-                    <View style={{
-                      padding: height * 0.01,
-                    }}>
-                      <Text style={styles.title}>{scheduleEle?.Article}</Text>
-                      <Text style={styles.sub_title}>{scheduleEle?.publishedAt}</Text>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              ))}
-
-            </ScrollView>
-          </View>
-
-          {/* most watched  */}
-          <TouchableOpacity
-            onPress={() => navigation.navigate('VideoPlay')}
-            style={{
-              height: height * 0.1,
-              width: '100%',
-              backgroundColor: Colors.PRIMARY_2,
-              marginBottom: height * 0.01,
-              borderRadius: 25,
-              elevation: 10,
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: height * 0.03,
-              paddingHorizontal: width * 0.02
-            }}>
-            <View style={{
-              justifyContent: 'center',
-              left: width * 0.05
-            }}>
-              <Text
-                style={{
-                  color: '#fff',
-                  textAlign: 'center',
-                  fontSize: 14,
-                  fontWeight: '600'
-                }}>
-                Most Watched
-              </Text>
-              <Text
-                style={{
-                  color: Colors.MUTE_ICON,
-                  textAlign: 'center',
-                  fontSize: 9,
-                  fontWeight: '600',
-                  letterSpacing: 3
-                }}>VIDEOES</Text>
-            </View>
-            <View style={{
-              justifyContent: 'center'
-            }}>
-              <Image
-                style={{
-                  width: width * 0.52,
-                  height: width * 0.27,
-                  resizeMode: 'contain',
-                  position: 'absolute',
-                  bottom: 0,
-                  right: 0
-                }}
-                source={require('../../../assets/images/img18.png')}
-              />
-            </View>
-          </TouchableOpacity>
 
           {/* quiz section  */}
           <View style={{
-            marginVertical: height * 0.012
+            marginVertical: height * 0.012,
+            paddingHorizontal: width * 0.02,
           }}>
             <TouchableOpacity onPress={() => navigation.navigate('Quiz')}>
               <LinearGradient
@@ -821,9 +1197,10 @@ const Home = props => {
             </TouchableOpacity>
 
           </View>
+
+          {/* team section  */}
+          <TeamsContainer />
         </View>
-
-
 
         {/* Squard List section  */}
         <View style={{
@@ -1158,7 +1535,7 @@ const Home = props => {
         {/* bottom bg gradiant  */}
         <View style={{
           marginBottom: height * 0.1,
-          backgroundColor: '#fff'
+          backgroundColor: '#fff',
         }}>
 
           <LinearGradient
@@ -1168,7 +1545,7 @@ const Home = props => {
             style={{
               width: '100%',
               alignSelf: 'center',
-              padding: width * 0.03,
+              padding: width * 0.014,
             }}>
             <View style={{
               paddingHorizontal: width * 0.01,
@@ -1914,227 +2291,10 @@ const Home = props => {
           </LinearGradient>
 
           {/* timeline section  */}
-          <LinearGradient
-            start={{ x: 0, y: 1 }}
-            end={{ x: 1, y: 0 }}
-            colors={[Colors.PRIMARY_2, Colors.PRIMARY_1]}
-            style={{
-              width: '100%',
-              alignSelf: 'center',
-              padding: width * 0.03,
-            }}>
-            <View style={{
-              padding: 10,
-              // backgroundColor: Colors.PRIMARY_2
-            }}>
-              <View style={{}}>
-                <Text
-                  style={{
-                    fontSize: 22,
-                    fontWeight: '500',
-                    color: '#fff',
-                    paddingTop: height * 0.01
-                  }}>
-                  T20 WORLD CUP TIMELINE
-                </Text>
-              </View>
-              <ScrollView
-                style={{ paddingTop: height * 0.025 }}
-                horizontal={true}>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag1.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>India</Text>
-                    <Text style={styles.timeline_year}>2021</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2014</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag1.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>India</Text>
-                    <Text style={styles.timeline_year}>2012</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag1.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>India</Text>
-                    <Text style={styles.timeline_year}>2010</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2007</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag1.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>India</Text>
-                    <Text style={styles.timeline_year}>2009</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2004</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2003</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag1.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>India</Text>
-                    <Text style={styles.timeline_year}>2002</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2001</Text>
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.timeline_section}
-                  onPress={handlePressContent}
-                >
-                  <Image
-                    style={styles.timeline_img}
-                    source={require('../../../assets/icons/flag2.png')}
-                  />
-                  <View style={{
-                    padding: height * 0.005,
-                    alignSelf: 'center'
-                  }}>
-                    <Text style={[styles.timeline_title, { color: '#fff' }]}>Pakistan</Text>
-                    <Text style={styles.timeline_year}>2000</Text>
-                  </View>
-                </TouchableOpacity>
-
-              </ScrollView>
-            </View>
-          </ LinearGradient>
+          <WorldCupTimelineCont />
 
           {/* ICC CRICKET Rankings section  */}
-          <LinearGradient
+          {/* <LinearGradient
             start={{ x: 0, y: 1 }}
             end={{ x: 1, y: 0 }}
             colors={[Colors.PRIMARY_2, Colors.LIGHT_BG]}
@@ -2303,11 +2463,12 @@ const Home = props => {
 
               </ScrollView>
             </View>
-          </ LinearGradient>
+          </ LinearGradient> */}
 
         </View>
 
       </ScrollView >
+
       <BottomTab {...props} />
 
       {/* enquiry Modal */}
@@ -2451,18 +2612,90 @@ const Home = props => {
         />
       </TouchableOpacity>
 
-      {/* loader view  */}
-      {/* <View style={{ flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.7)' }}>
-        <Lottie source={require('../../../assets/animation/loader.json')}
-          autoPlay loop
-          style={{
-            // height: 200,
-            // width: 200,
-            backgroundColor: 'tranparent'
-          }}
-        />
-      </View> */}
-      {loader == true ?
+      <Modal
+        visible={timeLineModal}
+        onDismiss={() => setTimeLineModal(false)}
+        transparent={true}
+        animationType={'fade'}
+      >
+        <View style={{ flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.7)' }}>
+          <View style={styles.modal}>
+
+            <Text
+              style={styles.enquiry_heading}>
+              Enquiry Form
+            </Text>
+
+            <Image
+              style={{
+                width: height * 0.11,
+                height: height * 0.11,
+                resizeMode: 'contain',
+                alignSelf: 'center'
+              }}
+              source={require('../../../assets/images/logo.png')}
+            />
+            <ScrollView>
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Name</Text>
+                <TextInput
+                  style={styles.info_card}
+                  placeholder="Enter your name"
+                  placeholderTextColor="gray"
+                  keyboardType='default'
+                //   onChangeText={Login => setLogin(Login)}
+                />
+              </View>
+
+              <View style={{ marginTop: height * 0.013, width: '88%', alignSelf: 'center' }}>
+                <Text style={styles.label_type}>Mobile</Text>
+                <TextInput
+                  style={styles.info_card}
+                  placeholder="Enter your mobile no."
+                  placeholderTextColor="gray"
+                  keyboardType='phone-pad'
+                  maxLength={10}
+                />
+              </View>
+
+
+              <View style={{
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignSelf: 'center',
+                marginTop: height * 0.1
+              }}>
+                <TouchableOpacity style={[styles.modalBtn, { backgroundColor: '#000' }]}
+                  onPress={() => setTimeLineModal(false)}>
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      color: Colors.White,
+                      fontWeight: '500',
+                      textAlign: 'center',
+                    }}>
+                    Cancel
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalBtn}
+                  onPress={() => setTimeLineModal(false)}>
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      color: Colors.White,
+                      fontWeight: '500',
+                      textAlign: 'center',
+                    }}>
+                    Submit
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+
+          </View>
+        </View>
+      </Modal>
+      {/* {loader == true ?
         <View style={{
           backgroundColor: 'rgba(0,0,0,0.8)',
           position: 'absolute', top: 0, height: '100%', width: '100%',
@@ -2478,7 +2711,7 @@ const Home = props => {
             }}
           />
         </View> : null
-      }
+      } */}
     </SafeAreaView >
   );
 };
@@ -2487,6 +2720,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
+  },
+  timeLine_modal: {
+    width: '70%',
+    height: '50%',
+    elevation: 10,
+    backgroundColor: '#fff'
   },
   info_card: {
     width: '100%',
@@ -2637,5 +2876,57 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     fontWeight: '500',
     marginVertical: height * 0.02
-  }
+  },
+  team_circle_img: {
+    width: height * 0.11,
+    height: height * 0.11,
+    alignSelf: 'center',
+    marginVertical: height * 0.01,
+    position: 'absolute',
+    right: -8,
+    bottom: -18,
+    borderWidth: 5,
+    borderColor: '#fff',
+    borderRadius: 50
+  },
+  team_card: {
+    borderRadius: 10,
+    elevation: 5,
+    padding: 5,
+    paddingHorizontal: width * 0.02,
+  },
+  white_boldtext: {
+    color: '#fff',
+    fontWeight: '500',
+    fontSize: 15,
+    textAlign: 'center',
+    alignSelf: 'center',
+  },
+  icc_crick_type: {
+    borderRadius: 8,
+    backgroundColor: Colors.PRIMARY_3,
+    elevation: 10,
+    width: height * 0.0895,
+    height: height * 0.089,
+    margin: height * 0.016,
+    justifyContent: 'center',
+  },
+  primary_boldtext: {
+    color: Colors.PRIMARY_2,
+    fontSize: 14,
+    fontWeight: 'bold',
+    alignSelf: 'center',
+  },
+  icc_opt_section: {
+    borderRadius: 5,
+    backgroundColor: '#fff',
+    elevation: 10,
+    width: '100%',
+    height: height * 0.075,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: width * 0.031,
+    marginTop: height * 0.01
+  },
+  side_space: { paddingHorizontal: width * 0.02 }
 });

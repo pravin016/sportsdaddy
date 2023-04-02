@@ -2,32 +2,23 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
     View,
     Text,
-    Image,
     SafeAreaView,
     StyleSheet,
     StatusBar,
     Animated,
-    TextInput,
     TouchableOpacity,
     Dimensions,
     ScrollView,
 } from 'react-native';
 import { Colors } from '../../theme/color';
-import { Dropdown } from 'react-native-element-dropdown';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Lottie from 'lottie-react-native';
-
 const { width, height } = Dimensions.get('window');
 
 const OtpOk = props => {
     const navigation = props.navigation;
-    const [value, setValue] = useState("");
-
     const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
     const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
     const fadeAnimate = useRef(new Animated.Value(0)).current
-
 
     useEffect(() => {
         Animated.timing(

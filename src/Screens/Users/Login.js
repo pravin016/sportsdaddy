@@ -13,21 +13,16 @@ import {
   ScrollView,
 } from 'react-native';
 import { Colors } from '../../theme/color';
-import { Dropdown } from 'react-native-element-dropdown';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import LinearGradient from 'react-native-linear-gradient';
-
 const { width, height } = Dimensions.get('window');
 
 const Login = props => {
   const navigation = props.navigation;
-  const [value, setValue] = useState("");
-
   const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const fadeAnimate = useRef(new Animated.Value(0)).current
-
 
   useEffect(() => {
     Animated.timing(
@@ -56,7 +51,6 @@ const Login = props => {
       }
     ).start();
   })
-
 
   return (
     <SafeAreaView style={styles.container}>

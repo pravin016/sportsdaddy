@@ -11,23 +11,87 @@ import {
   TouchableOpacity,
   Dimensions,
   ScrollView,
+  Modal
 } from 'react-native';
 import { Colors } from '../../theme/color';
-import { Dropdown } from 'react-native-element-dropdown';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import LinearGradient from 'react-native-linear-gradient';
-
+import { apiURL } from '../../util/Api';
 const { width, height } = Dimensions.get('window');
+const eyeClose = <Entypo name="eye" size={22} color={'gray'} />;
+const eyeOpen = <Entypo name="eye-with-line" size={22} color={'gray'} />;
 
 const Registration = props => {
   const navigation = props.navigation;
-  const [value, setValue] = useState("");
+  const [toasterModal, settoasterModal] = useState(false);
+  const [errorMsg, seterrorMsg] = useState("");
+
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [mail, setMail] = useState('');
+  const [passwordVisible, setPasswordVisible] = useState(true);
 
   const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const fadeAnimate = useRef(new Animated.Value(0)).current
 
+  const RegistrationApi = async () => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        "username": username,
+        "email": mail,
+        "password": password
+      }),
+    }
+
+    await fetch(`${apiURL.signup_api}`, requestOptions)
+      .then(response => {
+        response.json()
+          .then(res => {
+            console.log('registration response===', res);
+            if (res.response.status == true) {
+              alert(res.response.msg && res.response.statusCode == 200)
+                (
+                  settoasterModal(true),
+                  seterrorMsg(res.response.msg),
+                  setTimeout(() => settoasterModal(false), 2000)
+                )
+            } else if (res.response.status == false && res.response.statusCode == 400) {
+              alert(res.response.msg)
+            } else if (res.response.status == false && res.response.statusCode == 500) {
+              (
+                settoasterModal(true),
+                seterrorMsg("Please enter valid Email !"),
+                setTimeout(() => settoasterModal(false), 2000)
+              )
+            }
+            if (username == "") {
+              (
+                settoasterModal(true),
+                seterrorMsg("Please enter 10 digit's valid mobile number!"),
+                setTimeout(() => settoasterModal(false), 2000)
+              )
+            }
+          });
+      })
+      .catch((err) => {
+        // setLoader(false)
+        console.log("error%%%", err);
+        if (err == 'TypeError: Network request failed') {
+          showInternetLostToast()
+        }
+        // else {
+        //   showErrToast()
+        // }
+      });
+  }
 
   useEffect(() => {
     Animated.timing(
@@ -112,7 +176,7 @@ const Registration = props => {
                 margin: width * 0.005
               }}
               onPress={() => navigation.navigate('Login')}>
-              
+
               <Text
                 style={{
                   color: Colors.MUTE_ICON,
@@ -147,7 +211,7 @@ const Registration = props => {
             marginHorizontal: width * 0.026,
             marginTop: height * 0.085,
             transform: [
-              { translateX: LeftAnimate.x },
+              // { translateX: LeftAnimate.x },
             ]
           }}>
             <View
@@ -209,9 +273,11 @@ const Registration = props => {
                   />
                 </View>
                 <TextInput
-                  style={[styles.textinput, { borderTopRightRadius: 8 }]}
+                  style={[styles.textinput, { borderTopRightRadius: 8, width: '77%' }]}
                   placeholder="Username"
                   placeholderTextColor={Colors.PLACEHOLDER}
+                  value={username}
+                  onChangeText={username => setUsername(username)}
                 />
               </View>
 
@@ -225,7 +291,8 @@ const Registration = props => {
                     justifyContent: 'center'
                   }}>
                   <Feather
-                    name='phone'
+                    // name='phone'
+                    name='mail'
                     size={21}
                     color={Colors.LIGHT_SKY}
                     style={{
@@ -235,13 +302,13 @@ const Registration = props => {
                 </View>
                 <TextInput
                   style={[styles.textinput, { borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1, width: '77%' }]}
-                  placeholder="Mobile Number"
+                  placeholder="Mail Id"
                   placeholderTextColor={Colors.PLACEHOLDER}
-                  keyboardType='phone-pad'
-                  maxLength={10}
-                //   onChangeText={Login => setLogin(Login)}
+                  keyboardType='email-address'
+                  value={mail}
+                  onChangeText={mail => setMail(mail)}
                 />
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   style={{ justifyContent: 'center' }}>
                   <Text style={{
                     position: 'absolute',
@@ -250,7 +317,7 @@ const Registration = props => {
                     fontSize: 14,
                     fontWeight: '500'
                   }}>sent otp</Text>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
               </View>
 
               <View style={[styles.textinput_view, {
@@ -277,19 +344,34 @@ const Registration = props => {
                   />
                 </View>
                 <TextInput
-                  style={[styles.textinput, { borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1, width: '77%' }]}
-                  placeholder="Otp"
+                  style={[styles.textinput, { borderTopColor: Colors.LIGHT_BG, borderTopWidth: 1, width: '65%' }]}
+                  placeholder="Password"
                   placeholderTextColor={Colors.PLACEHOLDER}
-                  keyboardType='phone-pad'
-                  maxLength={4}
-                //   onChangeText={Login => setLogin(Login)}
+                  keyboardType='default'
+                  secureTextEntry={passwordVisible}
+                  value={password}
+                  onChangeText={password => setPassword(password)}
                 />
+
+                <TouchableOpacity
+                  style={{
+                    position: 'absolute',
+                    color: Colors.PRIMARY_2,
+                    right: width * 0.04,
+                    fontSize: 14,
+                    fontWeight: '500',
+                    alignSelf: 'center'
+                  }}
+                  onPress={() => setPasswordVisible(!passwordVisible)}>
+                  {passwordVisible ? eyeOpen : eyeClose}
+                </TouchableOpacity>
+
               </View>
             </View>
 
             <TouchableOpacity
               style={styles.primary_button}
-              onPress={() => navigation.navigate('Home')}>
+              onPress={RegistrationApi}>
               <Text style={styles.primary_btn_text}>Sign up</Text>
             </TouchableOpacity>
           </Animated.View>
@@ -297,7 +379,23 @@ const Registration = props => {
         </ScrollView>
       </LinearGradient>
 
-
+      {/* Toaster  */}
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={toasterModal}
+        onRequestClose={() => {
+          settoasterModal(!toasterModal);
+        }}
+      >
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.3)' }}>
+          <View style={{ position: 'absolute', bottom: height * 0.08, alignSelf: 'center' }}>
+            <View style={styles.alertModalView}>
+              <Text style={styles.alertModalText}>{errorMsg}</Text>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView >
   );
   // }
@@ -311,8 +409,9 @@ const styles = StyleSheet.create({
   textinput: {
     color: 'black',
     fontWeight: '500',
-    fontSize: 13,
+    fontSize: 14,
     marginLeft: width * 0.021,
+    letterSpacing: 0.5
   },
   textinput_view: {
     flexDirection: "row",
@@ -336,7 +435,22 @@ const styles = StyleSheet.create({
     paddingVertical: height * 0.05,
     alignSelf: 'center',
     marginTop: height * 0.03,
-
+  },
+  alertModalView: {
+    backgroundColor: '#000',
+    borderRadius: 10,
+    alignItems: 'center',
+    alignSelf: 'center',
+    paddingHorizontal: width * 0.1,
+    justifyContent: 'center',
+    width: '100%',
+    paddingVertical: height * 0.013
+  },
+  alertModalText: {
+    textAlign: 'center',
+    fontWeight: '500',
+    fontSize: 15,
+    color: '#fff',
   },
   placeholderStyle: { color: 'gray' },
   selectedTextStyle: { color: 'gray' },

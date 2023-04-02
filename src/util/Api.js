@@ -8,5 +8,9 @@ export const headers = {
 
 export const apiURL = {
     home_api: `${API_ROUTE}/request/home`,
-    home_api2: `${API_ROUTE}/request/home`
+    signup_api: `${API_ROUTE}/users/sign-up`,
+    login_api: `${API_ROUTE}/users/login`,
+    otp_verify_api: `${API_ROUTE}/users/verify-otp`,
+    time_line_api: `${API_ROUTE}/api/get-event-timeline`,
+    photos_api: `${API_ROUTE}/api/photos`,
 }

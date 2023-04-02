@@ -34,6 +34,8 @@ const Photos = props => {
     const showModal = () => setVisible(true);
     const hideModal = () => setVisible(false);
     const containerStyle = { backgroundColor: 'white', padding: 20 };
+    const kk = 'http://52.205.83.44:1337/uploads/wp7419423_sri_lanka_national_cricket_team_wallpapers_eb4029be09.jpg';
+
     const RowCard = () => {
         return (
             <>
@@ -51,21 +53,21 @@ const Photos = props => {
                     /> */}
                         <Image
                             style={styles.quiz_img}
-                            source={require('../assets/images/img6.png')}
+                            source={{ uri: kk }}
                         />
                     </TouchableOpacity>
                     <TouchableOpacity onPress={showModal}
                         style={{ height: height * 0.17, width: "33.33%" }}>
                         <Image
                             style={styles.quiz_img}
-                            source={require('../assets/images/img6.png')}
+                            source={{ uri: kk }}
                         />
                     </TouchableOpacity>
                     <TouchableOpacity onPress={showModal}
                         style={{ height: height * 0.17, width: "33.33%" }}>
                         <Image
                             style={styles.quiz_img}
-                            source={require('../assets/images/img6.png')}
+                            source={{ uri: kk }}
                         />
                     </TouchableOpacity>
                 </View>
