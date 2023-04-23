@@ -50,7 +50,7 @@ import VideoPlay from '../Screens/VideoPlay';
 const Stack = createStackNavigator();
 function Navigator({ navigation }) {
   return (
-    <Stack.Navigator initialRouteName="Registration">
+    <Stack.Navigator initialRouteName="Splash">
       <Stack.Screen
         name="Home"
         component={Home}

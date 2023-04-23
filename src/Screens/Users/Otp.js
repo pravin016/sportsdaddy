@@ -1,94 +1,3 @@
-// import React, { useState, useEffect, useRef } from 'react';
-// import {
-//     View,
-//     Text,
-//     Image,
-//     SafeAreaView,
-//     StyleSheet,
-//     StatusBar,
-//     Animated,
-//     TextInput,
-//     TouchableOpacity,
-//     Dimensions,
-//     ScrollView,
-// } from 'react-native';
-// import { Colors } from '../../theme/color';
-// import { Dropdown } from 'react-native-element-dropdown';
-// import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-// import Feather from 'react-native-vector-icons/Feather';
-// import LinearGradient from 'react-native-linear-gradient';
-
-// const { width, height } = Dimensions.get('window');
-
-// const Otp = props => {
-//     const navigation = props.navigation;
-//     const [value, setValue] = useState("");
-
-//     const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
-//     const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
-//     const fadeAnimate = useRef(new Animated.Value(0)).current
-
-
-//     useEffect(() => {
-//         Animated.timing(
-//             LeftAnimate,
-//             {
-//                 toValue: { x: 0, y: 0 },
-//                 duration: 1000,
-//                 useNativeDriver: true
-//             }
-//         ).start();
-
-//         Animated.timing(
-//             RightAnimate,
-//             {
-//                 toValue: { x: 10, y: 30 },
-//                 duration: 1000,
-//                 useNativeDriver: true
-//             }
-//         ).start();
-//         Animated.timing(
-//             fadeAnimate,
-//             {
-//                 toValue: 1,
-//                 duration: 2000,
-//                 useNativeDriver: true
-//             }
-//         ).start();
-//     })
-
-
-//     return (
-//         <SafeAreaView style={styles.container}>
-//             <StatusBar backgroundColor={Colors.PRIMARY_1} barStyle="dark-content" />
-
-//             <View style={{
-//                 flexDirection: 'row',
-//                 justifyContent: 'space-between',
-//                 padding: height * 0.025,
-//             }}>
-//                 <TouchableOpacity
-//                     onPress={() => navigation.goBack()}>
-//                     <MaterialIcons
-//                         name='keyboard-backspace'
-//                         size={23}
-//                         color={"#000"}
-//                         style={{
-//                             margin: height * 0.005
-//                         }}
-//                     />
-//                 </TouchableOpacity>
-//             </View>
-
-//            
-//         </SafeAreaView >
-//     );
-//     // }
-// };
-// export default Otp;
-// const styles = StyleSheet.create({
-// 
-// });
 import React, { useState, useEffect, useRef } from 'react';
 import {
     View,
@@ -106,12 +15,52 @@ import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import LinearGradient from 'react-native-linear-gradient';
 const { width, height } = Dimensions.get('window');
-
+import Lottie from 'lottie-react-native';
+import axios from 'axios';
+import { apiURL } from '../../util/Api';
 const Otp = props => {
     const navigation = props.navigation;
     const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
     const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
     const fadeAnimate = useRef(new Animated.Value(0)).current
+    const [loader, setLoader] = useState(false);
+    const [otp, setOtp] = useState(false);
+
+    const email = props.route.params;
+    console.log('email', email);
+
+    const VerifyOtpApi = async () => {
+        setLoader(true)
+        try {
+            setLoader(false)
+            const data = await axios.post(`${apiURL.otp_verify_api}`,
+                {
+                    "email": email,
+                    "otp": otp
+                })
+            console.log("kkkkk=====", data.data.response.statusCode);
+
+            if (data.data.response.statusCode == 200) {
+                SuccessfullLoginToast()
+                navigation.navigate('Home')
+            } else if (data.data.response.statusCode == 401) {
+                alert('jshdjsg')
+            }
+        }
+        catch (err) {
+            setLoader(false)
+            console.log("error%%%", err);
+            if (err == 'AxiosError: Request failed wsssith status code 400') {
+                EmptyCredentialsErrToast()
+            } else if (err == 'AxiosError: Request failed with status code 401') {
+                CorrectCredentialErrToast()
+            } else if (err == 'AxiosError: Network Error') {
+                InternetErrToast()
+            } else {
+                somethingErrToast()
+            }
+        }
+    }
 
     useEffect(() => {
         Animated.timing(
@@ -140,7 +89,6 @@ const Otp = props => {
             }
         ).start();
     })
-
 
     return (
         <SafeAreaView style={styles.container}>
@@ -182,7 +130,7 @@ const Otp = props => {
                         paddingHorizontal: width * 0.026,
                         marginTop: height * 0.05,
                         transform: [
-                            { translateX: LeftAnimate.x },
+                            // { translateX: LeftAnimate.x },
                         ]
                     }}>
                         <View
@@ -217,37 +165,17 @@ const Otp = props => {
                             fontWeight: '500',
                         }}>Please enter verification code sent to your mobile.</Text>
 
-                        <View style={styles.textinput_view}>
-                            <TextInput
-                                style={styles.textinput}
-                                placeholder="*"
-                                placeholderTextColor="gray"
-                                keyboardType='phone-pad'
-                                maxLength={1}
-                            />
-                            <TextInput
-                                style={styles.textinput}
-                                placeholder="*"
-                                placeholderTextColor="gray"
-                                keyboardType='phone-pad'
-                                maxLength={1}
-                            />
-                            <TextInput
-                                style={styles.textinput}
-                                placeholder="*"
-                                placeholderTextColor="gray"
-                                keyboardType='phone-pad'
-                                maxLength={1}
-                            />
-                            <TextInput
-                                style={styles.textinput}
-                                placeholder="*"
-                                placeholderTextColor="gray"
-                                keyboardType='phone-pad'
-                                maxLength={1}
-                            />
-                        </View>
+                        <TextInput
+                            style={styles.textinput}
+                            placeholder="*******"
+                            placeholderTextColor="gray"
+                            keyboardType='phone-pad'
+                            maxLength={7}
+                            onChangeText={otp => setOtp(otp)}
+                            value={otp}
+                        />
                         <TouchableOpacity
+                            onPress={VerifyOtpApi}
                             style={{ justifyContent: 'center' }}>
                             <Text style={{
                                 position: 'absolute',
@@ -260,7 +188,7 @@ const Otp = props => {
 
                         <TouchableOpacity
                             style={styles.primary_button}
-                            onPress={() => navigation.navigate('OtpOk')}>
+                            onPress={VerifyOtpApi}>
                             <Text style={styles.primary_btn_text}>Verify</Text>
                         </TouchableOpacity>
                     </Animated.View>
@@ -268,6 +196,27 @@ const Otp = props => {
                 </ScrollView>
 
             </LinearGradient>
+
+            {loader == true ?
+                <View
+                    style={{
+                        backgroundColor: 'rgba(0,0,0,0.6)',
+                        position: 'absolute', top: 0, height: '100%', width: '100%',
+                        justifyContent: 'center',
+                        flex: 1,
+                    }}>
+
+                    <Lottie source={require('../../assets/animation/loader3.json')}
+                        autoPlay loop
+                        style={{
+                            height: height * 0.25,
+                            width: height * 0.25,
+                            alignSelf: 'center'
+                        }}
+                    />
+
+                </View>
+                : null}
         </SafeAreaView >
     );
     // }
@@ -280,22 +229,18 @@ const styles = StyleSheet.create({
     },
     textinput: {
         color: 'black',
-        fontWeight: '400',
-        fontSize: 12,
+        fontSize: 18,
         borderRadius: 8,
         backgroundColor: '#fff',
         elevation: 10,
-        width: height * 0.0895,
+        width: '100%',
         height: height * 0.0895,
-        textAlign: 'center',
-        marginHorizontal: width * 0.021,
-        marginBottom: height * 0.03
-    },
-    textinput_view: {
-        flexDirection: "row",
+        marginBottom: height * 0.03,
         marginTop: height * 0.08,
-        alignSelf: 'center'
+        letterSpacing: 6,
+        paddingHorizontal: width * 0.05,
     },
+
     main_text: {
         fontFamily: 'Poppins',
         fontWeight: '600',

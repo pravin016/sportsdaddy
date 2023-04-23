@@ -10,7 +10,7 @@ import {
     TouchableOpacity,
     Dimensions,
     useWindowDimensions,
-    Button
+    ImageBackground
 } from 'react-native';
 import { Colors } from '../../theme/color';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -169,7 +169,7 @@ const Live = () => {
     return (
         <SafeAreaView style={{ backgroundColor: Colors.LIGHT_SKY, flex: 1 }}>
 
-            <View style={{ backgroundColor: '#000', height: '27%', width: '100%' }}>
+            {/* <View style={{ backgroundColor: '#000', height: '27%', width: '100%' }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: height * 0.02 }}>
                     <TouchableOpacity onPress={VoiceStart}>
                         {!mute ?
@@ -205,7 +205,58 @@ const Live = () => {
 
                 </View>
 
-            </View>
+            </View> */}
+
+            <ImageBackground
+                style={{
+                    width: height * 0.46,
+                    height: height * 0.25,
+                    alignSelf: 'center',
+                }}
+                source={require('../../assets/images/tv.png')}
+            >
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: height * 0.02, paddingHorizontal: height * 0.063 }}>
+                    <TouchableOpacity onPress={VoiceStart}>
+                        {!mute ?
+                            <Octicons
+                                name='mute'
+                                size={26}
+                                color={Colors.LIGHT_SKY}
+                            />
+                            :
+                            <Octicons
+                                name='unmute'
+                                size={26}
+                                color={Colors.LIGHT_SKY}
+                            />
+                        }
+                    </TouchableOpacity>
+                    <Text style={{ color: '#fff', borderBottomColor: 'green', borderBottomWidth: 3 }}>Live</Text>
+                </View>
+                <View style={{}}>
+                    {fourScore ?
+                        // <Text style={{ fontSize: 32, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>1 Run</Text>
+                        // :
+                        <Lottie source={require('../../assets/animation/score.json')}
+                            autoPlay loop
+                            style={{
+                                height: height * 0.085,
+                                width: height * 0.085,
+                                alignSelf: 'center'
+                            }}
+                        /> :
+                        <Text style={{ fontSize: 27, color: '#fff', alignSelf: 'center', textAlign: 'center' }}>2 Runs</Text>
+                    }
+
+                </View>
+                {/* <View style={{
+                    backgroundColor: 'green',
+                    height: height * 0.023,
+                    width: height * 0.023,
+                    borderRadius: 50,
+                    alignItems: 'center'
+                }}></View> */}
+            </ImageBackground>
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: height * 0.008, paddingHorizontal: height * 0.02, backgroundColor: '#CCCCFF' }}>
                 <View style={{ flexDirection: 'row' }}>

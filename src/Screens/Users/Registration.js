@@ -22,6 +22,10 @@ import { apiURL } from '../../util/Api';
 const { width, height } = Dimensions.get('window');
 const eyeClose = <Entypo name="eye" size={22} color={'gray'} />;
 const eyeOpen = <Entypo name="eye-with-line" size={22} color={'gray'} />;
+import axios from 'axios';
+import { InternetErrToast, UserAlreadyExistToast, ValidEmailToast, somethingErrToast, SuccessfullLoginToast } from '../../components/Toast';
+import Lottie from 'lottie-react-native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const Registration = props => {
   const navigation = props.navigation;
@@ -30,69 +34,63 @@ const Registration = props => {
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [mail, setMail] = useState('');
+  const [email, setEmail] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(true);
+  const [loader, setLoader] = useState(false);
+  const [successModal, setSuccessModal] = useState(false);
 
   const LeftAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const RightAnimate = new Animated.ValueXY({ x: -220, y: 200 })
   const fadeAnimate = useRef(new Animated.Value(0)).current
 
   const RegistrationApi = async () => {
-    const requestOptions = {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        "username": username,
-        "email": mail,
-        "password": password
-      }),
+    setLoader(true)
+    if (!username || !email || !password) {
+      setLoader(false)
+      username == "" ? (
+        settoasterModal(true),
+        seterrorMsg("Please enter username !"),
+        setTimeout(() => settoasterModal(false), 2200))
+        :
+        email == "" ? (
+          settoasterModal(true),
+          seterrorMsg("Please enter mail id !"),
+          setTimeout(() => settoasterModal(false), 2200))
+          :
+          password == "" ? (
+            settoasterModal(true),
+            seterrorMsg("Please enter Password !"),
+            setTimeout(() => settoasterModal(false), 2200))
+            : null
     }
+    else {
+      try {
+        setLoader(false)
+        const data = await axios.post(`${apiURL.signup_api}`,
+          {
+            "username": username,
+            "email": email,
+            "password": password
+          })
+        console.log("kkkkk=====", data.data.response.statusCode);
 
-    await fetch(`${apiURL.signup_api}`, requestOptions)
-      .then(response => {
-        response.json()
-          .then(res => {
-            console.log('registration response===', res);
-            if (res.response.status == true) {
-              alert(res.response.msg && res.response.statusCode == 200)
-                (
-                  settoasterModal(true),
-                  seterrorMsg(res.response.msg),
-                  setTimeout(() => settoasterModal(false), 2000)
-                )
-            } else if (res.response.status == false && res.response.statusCode == 400) {
-              alert(res.response.msg)
-            } else if (res.response.status == false && res.response.statusCode == 500) {
-              (
-                settoasterModal(true),
-                seterrorMsg("Please enter valid Email !"),
-                setTimeout(() => settoasterModal(false), 2000)
-              )
-            }
-            if (username == "") {
-              (
-                settoasterModal(true),
-                seterrorMsg("Please enter 10 digit's valid mobile number!"),
-                setTimeout(() => settoasterModal(false), 2000)
-              )
-            }
-          });
-      })
-      .catch((err) => {
-        // setLoader(false)
-        console.log("error%%%", err);
-        if (err == 'TypeError: Network request failed') {
-          showInternetLostToast()
+        if (data.data.response.statusCode == 200) {
+          setSuccessModal(true)
         }
-        // else {
-        //   showErrToast()
-        // }
-      });
+      }
+      catch (err) {
+        setLoader(false)
+        console.log("error%%%", err);
+        if (err == 'AxiosError: Request failed with status code 400') {
+          UserAlreadyExistToast()
+        } else if (err == 'AxiosError: Request failed with status code 500') {
+          ValidEmailToast()
+        } else if (err == 'AxiosError: Network Error') {
+          InternetErrToast()
+        }
+      }
+    }
   }
-
   useEffect(() => {
     Animated.timing(
       LeftAnimate,
@@ -305,8 +303,8 @@ const Registration = props => {
                   placeholder="Mail Id"
                   placeholderTextColor={Colors.PLACEHOLDER}
                   keyboardType='email-address'
-                  value={mail}
-                  onChangeText={mail => setMail(mail)}
+                  value={email}
+                  onChangeText={email => setEmail(email)}
                 />
                 {/* <TouchableOpacity
                   style={{ justifyContent: 'center' }}>
@@ -396,6 +394,61 @@ const Registration = props => {
           </View>
         </View>
       </Modal>
+
+      {/* Toaster  */}
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={successModal}
+        onRequestClose={() => {
+          setSuccessModal(!successModal);
+        }}
+      >
+        <View style={{
+          backgroundColor: 'rgba(0,0,0,0.6)',
+          position: 'absolute', top: 0, height: '100%', width: '100%',
+          justifyContent: 'center',
+          flex: 1, paddingHorizontal: width * 0.045
+        }}>
+          <View style={styles.success_modal}>
+            <View style={[styles.success_modal_innerpart]}>
+              <AntDesign name="checkcircleo" size={80} color={'#fff'} style={{ alignSelf: 'center' }} />
+              <Text style={{ color: '#fff', textAlign: 'center', fontSize: 16, paddingTop: 6 }}>Success</Text>
+            </View>
+            <View style={styles.success_modal_innerpart2}>
+              <Text style={[styles.alertModalText, { color: Colors.PRIMARY_2 }]}>Congratulations, your account has been successfully created.
+                please Continue Login</Text>
+              <TouchableOpacity
+                onPress={() => { setSuccessModal(false); navigation.navigate('Login') }}
+                style={[styles.primary_button, { backgroundColor: Colors.PRIMARY_2, width: '60%' }]}>
+                <Text style={[styles.primary_btn_text, { color: '#fff' }]}>Continue</Text>
+              </TouchableOpacity>
+            </View>
+            <View></View>
+          </View>
+        </View>
+      </Modal>
+
+      {loader == true ?
+        <View
+          style={{
+            backgroundColor: 'rgba(0,0,0,0.6)',
+            position: 'absolute', top: 0, height: '100%', width: '100%',
+            justifyContent: 'center',
+            flex: 1,
+          }}>
+
+          <Lottie source={require('../../assets/animation/loader3.json')}
+            autoPlay loop
+            style={{
+              height: height * 0.25,
+              width: height * 0.25,
+              alignSelf: 'center'
+            }}
+          />
+
+        </View>
+        : null}
     </SafeAreaView >
   );
   // }
@@ -413,6 +466,33 @@ const styles = StyleSheet.create({
     marginLeft: width * 0.021,
     letterSpacing: 0.5
   },
+  success_modal: {
+    height: height * 0.5,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignSelf: 'center',
+    borderRadius: 8
+  },
+  success_modal_innerpart: {
+    height: height * 0.25,
+    width: '100%',
+    backgroundColor: Colors.PRIMARY_2,
+    alignSelf: 'center',
+    borderTopStartRadius: 8,
+    borderTopEndRadius: 8,
+    justifyContent: 'center'
+  },
+  success_modal_innerpart2: {
+    height: height * 0.25,
+    width: '100%',
+    backgroundColor: '#fff',
+    alignSelf: 'center',
+    borderBottomStartRadius: 8,
+    borderBottomEndRadius: 8,
+    justifyContent: 'center',
+    paddingHorizontal: height * 0.03
+  },
+
   textinput_view: {
     flexDirection: "row",
     backgroundColor: '#fff',
